@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="An offline research surface for independently keyed, color-bound post-quantum encrypted booklets. All interactive scenarios use synthetic data.">
+  <title>Palette PQ — Research surface</title>
+  <link rel="stylesheet" href="surface.css">
+  <script defer src="validation-data.js"></script>
+  <script defer src="surface.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to research surface</a>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Palette PQ, top of page">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>PALETTE <strong>PQ</strong><small>ROADSCANNER / RESEARCH</small></span>
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#explore">Explore</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#construction">Construction</a>
+      </nav>
+      <span class="offline"><span aria-hidden="true"></span>Offline · synthetic data</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">EXPERIMENTAL APPLICATION ENVELOPE</p>
+          <h1 id="title">Color-bound<br><span>PQ booklets.</span></h1>
+          <p class="hero-description">Explore independent key compartments, padded encrypted records, and two required signature families. Follow the checks that govern a booklet’s release.</p>
+        </div>
+        <aside class="research-note" aria-label="Research status">
+          <span class="small-label">RESEARCH STATUS</span>
+          <h2>A testable construction</h2>
+          <p>The protocol is experimental. Colors label authenticated policy. Security depends on the underlying algorithms, key custody, and implementation.</p>
+          <div class="note-footer"><span class="status-dot" aria-hidden="true"></span>No claim of proven superior cipher strength</div>
+        </aside>
+      </section>
+
+      <section id="explore" class="explorer" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / EXPLORE THE BOUNDARY</p><h2 id="explore-title">One booklet. One compartment.</h2></div>
+          <span class="mode-label">Scenario simulation</span>
+        </div>
+
+        <fieldset class="compartment-picker">
+          <legend>Choose a synthetic compartment</legend>
+          <label class="compartment cyan">
+            <input type="radio" name="compartment" value="cyan" checked>
+            <span class="compartment-body"><span class="compartment-top"><span class="color-mark" aria-hidden="true">C</span><span class="selection-mark" aria-hidden="true">✓</span></span><strong>Cyan · Telemetry</strong><span>telemetry.record</span><span class="key-caption">Independent recipient key C</span></span>
+          </label>
+          <label class="compartment amber">
+            <input type="radio" name="compartment" value="amber">
+            <span class="compartment-body"><span class="compartment-top"><span class="color-mark" aria-hidden="true">A</span><span class="selection-mark" aria-hidden="true">✓</span></span><strong>Amber · Reports</strong><span>report.store</span><span class="key-caption">Independent recipient key A</span></span>
+          </label>
+          <label class="compartment violet">
+            <input type="radio" name="compartment" value="violet">
+            <span class="compartment-body"><span class="compartment-top"><span class="color-mark" aria-hidden="true">V</span><span class="selection-mark" aria-hidden="true">✓</span></span><strong>Violet · Scans</strong><span>scan.submit</span><span class="key-caption">Independent recipient key V</span></span>
+          </label>
+        </fieldset>
+
+        <div class="workspace">
+          <div class="booklet-pane" id="booklet-pane" data-palette="cyan">
+            <div class="pane-heading"><div><span class="small-label">SYNTHETIC BOOKLET</span><h3 id="booklet-title">Cyan / telemetry.record</h3></div><span class="booklet-number">B-001</span></div>
+            <div class="record-visual" aria-label="Padded record layout">
+              <div class="record-caption"><span>Encrypted record slots</span><span id="bucket-label">4 × 4 KiB</span></div>
+              <div id="record-grid" class="record-grid" role="list" aria-label="Illustrative encrypted records"></div>
+              <div class="record-legend"><span><i class="legend-content" aria-hidden="true"></i>Contains encoded content</span><span><i class="legend-padding" aria-hidden="true"></i>Padding only</span></div>
+            </div>
+            <div class="size-control">
+              <label for="body-size">Illustrative serialized inner body size <output id="body-value" for="body-size">9 KiB</output></label>
+              <input id="body-size" type="range" min="1" max="60" value="9" step="1" aria-describedby="framing-note">
+              <div class="range-labels" aria-hidden="true"><span>1 KiB</span><span>60 KiB</span></div>
+              <p id="framing-note" class="microcopy">The inner body includes the payload and manifest. A separate 4-byte length prefix is added before record padding.</p>
+            </div>
+            <dl class="booklet-facts">
+              <div><dt>Padded plaintext</dt><dd id="padded-size">16 KiB</dd></div>
+              <div><dt>Padding bytes</dt><dd id="padding-size">7,164 bytes</dd></div>
+              <div><dt>Release rule</dt><dd>Complete bundle</dd></div>
+            </dl>
+            <p class="microcopy">This diagram exposes the synthetic layout for inspection. A network observer sees ciphertext sizes and opaque routing metadata, not these content/padding labels. Padding reduces size precision; timing and bucket size remain visible.</p>
+          </div>
+
+          <div class="verification-pane">
+            <div class="scenario-control">
+              <label for="scenario">Choose a verification scenario</label>
+              <select id="scenario">
+                <option value="valid">Valid booklet</option>
+                <option value="palette">Policy / color mismatch</option>
+                <option value="lattice">Invalid lattice signature</option>
+                <option value="hash">Invalid hash-based signature</option>
+                <option value="replay">Previously accepted booklet</option>
+                <option value="missing">Missing record</option>
+                <option value="reordered">Reordered records</option>
+                <option value="recipient">Wrong recipient key</option>
+                <option value="expired">Expired booklet</option>
+              </select>
+            </div>
+            <ol id="verification-steps" class="verification-steps" aria-label="Simulated verification sequence"></ol>
+            <div id="decision" class="decision accepted" role="status" aria-live="polite" aria-atomic="true">
+              <span id="decision-symbol" class="decision-symbol" aria-hidden="true">✓</span>
+              <div><span id="decision-label" class="small-label">SIMULATED RESULT</span><h3 id="decision-title">Eligible for release</h3><p id="decision-description">All checks pass. The complete typed job can be released after a successful ledger claim.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="simulation-footer"><span class="mode-label">Illustrative state machine</span><p>Changing a scenario does not run cryptography, contact a server, or execute a command. Real implementation results appear separately below.</p></div>
+      </section>
+
+      <section id="evidence" class="evidence-section" aria-labelledby="evidence-title">
+        <div class="section-heading"><div><p class="eyebrow">02 / OBSERVED EVIDENCE</p><h2 id="evidence-title">Measured run</h2></div><span id="evidence-status" class="mode-label">No measured run loaded</span></div>
+        <div id="evidence-empty" class="empty-evidence"><div class="empty-symbol" aria-hidden="true">—</div><div><h3>Evidence stays separate from the demonstration.</h3><p>A local validation-data.js file can supply an actual run. No test pass counts or timings are inferred from the scenario controls.</p></div></div>
+        <div id="evidence-loaded" hidden>
+          <div class="measurement-strip" aria-label="Measured values">
+            <div><span>Ciphertext envelope</span><strong id="measured-bytes">—</strong></div>
+            <div><span>Encrypted records</span><strong id="measured-records">—</strong></div>
+            <div><span>Seal duration</span><strong id="measured-seal">—</strong></div>
+            <div><span>Open duration</span><strong id="measured-open">—</strong></div>
+          </div>
+          <dl class="run-metadata"><div><dt>Generated</dt><dd id="measured-date">—</dd></div><div><dt>Suite</dt><dd id="measured-suite">—</dd></div><div id="commit-row" hidden><dt>Source</dt><dd id="measured-commit">—</dd></div></dl>
+          <ul id="test-results" class="test-results" aria-label="Reported checks"></ul>
+          <p class="microcopy">These are reported local-run measurements, not a benchmark guarantee, independent security audit, or proof of cryptographic strength. This page does not attest the evidence file.</p>
+        </div>
+      </section>
+
+      <section id="construction" class="construction-section" aria-labelledby="construction-title">
+        <div class="section-heading"><div><p class="eyebrow">03 / CONSTRUCTION &amp; ASSUMPTIONS</p><h2 id="construction-title">What carries the protection</h2></div></div>
+        <div class="construction-grid">
+          <article><span class="construction-index">01</span><h3>Independent compartments</h3><p>Each palette has its own enrolled ML-KEM-1024 recipient key. Separation reduces the scope of a single-key compromise only when custody is actually separated.</p><span class="technical-label">ML-KEM-1024</span></article>
+          <article><span class="construction-index">02</span><h3>Context-bound records</h3><p>Record keys and authentication bind the booklet context and record position. Complete verification precedes release. Power-of-two buckets obscure exact content length.</p><span class="technical-label">HKDF-SHA-512 · AES-256-GCM</span></article>
+          <article><span class="construction-index">03</span><h3>Two signatures required</h3><p>Lattice-based and hash-based signatures cover the same ordered envelope. Both must verify. Their security strengths are not added together.</p><span class="technical-label">ML-DSA-87 + SLH-DSA-SHA2-256s</span></article>
+          <article><span class="construction-index">04</span><h3>Explicit acceptance state</h3><p>A durable ledger records acceptance before the verified job is returned. Restored or cloned ledgers need separate rollback protection. Acceptance does not execute the job.</p><span class="technical-label">POLICY + REPLAY LEDGER</span></article>
+        </div>
+        <details class="research-boundaries">
+          <summary>LLMs, physical randomness, and remaining research questions</summary>
+          <div class="boundary-grid">
+            <div><h3>LLMs</h3><p>May propose typed plans or explain redacted results. They do not supply secret entropy, approve jobs, or receive keys in this prototype. This surface makes no model calls.</p></div>
+            <div><h3>Colors and entropy</h3><p>Color names identify policy compartments. A color change must not confer authority. Visual patterns, simulated noise, and larger palettes do not establish additional secret key bits.</p></div>
+            <div><h3>Decoherence hardware</h3><p>No physical quantum device is connected or evaluated. A hardware randomness claim needs a specified device, threat model, measurement procedure, and health testing.</p></div>
+            <div><h3>Remaining limits</h3><p>Static recipient keys do not provide automatic forward secrecy. This layer does not hide endpoints, timing, all lengths, or plaintext from its authorized processor. Independent review is still required.</p></div>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="page-footer"><span>PALETTE PQ · EXPERIMENTAL</span><p>Local research surface · No network requests · No secret inputs · No command execution</p></footer>
+  </div>
+  <noscript><p class="noscript">JavaScript is disabled. The construction and research boundaries remain readable; interactive scenarios require local JavaScript.</p></noscript>
+</body>
+</html>

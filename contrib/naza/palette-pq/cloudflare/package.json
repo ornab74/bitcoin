@@ -1,0 +1,26 @@
+{
+  "name": "roadscanner-cloudflare",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "scripts": {
+    "build:ui": "python build_frontend.py",
+    "test": "node --test ../tests/cloudflare-*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply roadscanner-ride --remote"
+  },
+  "devDependencies": {
+    "wrangler": "4.160.0"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "@noble/post-quantum": "0.7.1",
+    "@simplewebauthn/browser": "14.0.0",
+    "@simplewebauthn/server": "14.1.0",
+    "pbf": "5.1.2",
+    "stripe": "23.0.0"
+  }
+}

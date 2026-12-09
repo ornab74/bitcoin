@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0r7Xq7mtvFteANT1AjRgwYWLkfV6JawOs79NFbmq0fM=' 'sha256-qF/dnsOEy1/UasOqUFBKSTZBuBaXEacclwKqmCPYM2A='; style-src 'sha256-SIpMjyOXJzxKSmxmeR2oc7aYCqeyZCXA91rQ95fhAD4='; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="An offline research surface for independently keyed, color-bound post-quantum encrypted booklets. All interactive scenarios use synthetic data.">
+  <title>Palette PQ — Research surface</title>
+  <style>:root {
+  color-scheme: dark light;
+  --page: light-dark(#f5f6f8, #0a0e14);
+  --panel: light-dark(#ffffff, #111722);
+  --panel-deep: light-dark(#eef1f5, #0d131c);
+  --text: light-dark(#192332, #eaf0f8);
+  --muted: light-dark(#526177, #9aa9bd);
+  --line: light-dark(#d8e0e9, #273241);
+  --soft-line: light-dark(#e7ecf2, #1d2836);
+  --cyan: light-dark(#08778a, #69d8e4);
+  --cyan-soft: light-dark(#e4f5f6, #15313b);
+  --amber: light-dark(#8c5c0a, #e8bd70);
+  --amber-soft: light-dark(#fff3dc, #342b1c);
+  --violet: light-dark(#7150aa, #bba2ef);
+  --violet-soft: light-dark(#f0eafa, #29223d);
+  --green: light-dark(#236a4c, #83d2aa);
+  --green-soft: light-dark(#e8f5ed, #172e29);
+  --red: light-dark(#a43c45, #f39a9e);
+  --red-soft: light-dark(#fcecee, #351e28);
+  --focus: light-dark(#135dbf, #a2c4ff);
+  --selected: light-dark(#142c45, #edf5ff);
+  --selected-text: light-dark(#ffffff, #132236);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--page); color: var(--text); line-height: 1.55; }
+button, input, select { font: inherit; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+.app-shell { width: min(1240px, 100%); margin: 0 auto; padding: 0 40px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 102px; border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 15px; letter-spacing: .16em; line-height: 1.3; }
+.brand strong { font-weight: 750; }
+.brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .10em; margin-top: 5px; }
+.brand-mark { display: grid; grid-template-columns: repeat(2, 9px); gap: 3px; transform: rotate(-9deg); }
+.brand-mark i { height: 9px; border-radius: 2px; background: var(--cyan); }
+.brand-mark i:nth-child(2) { background: var(--violet); }
+.brand-mark i:nth-child(3) { background: var(--amber); }
+.brand-mark i:nth-child(4) { background: var(--muted); opacity: .45; }
+.masthead nav { display: flex; gap: 26px; margin-left: auto; font-size: 13px; }
+.masthead nav a { text-decoration: none; color: var(--muted); padding: 10px 0; }
+.masthead nav a:hover { color: var(--text); }
+.offline { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.offline > span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 100px; align-items: end; padding: 65px 0 54px; }
+.eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .14em; font-weight: 650; }
+h1 { font-size: clamp(38px, 5.4vw, 67px); line-height: 1.08; letter-spacing: -.055em; margin-top: 20px; font-weight: 650; }
+h1 > span { color: var(--cyan); }
+.hero-description { color: var(--muted); font-size: 15px; max-width: 480px; margin-top: 22px; }
+.research-note { padding: 23px 25px; background: var(--panel); border-left: 2px solid var(--violet); }
+.small-label { display: block; color: var(--muted); font-size: 11px; letter-spacing: .10em; font-weight: 650; }
+.research-note h2 { font-size: 18px; font-weight: 550; letter-spacing: -.02em; margin: 10px 0; }
+.research-note p { color: var(--muted); font-size: 13px; }
+.note-footer { display: flex; gap: 8px; align-items: flex-start; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--soft-line); font-size: 11px; color: var(--muted); }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--violet); flex-shrink: 0; margin-top: 6px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+.section-heading h2 { font-size: 23px; font-weight: 550; letter-spacing: -.035em; margin-top: 8px; }
+.mode-label { font-size: 11px; letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; white-space: nowrap; }
+.explorer { border-top: 1px solid var(--line); padding-top: 30px; }
+.compartment-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; border: 0; margin: 0 0 20px; min-width: 0; }
+.compartment-picker legend { font-size: 12px; color: var(--muted); padding: 0; margin-bottom: 10px; }
+.compartment { position: relative; display: block; cursor: pointer; }
+.cyan { --palette: var(--cyan); --palette-soft: var(--cyan-soft); }
+.amber { --palette: var(--amber); --palette-soft: var(--amber-soft); }
+.violet { --palette: var(--violet); --palette-soft: var(--violet-soft); }
+.compartment input { position: absolute; top: 18px; right: 16px; width: 18px; height: 18px; margin: 0; opacity: 0; }
+.compartment-body { display: flex; flex-direction: column; gap: 4px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); transition: border-color .16s ease, background .16s ease; }
+.compartment input:checked + .compartment-body { background: var(--palette-soft); border-color: var(--palette); }
+.compartment input:focus-visible + .compartment-body { outline: 3px solid var(--focus); outline-offset: 4px; }
+.compartment-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.color-mark { display: grid; place-items: center; width: 25px; height: 25px; background: var(--palette); color: var(--page); border-radius: 5px; font-size: 12px; font-weight: 700; }
+.selection-mark { color: var(--palette); opacity: 0; font-size: 15px; line-height: 1; }
+.compartment input:checked + .compartment-body .selection-mark { opacity: 1; }
+.compartment-body strong { font-size: 14px; font-weight: 600; }
+.compartment-body > span:not(.compartment-top) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: var(--muted); }
+.compartment-body .key-caption { font-family: inherit !important; margin-top: 6px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.booklet-pane { padding: 27px; background: var(--panel-deep); --palette: var(--cyan); --palette-soft: var(--cyan-soft); }
+.booklet-pane[data-palette="amber"] { --palette: var(--amber); --palette-soft: var(--amber-soft); }
+.booklet-pane[data-palette="violet"] { --palette: var(--violet); --palette-soft: var(--violet-soft); }
+.pane-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.pane-heading h3 { font-size: 16px; font-weight: 550; margin-top: 6px; letter-spacing: -.02em; }
+.booklet-number { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--muted); font-size: 11px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; }
+.record-visual { margin-top: 28px; }
+.record-caption { display: flex; justify-content: space-between; gap: 20px; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.record-caption > span:last-child { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--text); }
+.record-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; min-height: 87px; align-content: start; }
+.record { height: 39px; padding: 9px 10px; border-radius: 5px; background: var(--palette); color: var(--page); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; letter-spacing: .02em; display: flex; justify-content: space-between; align-items: center; }
+.record.padding { background: var(--palette-soft); color: var(--palette); }
+.record.placeholder { background: var(--soft-line); color: var(--muted); opacity: .5; }
+.record-symbol { font-size: 10px; opacity: .8; }
+.record-legend { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 11px; margin-top: 13px; }
+.record-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.record-legend i { width: 7px; height: 7px; border-radius: 2px; background: var(--palette); }
+.record-legend .legend-padding { background: var(--palette-soft); outline: 1px solid var(--line); }
+.size-control { margin-top: 28px; }
+.size-control label { display: flex; justify-content: space-between; gap: 15px; font-size: 12px; }
+.size-control output { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--palette); white-space: nowrap; }
+.size-control input { display: block; width: 100%; accent-color: var(--palette); margin: 14px 0 4px; cursor: pointer; }
+.range-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }
+.booklet-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 25px 0 18px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.booklet-facts dt { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.booklet-facts dd { margin: 0; font-size: 12px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.microcopy { font-size: 11px; color: var(--muted); line-height: 1.7; }
+.verification-pane { padding: 27px; border-left: 1px solid var(--line); }
+.scenario-control label { display: block; font-size: 12px; margin-bottom: 9px; }
+select { display: block; width: 100%; appearance: auto; background: var(--panel-deep); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 11px 12px; font-size: 13px; min-height: 42px; }
+.verification-steps { list-style: none; padding: 0; margin: 21px 0; }
+.verification-step { display: grid; grid-template-columns: 23px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 45px; position: relative; }
+.verification-step:not(:last-child)::after { content: ""; position: absolute; top: 34px; bottom: -11px; left: 11px; width: 1px; background: var(--line); }
+.step-icon { display: grid; place-items: center; width: 23px; height: 23px; background: var(--green-soft); border-radius: 50%; font-size: 11px; color: var(--green); }
+.step-name { font-size: 12px; }
+.step-state { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .02em; color: var(--green); }
+.verification-step.blocked .step-icon { background: var(--red-soft); color: var(--red); }
+.verification-step.blocked .step-state { color: var(--red); }
+.verification-step.unreached .step-icon { background: var(--panel-deep); color: var(--muted); }
+.verification-step.unreached .step-name, .verification-step.unreached .step-state { color: var(--muted); }
+.decision { display: flex; gap: 13px; padding: 17px; border-radius: 6px; background: var(--green-soft); }
+.decision.blocked { background: var(--red-soft); }
+.decision-symbol { color: var(--green); font-size: 20px; line-height: 1.2; margin-top: 2px; }
+.decision.blocked .decision-symbol { color: var(--red); }
+.decision .small-label { font-size: 10px; letter-spacing: .07em; }
+.decision h3 { font-size: 16px; letter-spacing: -.02em; font-weight: 550; margin: 4px 0; }
+.decision p { color: var(--muted); font-size: 11px; line-height: 1.65; }
+.simulation-footer { display: flex; gap: 12px; align-items: flex-start; margin-top: 15px; }
+.simulation-footer p { color: var(--muted); font-size: 11px; line-height: 1.7; }
+.simulation-footer .mode-label { font-size: 11px; flex-shrink: 0; }
+.evidence-section, .construction-section { margin-top: 55px; border-top: 1px solid var(--line); padding-top: 30px; }
+.empty-evidence { display: flex; gap: 20px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 25px; }
+.empty-symbol { font-size: 26px; color: var(--muted); }
+.empty-evidence h3 { font-size: 14px; font-weight: 550; }
+.empty-evidence p { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.measurement-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding: 23px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.measurement-strip span { display: block; font-size: 11px; color: var(--muted); }
+.measurement-strip strong { display: block; font-size: 24px; letter-spacing: -.04em; font-weight: 550; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.run-metadata { display: flex; flex-wrap: wrap; gap: 12px 30px; font-size: 11px; margin: 20px 0; }
+.run-metadata > div { display: flex; gap: 7px; min-width: 0; }
+.run-metadata dt { color: var(--muted); flex-shrink: 0; }
+.run-metadata dd { margin: 0; overflow-wrap: anywhere; }
+.test-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 25px; list-style: none; margin: 0 0 18px; padding: 0; }
+.test-results li { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--soft-line); padding: 10px 0; font-size: 11px; }
+.test-results li span { overflow-wrap: anywhere; }
+.test-results strong { font-weight: 550; white-space: nowrap; }
+.test-results .pass { color: var(--green); }
+.test-results .fail { color: var(--red); }
+.construction-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; }
+.construction-index { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+.construction-grid h3 { font-size: 15px; font-weight: 550; letter-spacing: -.02em; margin: 10px 0; }
+.construction-grid p { font-size: 12px; color: var(--muted); }
+.technical-label { display: block; color: var(--text); font-size: 11px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; line-height: 1.7; margin-top: 17px; overflow-wrap: anywhere; }
+.research-boundaries { margin-top: 29px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.research-boundaries summary { padding: 18px 0; cursor: pointer; font-size: 12px; }
+.boundary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 40px; padding: 5px 0 25px; }
+.boundary-grid h3 { font-size: 13px; font-weight: 550; margin-bottom: 7px; }
+.boundary-grid p { color: var(--muted); font-size: 12px; }
+.page-footer { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); padding: 25px 0; margin-top: 23px; }
+.page-footer > span { font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+.page-footer p { font-size: 11px; }
+.skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-160%); z-index: 2; padding: 10px 14px; background: var(--selected); color: var(--selected-text); border-radius: 4px; }
+.skip-link:focus { transform: none; }
+.noscript { padding: 20px; background: var(--amber-soft); color: var(--text); }
+@media (max-width: 980px) {
+  .app-shell { padding: 0 26px; }
+  .hero { gap: 45px; }
+  .masthead nav { gap: 18px; }
+  .offline { display: none; }
+  .construction-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  .booklet-pane, .verification-pane { padding: 23px; }
+  .record { padding: 9px 7px; }
+}
+@media (max-width: 720px) {
+  .app-shell { padding: 0 20px; }
+  .masthead { min-height: 83px; gap: 18px; }
+  .masthead nav { gap: 15px; font-size: 11px; }
+  .brand { font-size: 12px; gap: 9px; }
+  .brand small { font-size: 9px; }
+  .hero { grid-template-columns: 1fr; gap: 26px; padding: 39px 0; }
+  .hero h1 { font-size: 50px; }
+  .hero-description { max-width: 570px; }
+  .research-note { padding: 20px; }
+  .research-note h2 { margin: 6px 0; }
+  .note-footer { margin-top: 12px; padding-top: 12px; }
+  .workspace { grid-template-columns: 1fr; }
+  .verification-pane { border-left: 0; border-top: 1px solid var(--line); }
+  .compartment-body { padding: 13px; }
+  .compartment-body strong { font-size: 12px; }
+  .compartment-body > span:not(.compartment-top) { font-size: 11px; }
+  .compartment-body .key-caption { font-size: 11px !important; }
+  .record-grid { min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .record { height: 41px; padding: 10px; }
+  .booklet-facts dd { font-size: 13px; }
+  .section-heading { align-items: flex-start; }
+  .section-heading h2 { font-size: 21px; }
+  .measurement-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .simulation-footer { flex-direction: column; gap: 7px; }
+  .page-footer { flex-direction: column; gap: 8px; }
+}
+@media (max-width: 430px) {
+  .app-shell { padding: 0 15px; }
+  .masthead nav { gap: 12px; font-size: 11px; }
+  .masthead nav a:first-child { display: none; }
+  .hero h1 { font-size: 44px; }
+  .hero-description { font-size: 14px; }
+  .compartment-picker { gap: 8px; grid-template-columns: 1fr; }
+  .compartment-body { display: grid; grid-template-columns: 33px minmax(0, 1fr); gap: 1px 8px; padding: 13px; }
+  .compartment-top { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; justify-content: flex-start; gap: 6px; margin: 0; }
+  .compartment-body strong { grid-column: 2; font-size: 13px; line-height: 1.5; }
+  .compartment-body > span:not(.compartment-top) { grid-column: 2; font-size: 11px; }
+  .compartment-body .key-caption { font-size: 11px !important; line-height: 1.5; margin-top: 2px; }
+  .booklet-pane, .verification-pane { padding: 19px 16px; }
+  .booklet-facts { gap: 9px; }
+  .booklet-facts dt { font-size: 11px; }
+  .booklet-facts dd { font-size: 11px; }
+  .section-heading { gap: 10px; flex-wrap: wrap; }
+  .section-heading .mode-label { font-size: 11px; padding: 4px 6px; }
+  .section-heading h2 { font-size: 19px; }
+  .eyebrow { font-size: 10px; }
+  .test-results, .boundary-grid { grid-template-columns: 1fr; }
+  .construction-grid { gap: 23px 19px; }
+  .construction-grid h3 { font-size: 14px; }
+  .technical-label { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media (pointer: coarse) {
+  select { min-height: 46px; font-size: 16px; }
+  .masthead a, summary { min-height: 44px; }
+  .size-control input { min-height: 28px; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#explore">Skip to research surface</a>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Palette PQ, top of page">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>PALETTE <strong>PQ</strong><small>ROADSCANNER / RESEARCH</small></span>
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#explore">Explore</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#construction">Construction</a>
+      </nav>
+      <span class="offline"><span aria-hidden="true"></span>Offline · synthetic data</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">EXPERIMENTAL APPLICATION ENVELOPE</p>
+          <h1 id="title">Color-bound<br><span>PQ booklets.</span></h1>
+          <p class="hero-description">Explore independent key compartments, padded encrypted records, and two required signature families. Follow the checks that govern a booklet’s release.</p>
+        </div>
+        <aside class="research-note" aria-label="Research status">
+          <span class="small-label">RESEARCH STATUS</span>
+          <h2>A testable construction</h2>
+          <p>The protocol is experimental. Colors label authenticated policy. Security depends on the underlying algorithms, key custody, and implementation.</p>
+          <div class="note-footer"><span class="status-dot" aria-hidden="true"></span>No claim of proven superior cipher strength</div>
+        </aside>
+      </section>
+
+      <section id="explore" class="explorer" aria-labelledby="explore-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / EXPLORE THE BOUNDARY</p><h2 id="explore-title">One booklet. One compartment.</h2></div>
+          <span class="mode-label">Scenario simulation</span>
+        </div>
+
+        <fieldset class="compartment-picker">
+          <legend>Choose a synthetic compartment</legend>
+          <label class="compartment cyan">
+            <input type="radio" name="compartment" value="cyan" checked>
+            <span class="compartment-body"><span class="compartment-top"><span class="color-mark" aria-hidden="true">C</span><span class="selection-mark" aria-hidden="true">✓</span></span><strong>Cyan · Telemetry</strong><span>telemetry.record</span><span class="key-caption">Independent recipient key C</span></span>
+          </label>
+          <label class="compartment amber">
+            <input type="radio" name="compartment" value="amber">
+            <span class="compartment-body"><span class="compartment-top"><span class="color-mark" aria-hidden="true">A</span><span class="selection-mark" aria-hidden="true">✓</span></span><strong>Amber · Reports</strong><span>report.store</span><span class="key-caption">Independent recipient key A</span></span>
+          </label>
+          <label class="compartment violet">
+            <input type="radio" name="compartment" value="violet">
+            <span class="compartment-body"><span class="compartment-top"><span class="color-mark" aria-hidden="true">V</span><span class="selection-mark" aria-hidden="true">✓</span></span><strong>Violet · Scans</strong><span>scan.submit</span><span class="key-caption">Independent recipient key V</span></span>
+          </label>
+        </fieldset>
+
+        <div class="workspace">
+          <div class="booklet-pane" id="booklet-pane" data-palette="cyan">
+            <div class="pane-heading"><div><span class="small-label">SYNTHETIC BOOKLET</span><h3 id="booklet-title">Cyan / telemetry.record</h3></div><span class="booklet-number">B-001</span></div>
+            <div class="record-visual" aria-label="Padded record layout">
+              <div class="record-caption"><span>Encrypted record slots</span><span id="bucket-label">4 × 4 KiB</span></div>
+              <div id="record-grid" class="record-grid" role="list" aria-label="Illustrative encrypted records"></div>
+              <div class="record-legend"><span><i class="legend-content" aria-hidden="true"></i>Contains encoded content</span><span><i class="legend-padding" aria-hidden="true"></i>Padding only</span></div>
+            </div>
+            <div class="size-control">
+              <label for="body-size">Illustrative serialized inner body size <output id="body-value" for="body-size">9 KiB</output></label>
+              <input id="body-size" type="range" min="1" max="60" value="9" step="1" aria-describedby="framing-note">
+              <div class="range-labels" aria-hidden="true"><span>1 KiB</span><span>60 KiB</span></div>
+              <p id="framing-note" class="microcopy">The inner body includes the payload and manifest. A separate 4-byte length prefix is added before record padding.</p>
+            </div>
+            <dl class="booklet-facts">
+              <div><dt>Padded plaintext</dt><dd id="padded-size">16 KiB</dd></div>
+              <div><dt>Padding bytes</dt><dd id="padding-size">7,164 bytes</dd></div>
+              <div><dt>Release rule</dt><dd>Complete bundle</dd></div>
+            </dl>
+            <p class="microcopy">This diagram exposes the synthetic layout for inspection. A network observer sees ciphertext sizes and opaque routing metadata, not these content/padding labels. Padding reduces size precision; timing and bucket size remain visible.</p>
+          </div>
+
+          <div class="verification-pane">
+            <div class="scenario-control">
+              <label for="scenario">Choose a verification scenario</label>
+              <select id="scenario">
+                <option value="valid">Valid booklet</option>
+                <option value="palette">Policy / color mismatch</option>
+                <option value="lattice">Invalid lattice signature</option>
+                <option value="hash">Invalid hash-based signature</option>
+                <option value="replay">Previously accepted booklet</option>
+                <option value="missing">Missing record</option>
+                <option value="reordered">Reordered records</option>
+                <option value="recipient">Wrong recipient key</option>
+                <option value="expired">Expired booklet</option>
+              </select>
+            </div>
+            <ol id="verification-steps" class="verification-steps" aria-label="Simulated verification sequence"></ol>
+            <div id="decision" class="decision accepted" role="status" aria-live="polite" aria-atomic="true">
+              <span id="decision-symbol" class="decision-symbol" aria-hidden="true">✓</span>
+              <div><span id="decision-label" class="small-label">SIMULATED RESULT</span><h3 id="decision-title">Eligible for release</h3><p id="decision-description">All checks pass. The complete typed job can be released after a successful ledger claim.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="simulation-footer"><span class="mode-label">Illustrative state machine</span><p>Changing a scenario does not run cryptography, contact a server, or execute a command. Real implementation results appear separately below.</p></div>
+      </section>
+
+      <section id="evidence" class="evidence-section" aria-labelledby="evidence-title">
+        <div class="section-heading"><div><p class="eyebrow">02 / OBSERVED EVIDENCE</p><h2 id="evidence-title">Measured run</h2></div><span id="evidence-status" class="mode-label">No measured run loaded</span></div>
+        <div id="evidence-empty" class="empty-evidence"><div class="empty-symbol" aria-hidden="true">—</div><div><h3>Evidence stays separate from the demonstration.</h3><p>A local validation-data.js file can supply an actual run. No test pass counts or timings are inferred from the scenario controls.</p></div></div>
+        <div id="evidence-loaded" hidden>
+          <div class="measurement-strip" aria-label="Measured values">
+            <div><span>Ciphertext envelope</span><strong id="measured-bytes">—</strong></div>
+            <div><span>Encrypted records</span><strong id="measured-records">—</strong></div>
+            <div><span>Seal duration</span><strong id="measured-seal">—</strong></div>
+            <div><span>Open duration</span><strong id="measured-open">—</strong></div>
+          </div>
+          <dl class="run-metadata"><div><dt>Generated</dt><dd id="measured-date">—</dd></div><div><dt>Suite</dt><dd id="measured-suite">—</dd></div><div id="commit-row" hidden><dt>Source</dt><dd id="measured-commit">—</dd></div></dl>
+          <ul id="test-results" class="test-results" aria-label="Reported checks"></ul>
+          <p class="microcopy">These are reported local-run measurements, not a benchmark guarantee, independent security audit, or proof of cryptographic strength. This page does not attest the evidence file.</p>
+        </div>
+      </section>
+
+      <section id="construction" class="construction-section" aria-labelledby="construction-title">
+        <div class="section-heading"><div><p class="eyebrow">03 / CONSTRUCTION &amp; ASSUMPTIONS</p><h2 id="construction-title">What carries the protection</h2></div></div>
+        <div class="construction-grid">
+          <article><span class="construction-index">01</span><h3>Independent compartments</h3><p>Each palette has its own enrolled ML-KEM-1024 recipient key. Separation reduces the scope of a single-key compromise only when custody is actually separated.</p><span class="technical-label">ML-KEM-1024</span></article>
+          <article><span class="construction-index">02</span><h3>Context-bound records</h3><p>Record keys and authentication bind the booklet context and record position. Complete verification precedes release. Power-of-two buckets obscure exact content length.</p><span class="technical-label">HKDF-SHA-512 · AES-256-GCM</span></article>
+          <article><span class="construction-index">03</span><h3>Two signatures required</h3><p>Lattice-based and hash-based signatures cover the same ordered envelope. Both must verify. Their security strengths are not added together.</p><span class="technical-label">ML-DSA-87 + SLH-DSA-SHA2-256s</span></article>
+          <article><span class="construction-index">04</span><h3>Explicit acceptance state</h3><p>A durable ledger records acceptance before the verified job is returned. Restored or cloned ledgers need separate rollback protection. Acceptance does not execute the job.</p><span class="technical-label">POLICY + REPLAY LEDGER</span></article>
+        </div>
+        <details class="research-boundaries">
+          <summary>LLMs, physical randomness, and remaining research questions</summary>
+          <div class="boundary-grid">
+            <div><h3>LLMs</h3><p>May propose typed plans or explain redacted results. They do not supply secret entropy, approve jobs, or receive keys in this prototype. This surface makes no model calls.</p></div>
+            <div><h3>Colors and entropy</h3><p>Color names identify policy compartments. A color change must not confer authority. Visual patterns, simulated noise, and larger palettes do not establish additional secret key bits.</p></div>
+            <div><h3>Decoherence hardware</h3><p>No physical quantum device is connected or evaluated. A hardware randomness claim needs a specified device, threat model, measurement procedure, and health testing.</p></div>
+            <div><h3>Remaining limits</h3><p>Static recipient keys do not provide automatic forward secrecy. This layer does not hide endpoints, timing, all lengths, or plaintext from its authorized processor. Independent review is still required.</p></div>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer class="page-footer"><span>PALETTE PQ · EXPERIMENTAL</span><p>Local research surface · No network requests · No secret inputs · No command execution</p></footer>
+  </div>
+  <noscript><p class="noscript">JavaScript is disabled. The construction and research boundaries remain readable; interactive scenarios require local JavaScript.</p></noscript>
+<script>window.PALETTE_VALIDATION = {
+  "generatedAt": "2026-12-09T04:18:44.291Z",
+  "suite": "QRS-Palette-Booklet-v1/ML-KEM-1024/HKDF-SHA-512/AES-256-GCM/ML-DSA-87+SLH-DSA-SHA2-256s",
+  "status": "experimental-local-demonstration",
+  "runtime": "v24.22.3",
+  "data": "synthetic-only; keys discarded; no network or command execution",
+  "tests": {
+    "kind": "demo assertions, not the complete test suite",
+    "acceptedRoundTrips": 3,
+    "rejectedCases": 8,
+    "distinctRecipientKeys": 3,
+    "replayRejectedAfterReopen": true,
+    "plaintextAndPaletteAbsentFromWire": true
+  },
+  "demo": {
+    "palette": "cyan",
+    "ciphertextBytes": 80724,
+    "recordCount": 1,
+    "paddedBytes": 4096,
+    "sealMs": 2645.22,
+    "openMs": 26.62,
+    "signatures": {
+      "mlDsaBytes": 4627,
+      "slhDsaBytes": 29792
+    },
+    "recordBytes": 4096,
+    "measurements": [
+      {
+        "palette": "cyan",
+        "ciphertextBytes": 80724,
+        "recordCount": 1,
+        "paddedBytes": 4096,
+        "sealMs": 2645.22,
+        "openMs": 26.62,
+        "signatures": {
+          "mlDsaBytes": 4627,
+          "slhDsaBytes": 29792
+        }
+      },
+      {
+        "palette": "amber",
+        "ciphertextBytes": 88951,
+        "recordCount": 2,
+        "paddedBytes": 8192,
+        "sealMs": 2967.39,
+        "openMs": 19.61,
+        "signatures": {
+          "mlDsaBytes": 4627,
+          "slhDsaBytes": 29792
+        }
+      },
+      {
+        "palette": "violet",
+        "ciphertextBytes": 138313,
+        "recordCount": 8,
+        "paddedBytes": 32768,
+        "sealMs": 2684.32,
+        "openMs": 26.56,
+        "signatures": {
+          "mlDsaBytes": 4627,
+          "slhDsaBytes": 29792
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Single local run; timings are not comparative or production benchmarks.",
+    "Independent keys share one demo process; this does not demonstrate separate hardware custody.",
+    "Ledger state rollback, endpoint compromise, timing traffic analysis and forward secrecy are not solved.",
+    "The complete protocol has not received independent cryptographic review."
+  ]
+};
+</script>
+<script>'use strict';
+
+// This file is a local state-machine illustration. It performs no cryptography,
+// network access, secret input, ledger mutation, or job execution.
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const palettes = Object.freeze({
+    cyan: { title: 'Cyan', operation: 'telemetry.record' },
+    amber: { title: 'Amber', operation: 'report.store' },
+    violet: { title: 'Violet', operation: 'scan.submit' },
+  });
+  const steps = Object.freeze([
+    'Envelope + enrolled key identities',
+    'ML-DSA-87 signature',
+    'SLH-DSA-SHA2-256s signature',
+    'ML-KEM-1024 decapsulation',
+    'Every record authenticated',
+    'Palette, scope, policy, expiry',
+    'Durable acceptance claim',
+  ]);
+  const scenarios = Object.freeze({
+    valid: { stop: -1, title: 'Eligible for release', detail: 'Every simulated check passes. A complete typed job can be returned after the ledger accepts its identifier.' },
+    palette: { stop: 5, title: 'Policy mismatch · no release', detail: 'The authenticated palette does not match the trusted policy. A visual color change cannot grant a different recipient or operation.' },
+    lattice: { stop: 1, title: 'Lattice signature rejected', detail: 'The first required signature fails. The receiver stops before hash-signature verification, decapsulation, or decryption.' },
+    hash: { stop: 2, title: 'Hash signature rejected', detail: 'The lattice signature alone is insufficient. Both independently keyed signatures must verify before decryption.' },
+    replay: { stop: 6, title: 'Already accepted · no release', detail: 'Cryptography and policy can pass for a replay. A previously consumed identifier must be rejected by the acceptance ledger.' },
+    missing: { stop: 0, title: 'Incomplete envelope rejected', detail: 'The declared record count does not match the supplied records. Bounded structural validation stops the booklet before signature work.' },
+    reordered: { stop: 1, title: 'Ordered transcript changed', detail: 'Changing ciphertext order changes the signed transcript. The first signature fails; record-index authentication is an additional check.' },
+    recipient: { stop: 0, title: 'Recipient mismatch · no release', detail: 'The supplied recipient identity does not match the enrolled key for this compartment. Identity checks stop the booklet before signature verification or decapsulation.' },
+    expired: { stop: 5, title: 'Expired booklet rejected', detail: 'Valid encryption and signatures do not extend authorization. The trusted time and lifetime policy must also accept the job.' },
+  });
+
+  const create = (tag, text, className) => {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  };
+
+  function renderRecords() {
+    const bodyKiB = Number(byId('body-size').value);
+    const framedBytes = bodyKiB * 1024 + 4;
+    const contentCount = Math.ceil(framedBytes / 4096);
+    const recordCount = 2 ** Math.ceil(Math.log2(contentCount));
+    const grid = byId('record-grid');
+    grid.replaceChildren();
+    for (let index = 0; index < recordCount; index++) {
+      const padding = index >= contentCount;
+      const record = create('div', undefined, `record${padding ? ' padding' : ''}`);
+      record.setAttribute('role', 'listitem');
+      record.setAttribute('aria-label', `Record ${index + 1}, ${padding ? 'padding only' : 'contains encoded content'}, padded plaintext size 4 kibibytes`);
+      record.append(create('span', `R${String(index + 1).padStart(2, '0')}`));
+      const symbol = create('span', padding ? 'P' : 'C', 'record-symbol');
+      symbol.setAttribute('aria-hidden', 'true');
+      record.append(symbol);
+      grid.append(record);
+    }
+    byId('body-value').textContent = `${bodyKiB} KiB`;
+    byId('body-size').setAttribute('aria-valuetext', `${bodyKiB} kibibytes serialized inner body plus a 4-byte length prefix, ${recordCount * 4} kibibytes padded plaintext`);
+    byId('bucket-label').textContent = `${recordCount} × 4 KiB`;
+    byId('padded-size').textContent = `${recordCount * 4} KiB`;
+    byId('padding-size').textContent = `${new Intl.NumberFormat('en').format(recordCount * 4096 - framedBytes)} bytes`;
+  }
+
+  function renderScenario() {
+    const scenario = scenarios[byId('scenario').value] || scenarios.valid;
+    const list = byId('verification-steps');
+    list.replaceChildren();
+    for (let index = 0; index < steps.length; index++) {
+      const stopped = index === scenario.stop;
+      const unreached = scenario.stop >= 0 && index > scenario.stop;
+      const state = stopped ? 'blocked' : unreached ? 'unreached' : 'passed';
+      const item = create('li', undefined, `verification-step ${state}`);
+      const icon = create('span', stopped ? '×' : unreached ? '·' : '✓', 'step-icon');
+      icon.setAttribute('aria-hidden', 'true');
+      item.append(icon, create('span', steps[index], 'step-name'), create('span', stopped ? 'reject' : unreached ? 'not run' : 'pass', 'step-state'));
+      list.append(item);
+    }
+    const denied = scenario.stop >= 0;
+    byId('decision').className = `decision ${denied ? 'blocked' : 'accepted'}`;
+    byId('decision-symbol').textContent = denied ? '×' : '✓';
+    byId('decision-title').textContent = scenario.title;
+    byId('decision-description').textContent = scenario.detail;
+  }
+
+  function renderPalette() {
+    const selection = document.querySelector('input[name="compartment"]:checked');
+    const palette = palettes[selection.value];
+    byId('booklet-pane').dataset.palette = selection.value;
+    byId('booklet-title').textContent = `${palette.title} / ${palette.operation}`;
+  }
+
+  function plainRecord(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+  function limitedText(value, limit = 180) {
+    return typeof value === 'string' ? value.slice(0, limit) : null;
+  }
+  function finiteNumber(value) {
+    return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+  }
+  const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 1 });
+
+  function renderEvidence() {
+    const evidence = window.PALETTE_VALIDATION;
+    if (!plainRecord(evidence) || !plainRecord(evidence.demo)) return;
+    const demo = evidence.demo;
+    const bytes = finiteNumber(demo.ciphertextBytes);
+    const records = finiteNumber(demo.recordCount);
+    const seal = finiteNumber(demo.sealMs);
+    const open = finiteNumber(demo.openMs);
+    if ([bytes, records, seal, open].some((value) => value === null)) return;
+    byId('evidence-empty').hidden = true;
+    byId('evidence-loaded').hidden = false;
+    const measuredPalette = palettes[demo.palette];
+    byId('evidence-status').textContent = measuredPalette ? `Reported run · ${measuredPalette.title}` : 'Reported local run';
+    byId('measured-bytes').textContent = `${numberFormat.format(bytes / 1024)} KiB`;
+    byId('measured-records').textContent = String(records);
+    byId('measured-seal').textContent = `${numberFormat.format(seal)} ms`;
+    byId('measured-open').textContent = `${numberFormat.format(open)} ms`;
+    byId('measured-date').textContent = limitedText(evidence.generatedAt, 60) || 'Not supplied';
+    byId('measured-suite').textContent = limitedText(evidence.suite, 220) || 'Not supplied';
+    const commit = limitedText(evidence.sourceCommit, 80);
+    if (commit) {
+      byId('commit-row').hidden = false;
+      byId('measured-commit').textContent = commit;
+    }
+    const entries = plainRecord(evidence.tests) ? Object.entries(evidence.tests).slice(0, 30) : [];
+    for (const [key, value] of entries) {
+      const item = create('li');
+      let text;
+      let status = '';
+      if (typeof value === 'boolean') {
+        text = value ? 'Passed' : 'Failed';
+        status = value ? 'pass' : 'fail';
+      } else if (finiteNumber(value) !== null) {
+        text = String(value);
+      } else if (typeof value === 'string') {
+        text = value.slice(0, 80);
+      } else if (plainRecord(value)) {
+        if (typeof value.passed === 'number' && typeof value.total === 'number') text = `${value.passed} / ${value.total} passed`;
+        else if (typeof value.status === 'string') text = value.status.slice(0, 80);
+      }
+      if (!text) continue;
+      item.append(create('span', key.slice(0, 100)), create('strong', text, status));
+      byId('test-results').append(item);
+    }
+  }
+
+  byId('body-size').addEventListener('input', renderRecords);
+  byId('scenario').addEventListener('change', renderScenario);
+  for (const input of document.querySelectorAll('input[name="compartment"]')) input.addEventListener('change', renderPalette);
+  renderPalette();
+  renderRecords();
+  renderScenario();
+  renderEvidence();
+})();
+</script>
+</body>
+</html>
