@@ -1,0 +1,27 @@
+[
+  {
+    "source": "README.md",
+    "snapshot": "docs/PHASE4_README.md",
+    "sha256": "4710817c83f5e2f985681b17bee4218e1a707ae41729972834caf865d9d5e72d"
+  },
+  {
+    "source": "docs/VALIDATION.md",
+    "snapshot": "docs/PHASE4_VALIDATION.md",
+    "sha256": "83e30c2bc28e12cbbc233c6bcb3f5ebb1ab63995c26ad5d66d60712e907e1f9b"
+  },
+  {
+    "source": "validation.json",
+    "snapshot": "phase4-validation.json",
+    "sha256": "80b916f128d0707a62651cc5c0f6a8b98a6c10f8a0d92b394dee15a2889ac782"
+  },
+  {
+    "source": "docs/DESIGN.md",
+    "snapshot": "docs/PHASE4_DESIGN.md",
+    "sha256": "8ea28281860c3de0906953b94a69217a36fa08040573d49ce6b460961dd374e6"
+  },
+  {
+    "source": "docs/REQUIREMENTS.md",
+    "snapshot": "docs/PHASE4_REQUIREMENTS.md",
+    "sha256": "4b1110306652f70985f2a3bc251575ec2bc37398dcce0a53a102744dcddebd9d"
+  }
+]

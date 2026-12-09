@@ -1,0 +1,7 @@
+[
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+  "--build",
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+  "--parallel",
+  "3"
+]

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "previous_lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+  "repository": "https://github.com/bitcoin/bitcoin.git",
+  "release": "32.1",
+  "tag": "v32.1",
+  "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+  "commit": "f0de87f040621468b956f01f526a43a010310501",
+  "patches": [
+    {
+      "path": "patches/0001-private-regtest-transport.patch",
+      "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+    },
+    {
+      "path": "patches/0002-history-split-lab.patch",
+      "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+    },
+    {
+      "path": "patches/0003-fork-aware-psbt.patch",
+      "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870"
+    }
+  ],
+  "files": [
+    {
+      "path": "contrib/linearize/example-linearize.cfg",
+      "upstream_sha256": "b71afff542a549e38eb149d70495d2f146df52b227df5439ec16535b25fb6e83",
+      "baseline_sha256": "253d5ca6222eaa11c1964d6b4e65ad4230093c1669c590e74c89c8bf78c78d5a",
+      "split_sha256": "253d5ca6222eaa11c1964d6b4e65ad4230093c1669c590e74c89c8bf78c78d5a",
+      "psbt_sha256": "253d5ca6222eaa11c1964d6b4e65ad4230093c1669c590e74c89c8bf78c78d5a"
+    },
+    {
+      "path": "contrib/utxo-tools/utxo_to_sqlite.py",
+      "upstream_sha256": "532bb3ce8c84d1448b930b7f9195e97ce604da713c5d5e58c00ceff27490e9b9",
+      "baseline_sha256": "8ff9a685767c0cc483926d30448a68dcf47fcb0a0b17158d674b92ebb41cb6c4",
+      "split_sha256": "8ff9a685767c0cc483926d30448a68dcf47fcb0a0b17158d674b92ebb41cb6c4",
+      "psbt_sha256": "8ff9a685767c0cc483926d30448a68dcf47fcb0a0b17158d674b92ebb41cb6c4"
+    },
+    {
+      "path": "src/chainparams.cpp",
+      "upstream_sha256": "65cf974165b52d404545af7360cc310ab9c7c2d3e3c9ecfc363cf808286210de",
+      "baseline_sha256": "65cf974165b52d404545af7360cc310ab9c7c2d3e3c9ecfc363cf808286210de",
+      "split_sha256": "b6b041a0445ba37c0d93bffe86e359674415b21d095430eba01351cb3ff6aa24",
+      "psbt_sha256": "b6b041a0445ba37c0d93bffe86e359674415b21d095430eba01351cb3ff6aa24"
+    },
+    {
+      "path": "src/consensus/labsplit.h",
+      "upstream_sha256": null,
+      "baseline_sha256": null,
+      "split_sha256": "6b1f168eac40a86681f29129ba022875d420c73f44d04271737e6d3cd5f0e130",
+      "psbt_sha256": "6b1f168eac40a86681f29129ba022875d420c73f44d04271737e6d3cd5f0e130"
+    },
+    {
+      "path": "src/consensus/params.h",
+      "upstream_sha256": "21bc0a1421ca71b057325fac96ef1a7297b737a47c3231a6c7c7ff8e0598e2f0",
+      "baseline_sha256": "21bc0a1421ca71b057325fac96ef1a7297b737a47c3231a6c7c7ff8e0598e2f0",
+      "split_sha256": "d65f5cb41393abd72a09db9f60e7e5fae36c2e7a1f772898c3fb27eedfaf6de9",
+      "psbt_sha256": "d65f5cb41393abd72a09db9f60e7e5fae36c2e7a1f772898c3fb27eedfaf6de9"
+    },
+    {
+      "path": "src/core_io.cpp",
+      "upstream_sha256": "206ca979ed77122f996aa5febcfec962000c8363cb57a6779206ec8ba24d1201",
+      "baseline_sha256": "206ca979ed77122f996aa5febcfec962000c8363cb57a6779206ec8ba24d1201",
+      "split_sha256": "fa3a69b79f3c6f697eb9f91163e77cb25338dd85ec70d006b88da17c5c6f799a",
+      "psbt_sha256": "fa3a69b79f3c6f697eb9f91163e77cb25338dd85ec70d006b88da17c5c6f799a"
+    },
+    {
+      "path": "src/init.cpp",
+      "upstream_sha256": "9c1bcea496f20eeffbf1d8aa8167a7a6c806bcaf6881c89f239dbd78ec0a72fc",
+      "baseline_sha256": "9c1bcea496f20eeffbf1d8aa8167a7a6c806bcaf6881c89f239dbd78ec0a72fc",
+      "split_sha256": "0c50eeb992145e23bb8d945838d5113a376f3b3867e217553fd3abfb8d94be21",
+      "psbt_sha256": "0c50eeb992145e23bb8d945838d5113a376f3b3867e217553fd3abfb8d94be21"
+    },
+    {
+      "path": "src/interfaces/chain.h",
+      "upstream_sha256": "e04b34e2f2974bb56a675e266493ee8acad25b293a426392e7d5494248799cbb",
+      "baseline_sha256": "e04b34e2f2974bb56a675e266493ee8acad25b293a426392e7d5494248799cbb",
+      "split_sha256": "e04b34e2f2974bb56a675e266493ee8acad25b293a426392e7d5494248799cbb",
+      "psbt_sha256": "fe56fc7f94bbf92f13861695dd6895f389776f97c1345dae6449692f4700f9a0"
+    },
+    {
+      "path": "src/kernel/chainparams.cpp",
+      "upstream_sha256": "59b33fb0bcdf65a1d35f6bef01ce861d8ac77484237fd610f3a1cdaa6c879e8c",
+      "baseline_sha256": "a76bea8dbef995ec04315b4d964c87a679872b2895ef5a8be87e013fc28cb189",
+      "split_sha256": "8be9d64506ee5a009cbd6090d42bef6170b97a5c2e9af89024cda21674080b4c",
+      "psbt_sha256": "8be9d64506ee5a009cbd6090d42bef6170b97a5c2e9af89024cda21674080b4c"
+    },
+    {
+      "path": "src/kernel/chainparams.h",
+      "upstream_sha256": "81d17e805931bde2150a3b604120822fea6bcdaaf8f08bae5ff25dbb95768b5a",
+      "baseline_sha256": "81d17e805931bde2150a3b604120822fea6bcdaaf8f08bae5ff25dbb95768b5a",
+      "split_sha256": "a9ee60a1d42173f66a812e416c2a81833a643b777c668275e6f81f94685697e9",
+      "psbt_sha256": "a9ee60a1d42173f66a812e416c2a81833a643b777c668275e6f81f94685697e9"
+    },
+    {
+      "path": "src/node/interfaces.cpp",
+      "upstream_sha256": "e96f991fed767050b92b7f69a1f0fbe1d9060f5c37c3fd386e47add5d99c4ee8",
+      "baseline_sha256": "e96f991fed767050b92b7f69a1f0fbe1d9060f5c37c3fd386e47add5d99c4ee8",
+      "split_sha256": "e96f991fed767050b92b7f69a1f0fbe1d9060f5c37c3fd386e47add5d99c4ee8",
+      "psbt_sha256": "9065fa42d022c7b5c844763484481ac95d5e866dd3bc5d6ff1bb466a1e55ad90"
+    },
+    {
+      "path": "src/node/miner.cpp",
+      "upstream_sha256": "b80e58831251af42fdf9a9f3690cfafa23e2175fe87c951970017cc6533fb810",
+      "baseline_sha256": "b80e58831251af42fdf9a9f3690cfafa23e2175fe87c951970017cc6533fb810",
+      "split_sha256": "55d5d989a21298ffe30381d27c2444be053243c53919386b118ba3137a00152f",
+      "psbt_sha256": "55d5d989a21298ffe30381d27c2444be053243c53919386b118ba3137a00152f"
+    },
+    {
+      "path": "src/primitives/transaction.cpp",
+      "upstream_sha256": "82fdf15e4e4e08c60511428910bec05170cae594445d1b8b67e9fa9739d8fb9e",
+      "baseline_sha256": "82fdf15e4e4e08c60511428910bec05170cae594445d1b8b67e9fa9739d8fb9e",
+      "split_sha256": "048dcc918b67d55b04b62a2edb65a922ba8c335be15710409eb6fdca7907bc08",
+      "psbt_sha256": "048dcc918b67d55b04b62a2edb65a922ba8c335be15710409eb6fdca7907bc08"
+    },
+    {
+      "path": "src/primitives/transaction.h",
+      "upstream_sha256": "329c0f009edcda9dc2d3ff00e16066b1ff0f47d349a74c5cfb933aec4492c3fa",
+      "baseline_sha256": "329c0f009edcda9dc2d3ff00e16066b1ff0f47d349a74c5cfb933aec4492c3fa",
+      "split_sha256": "d030a850e3c523627a812fdfafc5239fb8ed9c72bd9a2f704ae39eb980625617",
+      "psbt_sha256": "d030a850e3c523627a812fdfafc5239fb8ed9c72bd9a2f704ae39eb980625617"
+    },
+    {
+      "path": "src/psbt.cpp",
+      "upstream_sha256": "34d2216140d63ff021e4f5d41028e390c8cc9b5a5e5149484e2b8ff1c80b34f4",
+      "baseline_sha256": "34d2216140d63ff021e4f5d41028e390c8cc9b5a5e5149484e2b8ff1c80b34f4",
+      "split_sha256": "ac8f2a95ca03b801f696d063d9fcf9f5c5af21bb1a5c147a26475af57fd74035",
+      "psbt_sha256": "87c4eed9354c28e878aa79625d5d928e0fd01a2c15bd5b36c6621041f660be4c"
+    },
+    {
+      "path": "src/psbt.h",
+      "upstream_sha256": "cc7139b01872981a16359ac332758b4a77ae9daab02088042d33adb601967b59",
+      "baseline_sha256": "cc7139b01872981a16359ac332758b4a77ae9daab02088042d33adb601967b59",
+      "split_sha256": "62dc5057fe17eb55f67c60e7e513517228378b171486859ddcf5146b925da01e",
+      "psbt_sha256": "a249a4987866118b25e0944d3ad8cdc3fcb03d14777682225c25af26195e62bc"
+    },
+    {
+      "path": "src/rpc/labsplit_psbt.h",
+      "upstream_sha256": null,
+      "baseline_sha256": null,
+      "split_sha256": null,
+      "psbt_sha256": "1ae67e7a469e71aa4a02df0ce6706c409b201243493cc5177fb70acfb8f1fa36"
+    },
+    {
+      "path": "src/rpc/mining.cpp",
+      "upstream_sha256": "c4f61838a65431e92e4cea58e90386e927ec5b9738d155ded149b8b7fb49bd14",
+      "baseline_sha256": "c4f61838a65431e92e4cea58e90386e927ec5b9738d155ded149b8b7fb49bd14",
+      "split_sha256": "cf536c8b9849fbdbf0929a0f3243040f90a85e6fb278f907ad16b4cb641d2bd5",
+      "psbt_sha256": "cf536c8b9849fbdbf0929a0f3243040f90a85e6fb278f907ad16b4cb641d2bd5"
+    },
+    {
+      "path": "src/rpc/rawtransaction.cpp",
+      "upstream_sha256": "238482ee66d8c17c2bac4f12f6224ba6352fa148dcb55ad7e86d335eaccfa1c5",
+      "baseline_sha256": "238482ee66d8c17c2bac4f12f6224ba6352fa148dcb55ad7e86d335eaccfa1c5",
+      "split_sha256": "238482ee66d8c17c2bac4f12f6224ba6352fa148dcb55ad7e86d335eaccfa1c5",
+      "psbt_sha256": "ef8b3bd377db1405f9f402966a95cff9e6cf8cdf8b14ba57cf3fa4cf64496d6b"
+    },
+    {
+      "path": "src/rpc/rawtransaction_util.cpp",
+      "upstream_sha256": "996ee9b15a8d6c53d649f034f9544c032426fae5403e4f94856e9015512832e1",
+      "baseline_sha256": "996ee9b15a8d6c53d649f034f9544c032426fae5403e4f94856e9015512832e1",
+      "split_sha256": "3c4afc86c853787eee2150cb93899d6970220c4893069119e427ce7d6a42ae25",
+      "psbt_sha256": "3c4afc86c853787eee2150cb93899d6970220c4893069119e427ce7d6a42ae25"
+    },
+    {
+      "path": "src/script/interpreter.cpp",
+      "upstream_sha256": "57a6f328c7e6202f499e48366a86eb26e09c8ebb78e92eef7e839207230be333",
+      "baseline_sha256": "57a6f328c7e6202f499e48366a86eb26e09c8ebb78e92eef7e839207230be333",
+      "split_sha256": "0f4c90ea469d2e9561f421c62a20f5f4a3b5558a59cdf90ad6117bb18c3217d9",
+      "psbt_sha256": "0f4c90ea469d2e9561f421c62a20f5f4a3b5558a59cdf90ad6117bb18c3217d9"
+    },
+    {
+      "path": "src/test/CMakeLists.txt",
+      "upstream_sha256": "2296c52cfb08cb44901f97d14ca0529d43baba3d01c48f6e13d726ef2a4ed7f6",
+      "baseline_sha256": "2296c52cfb08cb44901f97d14ca0529d43baba3d01c48f6e13d726ef2a4ed7f6",
+      "split_sha256": "17cf8f8879289deb59858c755069c4621998c8991c0ad8bed89243ae5ad47778",
+      "psbt_sha256": "17cf8f8879289deb59858c755069c4621998c8991c0ad8bed89243ae5ad47778"
+    },
+    {
+      "path": "src/test/labsplit_tests.cpp",
+      "upstream_sha256": null,
+      "baseline_sha256": null,
+      "split_sha256": "b899ae70263945cf12bdf07847afe55c70c9e3a8e0400fa6fe0e3d939cf29129",
+      "psbt_sha256": "d7bb00ec5a864fb7cdce28b6416e7e221c96aec130fae6ffa3ff9ed11b86d314"
+    },
+    {
+      "path": "src/validation.cpp",
+      "upstream_sha256": "8626f665975c1c508b26b8b42210d2ab465f363b70804c1773f4d57f2872d6f0",
+      "baseline_sha256": "8626f665975c1c508b26b8b42210d2ab465f363b70804c1773f4d57f2872d6f0",
+      "split_sha256": "9e8dda2743b71ebf04ec1ffe368a6c8e4cbf9884184d8b0dbdd3bf8007425531",
+      "psbt_sha256": "9e8dda2743b71ebf04ec1ffe368a6c8e4cbf9884184d8b0dbdd3bf8007425531"
+    },
+    {
+      "path": "src/wallet/coincontrol.h",
+      "upstream_sha256": "e6093949a9be4b6aa4d4b2cbaed26a3bfd1ccf936503cd490c6bc2b2bb8d3ca6",
+      "baseline_sha256": "e6093949a9be4b6aa4d4b2cbaed26a3bfd1ccf936503cd490c6bc2b2bb8d3ca6",
+      "split_sha256": "6c370787069da351a947c998b14c89d5e1b6245359f13ef9afb2447084ef159f",
+      "psbt_sha256": "6c370787069da351a947c998b14c89d5e1b6245359f13ef9afb2447084ef159f"
+    },
+    {
+      "path": "src/wallet/rpc/spend.cpp",
+      "upstream_sha256": "cfde33b7823662ab056a1dca336f3c6de5dea6f510765379b8c11b878d847f8b",
+      "baseline_sha256": "cfde33b7823662ab056a1dca336f3c6de5dea6f510765379b8c11b878d847f8b",
+      "split_sha256": "cfde33b7823662ab056a1dca336f3c6de5dea6f510765379b8c11b878d847f8b",
+      "psbt_sha256": "03465c7f3892e382d476ef9d3a56e9b4171d1ac3ec0bbe4db10d9c5e4ea2da53"
+    },
+    {
+      "path": "src/wallet/spend.cpp",
+      "upstream_sha256": "7c338f627d0bd0c8d580691d27e916fae137c69dd536e4ff2c8343918b3eafe9",
+      "baseline_sha256": "7c338f627d0bd0c8d580691d27e916fae137c69dd536e4ff2c8343918b3eafe9",
+      "split_sha256": "76e88811877160679e7d00d2cc71f5003e8ce15380555d6740eb2c6914d79556",
+      "psbt_sha256": "76e88811877160679e7d00d2cc71f5003e8ce15380555d6740eb2c6914d79556"
+    },
+    {
+      "path": "test/functional/data/util/getchainparams-regtest.json",
+      "upstream_sha256": "461ec3109e54b5c2e24f365c2d57729fa8223f8ac32e477c52306a1b2089320a",
+      "baseline_sha256": "250a8c680195facdff262a8690a94fce46b06ff6a5f41862a54abc8973a9c298",
+      "split_sha256": "250a8c680195facdff262a8690a94fce46b06ff6a5f41862a54abc8973a9c298",
+      "psbt_sha256": "250a8c680195facdff262a8690a94fce46b06ff6a5f41862a54abc8973a9c298"
+    },
+    {
+      "path": "test/functional/feature_labsplit.py",
+      "upstream_sha256": null,
+      "baseline_sha256": null,
+      "split_sha256": "e2e82952438bf23a8e1e122bc4ae0c163ee2b7d160ae411931f33317b5bb7e2f",
+      "psbt_sha256": "aac9bb8d159f0e350c9ad907991386948b485cdbaa2cf0c2c915c172359dacc7"
+    },
+    {
+      "path": "test/functional/feature_labsplit_psbt.py",
+      "upstream_sha256": null,
+      "baseline_sha256": null,
+      "split_sha256": null,
+      "psbt_sha256": "e9dac9336c7c9fe879693354db88c61d292f435f3ce6e247fe1d962098e55d16"
+    },
+    {
+      "path": "test/functional/feature_loadblock.py",
+      "upstream_sha256": "64c38154e7124a25b216bc491652d13fbcf32f3d569da1015dc2056c8f5933fc",
+      "baseline_sha256": "c8fa510bcd0e1dba0ba5bf0f3bcfd4e4f19ccb1c6a014a42f06547ed5efe6d81",
+      "split_sha256": "c8fa510bcd0e1dba0ba5bf0f3bcfd4e4f19ccb1c6a014a42f06547ed5efe6d81",
+      "psbt_sha256": "c8fa510bcd0e1dba0ba5bf0f3bcfd4e4f19ccb1c6a014a42f06547ed5efe6d81"
+    },
+    {
+      "path": "test/functional/test_framework/messages.py",
+      "upstream_sha256": "976c1f77654f2a172397cfc380bdc5f323b7582bd71d995c91d4be01bebe8408",
+      "baseline_sha256": "1186123479c52ad2aa08a976d59415f56f24190df6c73879546ec0e88753e6bd",
+      "split_sha256": "239aa77154ca6e61c1127ac0085415012b6743a83b00d6b20d510c7c3cc9ed26",
+      "psbt_sha256": "239aa77154ca6e61c1127ac0085415012b6743a83b00d6b20d510c7c3cc9ed26"
+    },
+    {
+      "path": "test/functional/test_framework/script.py",
+      "upstream_sha256": "82e250fadd393b972ae9d5d508f458fc872ea0dd947ca162693a006c3e488bbf",
+      "baseline_sha256": "82e250fadd393b972ae9d5d508f458fc872ea0dd947ca162693a006c3e488bbf",
+      "split_sha256": "5df2fd1bec8725cb5fb47efbc5f92d42566b92eb345810d8e297f75d20f5fbab",
+      "psbt_sha256": "5df2fd1bec8725cb5fb47efbc5f92d42566b92eb345810d8e297f75d20f5fbab"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "bitcoin-innovation-lab/lpsbt-fee-review/v1",
+  "source_provenance": "IMPORTED",
+  "status": "FEE_REPLACEMENT_REVIEWED",
+  "passes_selected_review_policy": true,
+  "approved": true,
+  "approval_scope": "Restricted offline byte/evidence predicates only; no owner authorization",
+  "context": {
+    "profile_version": 1,
+    "activation_height": 104,
+    "anchor_hash": "53e498e55ea18f31c21b809ee6d0a543ad3f7e38ef02cb5ba65dd3b96384087e",
+    "chain_id": "0266ed9806cff3bf89edf1bfbd875684962fe0646315ce8e5a57d75635dad8d2",
+    "manifest_hash": "72821cd36ad6d3baa6ddbc370581782e1f579893e72f9fac929e3a0ccb1935d5"
+  },
+  "policy": {
+    "profile": "same-inputs-one-change/v1",
+    "expected_original_intent_digest": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+    "original_change_index": 1,
+    "maximum_additional_fee_sats": 100000,
+    "maximum_total_fee_sats": 200000,
+    "change_selection_source": "INDEPENDENT_CALLER_SELECTION_REQUIRED",
+    "change_ownership_verified": false
+  },
+  "original": {
+    "container": {
+      "format": "PRIVATE_LPSBT",
+      "psbt_version": 2,
+      "byte_length": 861,
+      "sha256": "f9015a21bf13f12ea9f7314a95ea1882cdbb9a2974d818d91aca9f16d48eafd9"
+    },
+    "review_subject_digest": "3cd7ffff4e5159144bedb6c8679d4938df141f48bd0db3060c9d9b5218c3aa7e",
+    "unsigned_intent_digest": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+    "unsigned_txid": "a0805d52d075f2b1eeed73b1e9413588b70c40b965ab0f13b9ff60f760b80cbc",
+    "psbt_unique_id": "2dfff3c53869534a066398c7d6af621271f791a87ffe8a3971a164a19901de82",
+    "transaction_version": 2,
+    "locktime": 101,
+    "input_count": 1,
+    "output_count": 2,
+    "all_input_values_bound_to_txids": true,
+    "conditional_fee_sats": 328
+  },
+  "replacement": {
+    "container": {
+      "format": "PRIVATE_LPSBT",
+      "psbt_version": 2,
+      "byte_length": 861,
+      "sha256": "0c6ff8f39755b94ed8853329800463f5bd8825fdcb06dfb1f382bd858d33c42e"
+    },
+    "review_subject_digest": "ce4ca0fee95655fe7d32e076d382ac75336adbc8a8eaefd15b8227e3911a8a45",
+    "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+    "unsigned_txid": "27b59a01c9ab563b744e00ccfd5d4d74b8d3923958ce9b808f0c6f164f22700b",
+    "psbt_unique_id": "96e99375647700d516855e224c0e6f1faccf9ecaa31b774a1a7e8e7a00dfa318",
+    "transaction_version": 2,
+    "locktime": 101,
+    "input_count": 1,
+    "output_count": 2,
+    "all_input_values_bound_to_txids": true,
+    "conditional_fee_sats": 1640
+  },
+  "change": {
+    "original_index": 1,
+    "replacement_index": 1,
+    "removed": false,
+    "script_pubkey_hex": "0014838ceef9001436b3376d09e42324ca23917f45a5",
+    "original_amount_sats": 899999672,
+    "replacement_amount_sats": 899998360,
+    "recipient_outputs_preserved": 1
+  },
+  "fees": {
+    "original_conditional_fee_sats": 328,
+    "replacement_conditional_fee_sats": 1640,
+    "additional_fee_from_same_inputs_sats": 1312,
+    "additional_fee_within_selected_cap": true,
+    "total_fee_within_selected_cap": true,
+    "complete_txid_bound_evidence_in_both_containers": true,
+    "conditional_on_chain_and_spend_validity": true,
+    "fee_rate_evaluated": false
+  },
+  "checks": {
+    "trusted_manifest_and_original_intent_match": true,
+    "exact_context_preserved": true,
+    "version_and_locktime_preserved": true,
+    "ordered_input_outpoints_and_sequences_preserved": true,
+    "recipient_outputs_preserved": true,
+    "only_selected_change_reduced_or_removed": true,
+    "known_signature_final_and_nonce_fields_absent": true,
+    "unsigned_intent_changed": true
+  },
+  "advisory": {
+    "original_intent_acknowledgement_applies_to_replacement": false,
+    "fresh_acknowledgement_needed_for_replacement_intent": true,
+    "any_certificate_authenticated_by_this_review": false
+  },
+  "authority": {
+    "spending_authority": false,
+    "consensus_authority": false,
+    "owner_authorization_supplied": false,
+    "broadcast_authority": false
+  },
+  "not_verified": [
+    "independent origin of manifest, original intent, change selection and fee caps",
+    "change ownership or recipient identity",
+    "original transaction broadcast, confirmation or replacement status",
+    "anchor existence, active ancestry and current chain height",
+    "input unspent status and all consensus conditions",
+    "owner signatures, script execution and opaque metadata semantics",
+    "final signed size, fee rate and native mempool replacement policy",
+    "advisory authentication, expiry and durable replay state"
+  ],
+  "subject_digest": "cb2b47775a15a5e2dfc5d006f4727e9f4d11ae55f6ffe2fa32dc34653c0f1103"
+}

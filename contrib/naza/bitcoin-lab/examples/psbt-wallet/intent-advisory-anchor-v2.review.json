@@ -1,0 +1,131 @@
+{
+  "schema": "bitcoin-innovation-lab/lpsbt-intent-review/v1",
+  "source_provenance": "IMPORTED",
+  "context": {
+    "profile_version": 1,
+    "activation_height": 104,
+    "anchor_hash": "1e6654f3b2d682d2ed4d382f858c0434cfd85b743b76bf0cd7eb512600bac04b",
+    "chain_id": "f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd",
+    "manifest_hash": "34fe6968dce1d2cdb7d072a4db5577cf4fcb9d733e038ddb2d99726f802aa7de"
+  },
+  "container": {
+    "format": "PRIVATE_LPSBT",
+    "psbt_version": 2,
+    "byte_length": 970,
+    "sha256": "4e7bbd65b42026cb99ecbe8c66b8712812caadd51d04899549cde6e9b71d2495"
+  },
+  "transaction": {
+    "unsigned_txid": "63c8606736ef4dc9d7842bb629e1fff46130018e5fbe4d55baa96e9805aa0f6c",
+    "psbt_unique_id": "9ef7912f75b3aec4f787d87d4a537dd433655f1fb3ffe148341798baa90c0a97",
+    "unsigned_base_hex": "02000000000201708730c2384dbafbcee226335721f378930672e9e916019bd9e9ab4a479a45830400000000fdffffff03069de60500000000160014efb88232c1d05750bbf4d0df947a3dda2bd7790000e9a43500000000160014d6e550fc21da82af18c30b8acac7ebb918899b550000000000000000266a244e5a415263656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6bd22555c2d475846aa10298004fcd9cbd91c069f3c306c6fe820be54cfed05f200000000",
+    "base_bytes": 194,
+    "version": 2,
+    "locktime": 0,
+    "chain_id": "f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd",
+    "inputs": [
+      {
+        "index": 0,
+        "txid": "83459a474aabe9d99b0116e9e972069378f321573326e2cefbba4d38c2308770",
+        "vout": 4,
+        "sequence": 4294967293,
+        "supplied_prevout": {
+          "amount_sats": 999000000,
+          "amount_btc": "9.99000000",
+          "script_pubkey_hex": "0014efb88232c1d05750bbf4d0df947a3dda2bd77900",
+          "script_type_hint": "p2wpkh"
+        },
+        "value_source": "TXID_BOUND_PREVIOUS_TRANSACTION",
+        "unspent_status_verified": false,
+        "declared_sighash": null
+      }
+    ],
+    "outputs": [
+      {
+        "index": 0,
+        "amount_sats": 98999558,
+        "amount_btc": "0.98999558",
+        "script_pubkey_hex": "0014efb88232c1d05750bbf4d0df947a3dda2bd77900",
+        "script_type_hint": "p2wpkh"
+      },
+      {
+        "index": 1,
+        "amount_sats": 900000000,
+        "amount_btc": "9.00000000",
+        "script_pubkey_hex": "0014d6e550fc21da82af18c30b8acac7ebb918899b55",
+        "script_type_hint": "p2wpkh"
+      },
+      {
+        "index": 2,
+        "amount_sats": 0,
+        "amount_btc": "0.00000000",
+        "script_pubkey_hex": "6a244e5a415263656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6",
+        "script_type_hint": "op_return"
+      }
+    ]
+  },
+  "amounts": {
+    "output_total_sats": 998999558,
+    "txid_bound_input_total_sats": 999000000,
+    "all_input_values_bound_to_txids": true,
+    "fee_from_txid_bound_prevouts_sats": 442,
+    "fee_is_conditional_on_chain_and_spend_validity": true
+  },
+  "signing_metadata": {
+    "signature_entries": 0,
+    "inputs_with_final_fields": 1,
+    "v2_modifiable_flags": 0,
+    "inputs_modifiable": false,
+    "outputs_modifiable": false,
+    "has_sighash_single_flag": false,
+    "signatures_verified": false
+  },
+  "opaque_metadata": [
+    {
+      "scope": "input",
+      "index": 0,
+      "type": 8,
+      "key_sha256": "beead77994cf573341ec17b58bbf7eb34d2711c993c1d976b128b3188dc1829a",
+      "value_bytes": 107,
+      "value_sha256": "1a99255f0f763f8474493937be1f39cb1549c707306ba1d87b26a10ba6e822da"
+    },
+    {
+      "scope": "output",
+      "index": 0,
+      "type": 2,
+      "key_sha256": "8a85563549e6a277191470f7a7fb19f97f9b3fdd677c9f933b81fc9777dfcb08",
+      "value_bytes": 24,
+      "value_sha256": "b555e4877aee8e36f8bb54fc973470418358a4b29d7ff26e6e30c7c9f5e4a86d"
+    },
+    {
+      "scope": "output",
+      "index": 1,
+      "type": 2,
+      "key_sha256": "146529539315a5bd2cac196c49435f83ca65c2254f945fabc3c31d7cdec3de6a",
+      "value_bytes": 24,
+      "value_sha256": "fb5eee70ead977b895c20be88903c00b7b0740c4233e89c44e27ac0157ffa6e2"
+    }
+  ],
+  "checks": {
+    "expected_manifest_digest_matches": true,
+    "context_matches_manifest": true,
+    "unsigned_domain_matches_context": true,
+    "bounded_canonical_structure_parsed": true
+  },
+  "authority": {
+    "spending_authority": false,
+    "consensus_authority": false,
+    "naza_required_for_spending": false
+  },
+  "not_verified": [
+    "manifest trust origin",
+    "anchor existence and active ancestry",
+    "input unspent status",
+    "signatures and public-key curve membership",
+    "script execution",
+    "consensus or mempool acceptance",
+    "opaque metadata semantics",
+    "recipient identity or output ownership"
+  ],
+  "subject_digest": "7db2a36605583ea05cc4939e6c204a741cb16deee4d28dd0bdfed3d5ba89c26c",
+  "unsigned_intent_digest": "1bb516749566b1909c5c47546563001f4e9cec56ef454d4fbcd0f50ffca5d7e5"
+}

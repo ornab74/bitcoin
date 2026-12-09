@@ -1,0 +1,130 @@
+{
+  "branches": {
+    "null": {
+      "counts": {
+        "00": [
+          1047,
+          1033,
+          988,
+          1028
+        ],
+        "01": [
+          1009,
+          1008,
+          1011,
+          1068
+        ],
+        "10": [
+          1036,
+          967,
+          1081,
+          1012
+        ],
+        "11": [
+          1033,
+          976,
+          1039,
+          1048
+        ]
+      },
+      "expected_chsh": "0.000000000000",
+      "expected_classification": "local-compatible",
+      "oracle_axioms": [],
+      "provenance": "SIMULATED",
+      "sampled_chsh": "0.011230468750"
+    },
+    "oracle": {
+      "counts": {
+        "00": [
+          1887,
+          193,
+          174,
+          1842
+        ],
+        "01": [
+          1833,
+          184,
+          188,
+          1891
+        ],
+        "10": [
+          1813,
+          190,
+          188,
+          1905
+        ],
+        "11": [
+          189,
+          1820,
+          1888,
+          199
+        ]
+      },
+      "expected_chsh": "3.315218613007",
+      "expected_classification": "beyond-quantum-bound",
+      "oracle_axioms": [
+        "post_quantum_correlation"
+      ],
+      "provenance": "ASSUMED-IMPOSSIBLE",
+      "sampled_chsh": "3.265136718750"
+    },
+    "physical": {
+      "counts": {
+        "00": [
+          1712,
+          368,
+          341,
+          1675
+        ],
+        "01": [
+          1651,
+          366,
+          319,
+          1760
+        ],
+        "10": [
+          1654,
+          349,
+          361,
+          1732
+        ],
+        "11": [
+          349,
+          1660,
+          1720,
+          367
+        ]
+      },
+      "expected_chsh": "2.630437226014",
+      "expected_classification": "quantum-compatible",
+      "oracle_axioms": [],
+      "provenance": "SIMULATED",
+      "sampled_chsh": "2.623046875000"
+    }
+  },
+  "context": {
+    "chain": "regtest",
+    "lab_id": "bitcoin-innovation-lab-v1",
+    "recording_sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+    "source_provenance": "IMPORTED",
+    "source_url": "https://x.com/i/spaces/1evZRBJpkedoBm"
+  },
+  "limitations": [
+    "Synthetic centralized joint sampling; no physical Bell experiment or spacelike separation.",
+    "The oracle branch declares post_quantum_correlation; it is not a prediction of quantum theory.",
+    "PR-box correlations do not themselves provide controllable faster-than-light communication.",
+    "No real observation, private-key access, mining advantage, or cryptographic security proof is provided.",
+    "A digest or chain inclusion authenticates neither the truth of a claim nor a measurement source.",
+    "The recording hash identifies imported source bytes; its claims are not independently verified."
+  ],
+  "scenario": {
+    "oracle_strength_ppm": 500000,
+    "provenance": "SIMULATED",
+    "sampler": "python-mt19937-getrandbits-v1/common-random-numbers",
+    "scenario_id": "quantum-lab-001",
+    "seed": 7,
+    "shots_per_setting": 4096,
+    "visibility_ppm": 930000
+  },
+  "schema": "bitcoin-innovation-lab/chsh-v1"
+}

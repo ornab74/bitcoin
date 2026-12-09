@@ -1,0 +1,55 @@
+{
+  "schema": "bitcoin-innovation-lab/public-evidence-package/v1",
+  "native_report": "docs/native-split/integrated-report.json",
+  "chain_id": "54112534cad82a8b2b60a9372fffb639b8c2a3de2608af5815fbe7f068652f67",
+  "source_provenance": "SIMULATED",
+  "crypto_signatures_executed": true,
+  "native_anchor_executed": true,
+  "physical_claim_verified": false,
+  "original_naza_inference_executed": false,
+  "independent_human_reviewers_demonstrated": false,
+  "generated_private_key_files_included": false,
+  "certificate_hash_semantics": "SHA256 of exact certificate.json bytes, including final newline",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2121,
+      "sha256": "9ee2f18df3b80898cdd234b5052326b8a98fce5f4961b41c83c4508cc1813f66"
+    },
+    {
+      "path": "certificate.json",
+      "bytes": 21562,
+      "sha256": "bf0fa270450089a635707d207802e76463ae692eb259838ba5caec95ca8d77ba"
+    },
+    {
+      "path": "context.json",
+      "bytes": 428,
+      "sha256": "4051271188c90f9c29f05e79a550f3204b9ee6db61398672b8da0e5bd47fa5eb"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 813,
+      "sha256": "f27554f0e7b9d7d6ecff06fdc2540feb2d0f3b6ebb6f82e16d0a000ff5e41d67"
+    },
+    {
+      "path": "native-anchor-receipt.json",
+      "bytes": 903,
+      "sha256": "0f508d0a9666fd2a17691be5c8be8e445f89467454c04a9f03d0cfe95688ced6"
+    },
+    {
+      "path": "record.json",
+      "bytes": 1849,
+      "sha256": "2058210dffede69ed0cb3ad9f8b56f9856f84a2fe37ec229744a0cd1d84376e4"
+    },
+    {
+      "path": "registry.json",
+      "bytes": 16755,
+      "sha256": "f2d9ce23ba011173314343d526cb9db2d77545975a13a1c81f662ac3ee55c2e5"
+    },
+    {
+      "path": "report.json",
+      "bytes": 2257,
+      "sha256": "0d7f61e0e174489b218a749e538d7d56aeaf03695f0f2e1570f3306127ee8a86"
+    }
+  ]
+}

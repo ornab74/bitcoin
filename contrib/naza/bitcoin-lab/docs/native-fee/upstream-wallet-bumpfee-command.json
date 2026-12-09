@@ -1,0 +1,8 @@
+[
+  "python3",
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/test/functional/wallet_bumpfee.py",
+  "--configfile=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/test/config.ini",
+  "--tmpdir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/wallet-bumpfee-nodes",
+  "--cachedir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/wallet-bumpfee-cache",
+  "--portseed=193"
+]

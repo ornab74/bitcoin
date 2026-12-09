@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "error": "WRONG_CONTEXT",
+  "stderr": "Lab PSBT advisory refused: WRONG_CONTEXT: Certificate context does not bind the reviewed unsigned intent\n",
+  "old_advisory_rejected": true,
+  "replacement_vector": "taproot-v2-replacement-unsigned"
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "bitcoin-innovation-lab/naza-fee-replacement-anchor/v1",
+  "chain_id": "0266ed9806cff3bf89edf1bfbd875684962fe0646315ce8e5a57d75635dad8d2",
+  "certificate_sha256": "c20dd97729dd6c4dce1984edb5bf0fe941294f078c743b842ac6594b8d292c88",
+  "reviewed_replacement_txid": "27b59a01c9ab563b744e00ccfd5d4d74b8d3923958ce9b808f0c6f164f22700b",
+  "anchor_txid": "fe9071300e85e6a1a195bed13979c998415d914bc74c40871e3f78763727501c",
+  "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+  "blockhash": "71151d2272b9b639b4076617a6a444893b39d0ebf3e2b5135be51029bef19698",
+  "height": 105,
+  "script_pubkey": "6a244e5a4152c20dd97729dd6c4dce1984edb5bf0fe941294f078c743b842ac6594b8d292c88",
+  "txoutproof": "00000020a63eb05ecaf6c9b3a5c332dd71a99f63421c398298082b52c1b1f92133dd8d0aa1de60d28ff1b5daf79e95281a74afb14148c9b89fcbfc9ad952ca909f0456478527196bffff7f200000000005000000027631b0c3f5a22f61c5f1f0b983590c96afcc31da6569a524dfacc14533df4d911c50273776783f1e87404cc74b915d4198c97939d1be95a1a1e6850e307190fe011d",
+  "active_chain_verified_after_reindex": true,
+  "spending_authority": false,
+  "physical_claim_verified": false
+}

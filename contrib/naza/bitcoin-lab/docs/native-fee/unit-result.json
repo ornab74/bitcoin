@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/ctest",
+    "--test-dir",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+    "--output-on-failure",
+    "--output-junit",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/unit-results.xml",
+    "--parallel",
+    "2",
+    "-R",
+    "^(labsplit_tests|feebumper_tests|psbt_tests|psbt_wallet_tests|sighash_tests|transaction_tests|txvalidationcache_tests|serialize_tests|script_tests|mempool_tests|miner_tests)$"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 4.354,
+  "log": "unit.log"
+}

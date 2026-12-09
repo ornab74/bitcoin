@@ -1,0 +1,5 @@
+2026-12-09T10:03:30.471833Z TestFramework (INFO): PRNG seed is: 4649039751489693775
+2026-12-09T10:03:30.522746Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/nodes-attempt-1
+2026-12-09T10:03:33.209795Z TestFramework (INFO): Stopping nodes
+2026-12-09T10:03:33.210015Z TestFramework (INFO): Cleaning up /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/nodes-attempt-1 on exit
+2026-12-09T10:03:33.210072Z TestFramework (INFO): Tests successful

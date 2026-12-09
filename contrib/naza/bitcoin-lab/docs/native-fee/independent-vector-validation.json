@@ -1,0 +1,414 @@
+{
+  "activation_height": 104,
+  "authority": {
+    "consensus_authority": false,
+    "original_naza_model_executed": false,
+    "physical_claim_verified": false,
+    "spending_authority": false
+  },
+  "chain_id": "0266ed9806cff3bf89edf1bfbd875684962fe0646315ce8e5a57d75635dad8d2",
+  "evidence_boundary": "Fresh parsing and fee comparisons equal saved reviews. Native scenario compared every vector transaction ID and PSBT unique ID against RPC. This pass verifies actual advisory signatures and their binding but does not rerun native nodes, owner signature/script validation, current UTXO/mempool eligibility or full Merkle-proof verification.",
+  "fee_review_count": 3,
+  "fee_reviews": [
+    {
+      "change": {
+        "original_amount_sats": 899999652,
+        "original_index": 1,
+        "recipient_outputs_preserved": 1,
+        "removed": false,
+        "replacement_amount_sats": 899998260,
+        "replacement_index": 1,
+        "script_pubkey_hex": "00149c70ecfeacb848dd5b8d451ba9e1614579955c8b"
+      },
+      "fees": {
+        "additional_fee_from_same_inputs_sats": 1392,
+        "additional_fee_within_selected_cap": true,
+        "complete_txid_bound_evidence_in_both_containers": true,
+        "conditional_on_chain_and_spend_validity": true,
+        "fee_rate_evaluated": false,
+        "original_conditional_fee_sats": 348,
+        "replacement_conditional_fee_sats": 1740,
+        "total_fee_within_selected_cap": true
+      },
+      "fresh_review_matches_native_and_saved": true,
+      "name": "segwit-v0",
+      "original_unsigned_intent": "9874d8624b73c66048a3395a49e9a1a4af871181a6719581992a04dd68a41928",
+      "replacement_unsigned_intent": "1c93406bbf1d96e21171e45c44c17179e7abcf5f36e99be5967c5ece1bfc81b1",
+      "review_subject_digest": "3c214b6083d6ec62a3482118e07502c942010b4272c6560e9a493f8c99bbf56a"
+    },
+    {
+      "change": {
+        "original_amount_sats": 899999672,
+        "original_index": 1,
+        "recipient_outputs_preserved": 1,
+        "removed": false,
+        "replacement_amount_sats": 899998360,
+        "replacement_index": 1,
+        "script_pubkey_hex": "0014838ceef9001436b3376d09e42324ca23917f45a5"
+      },
+      "fees": {
+        "additional_fee_from_same_inputs_sats": 1312,
+        "additional_fee_within_selected_cap": true,
+        "complete_txid_bound_evidence_in_both_containers": true,
+        "conditional_on_chain_and_spend_validity": true,
+        "fee_rate_evaluated": false,
+        "original_conditional_fee_sats": 328,
+        "replacement_conditional_fee_sats": 1640,
+        "total_fee_within_selected_cap": true
+      },
+      "fresh_review_matches_native_and_saved": true,
+      "name": "taproot-v2",
+      "original_unsigned_intent": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+      "replacement_unsigned_intent": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+      "review_subject_digest": "cb2b47775a15a5e2dfc5d006f4727e9f4d11ae55f6ffe2fa32dc34653c0f1103"
+    },
+    {
+      "change": {
+        "original_amount_sats": 2036,
+        "original_index": 1,
+        "recipient_outputs_preserved": 1,
+        "removed": true,
+        "replacement_amount_sats": 0,
+        "replacement_index": null,
+        "script_pubkey_hex": "001438341a932490fe00f37d915e0e915271703c529d"
+      },
+      "fees": {
+        "additional_fee_from_same_inputs_sats": 2036,
+        "additional_fee_within_selected_cap": true,
+        "complete_txid_bound_evidence_in_both_containers": true,
+        "conditional_on_chain_and_spend_validity": true,
+        "fee_rate_evaluated": false,
+        "original_conditional_fee_sats": 484,
+        "replacement_conditional_fee_sats": 2520,
+        "total_fee_within_selected_cap": true
+      },
+      "fresh_review_matches_native_and_saved": true,
+      "name": "change-removal-v0",
+      "original_unsigned_intent": "4f7e99f4580ad2e37c61b054bd37cd029153e3957cfe52ed94418f6cc8e6feaf",
+      "replacement_unsigned_intent": "33005600bebdbd470da09d6165d521b4357922d8c83c101306e9596cf2a4ad9c",
+      "review_subject_digest": "71a50ca31dac8ecc9fd770296230e3cd893c58be521f1d4d2538138ab1181745"
+    }
+  ],
+  "funded_signed_pairs": [
+    {
+      "exact_container_changed": true,
+      "pair": [
+        "original-funded",
+        "original-signed"
+      ],
+      "unsigned_intent_and_bytes_preserved": true,
+      "workflow": "segwit-v0"
+    },
+    {
+      "exact_container_changed": true,
+      "pair": [
+        "replacement-unsigned",
+        "replacement-signed"
+      ],
+      "unsigned_intent_and_bytes_preserved": true,
+      "workflow": "segwit-v0"
+    },
+    {
+      "exact_container_changed": true,
+      "pair": [
+        "original-funded",
+        "original-signed"
+      ],
+      "unsigned_intent_and_bytes_preserved": true,
+      "workflow": "taproot-v2"
+    },
+    {
+      "exact_container_changed": true,
+      "pair": [
+        "replacement-unsigned",
+        "replacement-signed"
+      ],
+      "unsigned_intent_and_bytes_preserved": true,
+      "workflow": "taproot-v2"
+    },
+    {
+      "exact_container_changed": true,
+      "pair": [
+        "original-funded",
+        "original-signed"
+      ],
+      "unsigned_intent_and_bytes_preserved": true,
+      "workflow": "change-removal-v0"
+    },
+    {
+      "exact_container_changed": true,
+      "pair": [
+        "replacement-unsigned",
+        "replacement-signed"
+      ],
+      "unsigned_intent_and_bytes_preserved": true,
+      "workflow": "change-removal-v0"
+    }
+  ],
+  "height_source": "Recorded native final_height, not a fresh RPC query",
+  "hybrid_binding_verifications": [
+    {
+      "certificate": "original-intent-advisory",
+      "reviewer_key_quorum": 3,
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+      "unsigned_intent_digest": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+      "vector": "taproot-v2-original-funded"
+    },
+    {
+      "certificate": "original-intent-advisory",
+      "reviewer_key_quorum": 3,
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+      "unsigned_intent_digest": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+      "vector": "taproot-v2-original-signed"
+    },
+    {
+      "certificate": "replacement-intent-advisory",
+      "reviewer_key_quorum": 3,
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+      "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+      "vector": "taproot-v2-replacement-unsigned"
+    },
+    {
+      "certificate": "replacement-intent-advisory",
+      "reviewer_key_quorum": 3,
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+      "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+      "vector": "taproot-v2-replacement-signed"
+    }
+  ],
+  "intent_certificate": {
+    "anchor_transaction": "fe9071300e85e6a1a195bed13979c998415d914bc74c40871e3f78763727501c",
+    "full_merkle_proof_reverified_by_this_pass": false,
+    "native_report_records_active_chain_and_merkle_verification_after_reindex": true,
+    "proof_header_hash_matches_receipt": true,
+    "receipt_and_report_hashes_match": true,
+    "reviewed_transaction": "27b59a01c9ab563b744e00ccfd5d4d74b8d3923958ce9b808f0c6f164f22700b",
+    "sha256_exact_file_bytes_including_final_newline": "c20dd97729dd6c4dce1984edb5bf0fe941294f078c743b842ac6594b8d292c88",
+    "zero_value_nzar_output_present_exactly_once": true
+  },
+  "manifest_hash": "72821cd36ad6d3baa6ddbc370581782e1f579893e72f9fac929e3a0ccb1935d5",
+  "native_proposal_enrichment": [
+    {
+      "container_changed": false,
+      "enriched_all_values_bound": true,
+      "full_parent_enrichment_preserves_intent": true,
+      "name": "segwit-v0",
+      "native_all_values_bound": true,
+      "native_proposal_preserved_as_separate_vector": true
+    },
+    {
+      "container_changed": true,
+      "enriched_all_values_bound": true,
+      "full_parent_enrichment_preserves_intent": true,
+      "name": "taproot-v2",
+      "native_all_values_bound": false,
+      "native_proposal_preserved_as_separate_vector": true
+    },
+    {
+      "container_changed": false,
+      "enriched_all_values_bound": true,
+      "full_parent_enrichment_preserves_intent": true,
+      "name": "change-removal-v0",
+      "native_all_values_bound": true,
+      "native_proposal_preserved_as_separate_vector": true
+    }
+  ],
+  "native_report_sha256": "0dc526cce1369943885103ad8b0f00b724b403ec41fd4327a13ecba2694a1700",
+  "old_intent_certificate_rejected_for_replacement": true,
+  "schema": "bitcoin-innovation-lab/independent-fee-vector-validation/v1",
+  "scope": "Fresh independent public-byte comparison and real hybrid signature verification; no node or ledger execution",
+  "signature_verification_height": 105,
+  "source_sha256": {
+    "fee_review.py": "c12a8f9d308cb1d077c3ba33d348a64458247f8eee3dce9b337fe35f89ae9297",
+    "psbt_advisory.py": "110d9e9ba18f3d4551b799f1ba24434f5abfd7053a3f97a7ac890f32b0cba05a",
+    "psbt_review.py": "197e1d655cea92b0318a02fe815c6f46c2874a545c04a332aeb6c4a2e2e26c3f"
+  },
+  "success": true,
+  "vector_count": 16,
+  "vectors": [
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 814,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "segwit-v0-original-funded",
+      "psbt_unique_id": "593d4514e8544774ab235c199311a2b14f2fe185376380cd5b90ce0b97dd097a",
+      "psbt_version": 0,
+      "sha256": "3f8caa5960f3764a90e0c953e2c28e42a64b30aef9f0d93fa3adf78c16b5b7cb",
+      "unsigned_intent_digest": "9874d8624b73c66048a3395a49e9a1a4af871181a6719581992a04dd68a41928",
+      "unsigned_txid": "593d4514e8544774ab235c199311a2b14f2fe185376380cd5b90ce0b97dd097a"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 921,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "segwit-v0-original-signed",
+      "psbt_unique_id": "593d4514e8544774ab235c199311a2b14f2fe185376380cd5b90ce0b97dd097a",
+      "psbt_version": 0,
+      "sha256": "24c9786c176fcc7c78e27a892b324c3b0962b09ca837f2b3676158db5b335e1f",
+      "unsigned_intent_digest": "9874d8624b73c66048a3395a49e9a1a4af871181a6719581992a04dd68a41928",
+      "unsigned_txid": "593d4514e8544774ab235c199311a2b14f2fe185376380cd5b90ce0b97dd097a"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 814,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "segwit-v0-native-proposal",
+      "psbt_unique_id": "a538e402182cb7696d3a9641929121d683c726991addd1efc6ab5e3042797851",
+      "psbt_version": 0,
+      "sha256": "555a80e5d33c22c6c2e67fe65988e1a11a542aa7d1c2b640beebd4e11a9b293d",
+      "unsigned_intent_digest": "1c93406bbf1d96e21171e45c44c17179e7abcf5f36e99be5967c5ece1bfc81b1",
+      "unsigned_txid": "a538e402182cb7696d3a9641929121d683c726991addd1efc6ab5e3042797851"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 814,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "segwit-v0-replacement-unsigned",
+      "psbt_unique_id": "a538e402182cb7696d3a9641929121d683c726991addd1efc6ab5e3042797851",
+      "psbt_version": 0,
+      "sha256": "555a80e5d33c22c6c2e67fe65988e1a11a542aa7d1c2b640beebd4e11a9b293d",
+      "unsigned_intent_digest": "1c93406bbf1d96e21171e45c44c17179e7abcf5f36e99be5967c5ece1bfc81b1",
+      "unsigned_txid": "a538e402182cb7696d3a9641929121d683c726991addd1efc6ab5e3042797851"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 921,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "segwit-v0-replacement-signed",
+      "psbt_unique_id": "a538e402182cb7696d3a9641929121d683c726991addd1efc6ab5e3042797851",
+      "psbt_version": 0,
+      "sha256": "eff7c7606e312084dfe904d5f5eb09c31558cb5822fe2210016568cdc125410a",
+      "unsigned_intent_digest": "1c93406bbf1d96e21171e45c44c17179e7abcf5f36e99be5967c5ece1bfc81b1",
+      "unsigned_txid": "a538e402182cb7696d3a9641929121d683c726991addd1efc6ab5e3042797851"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 861,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "taproot-v2-original-funded",
+      "psbt_unique_id": "2dfff3c53869534a066398c7d6af621271f791a87ffe8a3971a164a19901de82",
+      "psbt_version": 2,
+      "sha256": "f9015a21bf13f12ea9f7314a95ea1882cdbb9a2974d818d91aca9f16d48eafd9",
+      "unsigned_intent_digest": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+      "unsigned_txid": "a0805d52d075f2b1eeed73b1e9413588b70c40b965ab0f13b9ff60f760b80cbc"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 928,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "taproot-v2-original-signed",
+      "psbt_unique_id": "2dfff3c53869534a066398c7d6af621271f791a87ffe8a3971a164a19901de82",
+      "psbt_version": 2,
+      "sha256": "183db48c346b6a110180d1c14ed2f60e8ab761ec3af842f442e41f357d0e51e5",
+      "unsigned_intent_digest": "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+      "unsigned_txid": "a0805d52d075f2b1eeed73b1e9413588b70c40b965ab0f13b9ff60f760b80cbc"
+    },
+    {
+      "all_input_values_bound_to_txids": false,
+      "bytes": 454,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "taproot-v2-native-proposal",
+      "psbt_unique_id": "96e99375647700d516855e224c0e6f1faccf9ecaa31b774a1a7e8e7a00dfa318",
+      "psbt_version": 2,
+      "sha256": "0d2cd98780bbbb39cf3e73ca3b6e74450e21720807462c6185d66620a33d2311",
+      "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+      "unsigned_txid": "27b59a01c9ab563b744e00ccfd5d4d74b8d3923958ce9b808f0c6f164f22700b"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 861,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "taproot-v2-replacement-unsigned",
+      "psbt_unique_id": "96e99375647700d516855e224c0e6f1faccf9ecaa31b774a1a7e8e7a00dfa318",
+      "psbt_version": 2,
+      "sha256": "0c6ff8f39755b94ed8853329800463f5bd8825fdcb06dfb1f382bd858d33c42e",
+      "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+      "unsigned_txid": "27b59a01c9ab563b744e00ccfd5d4d74b8d3923958ce9b808f0c6f164f22700b"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 928,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "taproot-v2-replacement-signed",
+      "psbt_unique_id": "96e99375647700d516855e224c0e6f1faccf9ecaa31b774a1a7e8e7a00dfa318",
+      "psbt_version": 2,
+      "sha256": "2198d9f5b4733391121df6126eed16b44e1c679469dcd45ba043a2e6a40a56dd",
+      "unsigned_intent_digest": "b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939",
+      "unsigned_txid": "27b59a01c9ab563b744e00ccfd5d4d74b8d3923958ce9b808f0c6f164f22700b"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 1357,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "change-removal-v0-original-funded",
+      "psbt_unique_id": "59b0dac6e44f73f53d47559ba65dc18652c4b0f6ae1c40e188b6e530687c5981",
+      "psbt_version": 0,
+      "sha256": "31ffdef982cb38af8ac973e157ff3aceef675d4435e2b16738cefac05c5a834a",
+      "unsigned_intent_digest": "4f7e99f4580ad2e37c61b054bd37cd029153e3957cfe52ed94418f6cc8e6feaf",
+      "unsigned_txid": "59b0dac6e44f73f53d47559ba65dc18652c4b0f6ae1c40e188b6e530687c5981"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 1571,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "change-removal-v0-original-signed",
+      "psbt_unique_id": "59b0dac6e44f73f53d47559ba65dc18652c4b0f6ae1c40e188b6e530687c5981",
+      "psbt_version": 0,
+      "sha256": "c2859796561b6945f37633665f1419838570d72b91a2e4a325914a35eadcb97d",
+      "unsigned_intent_digest": "4f7e99f4580ad2e37c61b054bd37cd029153e3957cfe52ed94418f6cc8e6feaf",
+      "unsigned_txid": "59b0dac6e44f73f53d47559ba65dc18652c4b0f6ae1c40e188b6e530687c5981"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 1265,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "change-removal-v0-native-proposal",
+      "psbt_unique_id": "f861695c1c7a44d8755ce2b9e3debaa2cca99d94de859a7dcbb372ee99abe90c",
+      "psbt_version": 0,
+      "sha256": "e4e55a08b8c44bbf98d2f8685b26c09fd5c259147b0f692417366c5cd0c3d0ee",
+      "unsigned_intent_digest": "33005600bebdbd470da09d6165d521b4357922d8c83c101306e9596cf2a4ad9c",
+      "unsigned_txid": "f861695c1c7a44d8755ce2b9e3debaa2cca99d94de859a7dcbb372ee99abe90c"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 1265,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "change-removal-v0-replacement-unsigned",
+      "psbt_unique_id": "f861695c1c7a44d8755ce2b9e3debaa2cca99d94de859a7dcbb372ee99abe90c",
+      "psbt_version": 0,
+      "sha256": "e4e55a08b8c44bbf98d2f8685b26c09fd5c259147b0f692417366c5cd0c3d0ee",
+      "unsigned_intent_digest": "33005600bebdbd470da09d6165d521b4357922d8c83c101306e9596cf2a4ad9c",
+      "unsigned_txid": "f861695c1c7a44d8755ce2b9e3debaa2cca99d94de859a7dcbb372ee99abe90c"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 1479,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "change-removal-v0-replacement-signed",
+      "psbt_unique_id": "f861695c1c7a44d8755ce2b9e3debaa2cca99d94de859a7dcbb372ee99abe90c",
+      "psbt_version": 0,
+      "sha256": "a19b4eb09001ad5b7c5d75a47255d2b5cf0149831a08dbe1629752d7f2b20394",
+      "unsigned_intent_digest": "33005600bebdbd470da09d6165d521b4357922d8c83c101306e9596cf2a4ad9c",
+      "unsigned_txid": "f861695c1c7a44d8755ce2b9e3debaa2cca99d94de859a7dcbb372ee99abe90c"
+    },
+    {
+      "all_input_values_bound_to_txids": true,
+      "bytes": 977,
+      "fresh_binary_and_base64_equal_saved_review": true,
+      "name": "replacement-advisory-anchor-v2",
+      "psbt_unique_id": "24928bc693f960663e34a8f852a118e52791c46fd58100736db56b3cfc09932b",
+      "psbt_version": 2,
+      "sha256": "f2f287525d4b5ba3c387bd6c328d5355bc2b26ee28d9fe3f7837a2f13fbffcfb",
+      "unsigned_intent_digest": "b661e5c760a2056c404f9de863f099329bec8f998c17649c8d62b0b254f3406b",
+      "unsigned_txid": "fe9071300e85e6a1a195bed13979c998415d914bc74c40871e3f78763727501c"
+    }
+  ],
+  "version_counts": {
+    "0": 10,
+    "2": 6
+  }
+}

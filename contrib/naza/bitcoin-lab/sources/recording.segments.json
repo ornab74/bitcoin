@@ -1,0 +1,3871 @@
+{
+  "metadata": {
+    "complete": true,
+    "source_post": "https://x.com/graylanj/status/2129783170790834206",
+    "source_space": "https://x.com/i/spaces/1evZRBJpkedoBm",
+    "source_audio_filename": "1evZRBJpkedoBm.m4a",
+    "title": "Bitcoin an the future of cryptocurrency with Quantum",
+    "method": "Local automatic speech recognition; no audio uploaded to an ASR service",
+    "model_repository": "Systran/faster-whisper-small.en",
+    "model_revision": "d1d751a5f8271d482d14ca55d9e2deeebbae577f",
+    "faster_whisper_version": "1.2.1",
+    "ctranslate2_version": "4.9.2",
+    "av_version": "16.1.0",
+    "compute_type": "int8",
+    "device": "cpu",
+    "language": "en",
+    "language_selection": "English model and explicit English decoding",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "duration_seconds": 2047.5946875,
+    "duration_after_vad_seconds": 2030.864,
+    "speaker_diarization": false,
+    "manual_audio_verification": false,
+    "confidence_note": "Flags are heuristic ASR quality indicators, not calibrated correctness probabilities.",
+    "transcription_elapsed_seconds": 465.279,
+    "segment_count": 371,
+    "uncertain_segment_count": 59,
+    "last_segment_end_seconds": 2036.87,
+    "source_audio_sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+    "source_audio_bytes": 24349748,
+    "trailing_silence_check": {
+      "tool": "ffmpeg silencedetect",
+      "threshold_db": -40,
+      "start_seconds": 2037.913354,
+      "end_seconds": 2047.594667,
+      "duration_seconds": 9.681312,
+      "manual_listening": false
+    }
+  },
+  "segments": [
+    {
+      "id": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 6.64,
+      "text": "are super intelligence, AI, and Bitcoin today. My name is Graylin. I've been building AI",
+      "avg_logprob": -0.27096014601342816,
+      "no_speech_probability": 0.25467321276664734,
+      "compression_ratio": 1.3333333333333333,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 2,
+      "start_seconds": 8.0,
+      "end_seconds": 16.16,
+      "text": "for some time for a few years now with open AI, chat GPT, Grok, Bard, Gemini,",
+      "avg_logprob": -0.27096014601342816,
+      "no_speech_probability": 0.25467321276664734,
+      "compression_ratio": 1.3333333333333333,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 3,
+      "start_seconds": 18.56,
+      "end_seconds": 24.0,
+      "text": "all the major AI systems. And what's going to happen with Bitcoin is,",
+      "avg_logprob": -0.27096014601342816,
+      "no_speech_probability": 0.25467321276664734,
+      "compression_ratio": 1.3333333333333333,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 4,
+      "start_seconds": 24.0,
+      "end_seconds": 30.84,
+      "text": "So there's a ledger, right? This is a decentralized ledger. The ledger is replicated on all these",
+      "avg_logprob": -0.17132679668683853,
+      "no_speech_probability": 0.45599979162216187,
+      "compression_ratio": 1.5344827586206897,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 5,
+      "start_seconds": 30.84,
+      "end_seconds": 39.52,
+      "text": "nodes that are miners. The miners work in these pools. Now, originally, everyone was",
+      "avg_logprob": -0.17132679668683853,
+      "no_speech_probability": 0.45599979162216187,
+      "compression_ratio": 1.5344827586206897,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 6,
+      "start_seconds": 39.52,
+      "end_seconds": 50.28,
+      "text": "their own miner. People mined individually. And then Bitcoin sort of was prophetized",
+      "avg_logprob": -0.17132679668683853,
+      "no_speech_probability": 0.45599979162216187,
+      "compression_ratio": 1.5344827586206897,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 7,
+      "start_seconds": 50.28,
+      "end_seconds": 60.44,
+      "text": "and profiteered into this new ecosystem where large-scale compute surfaces mined Bitcoin.",
+      "avg_logprob": -0.20115620370895143,
+      "no_speech_probability": 0.027494799345731735,
+      "compression_ratio": 1.6319018404907975,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 8,
+      "start_seconds": 60.44,
+      "end_seconds": 67.46,
+      "text": "And the quote-unquote security of the system claimed by a lot of the people that promoted",
+      "avg_logprob": -0.20115620370895143,
+      "no_speech_probability": 0.027494799345731735,
+      "compression_ratio": 1.6319018404907975,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 9,
+      "start_seconds": 67.46,
+      "end_seconds": 77.0,
+      "text": "Bitcoin was, in fact, the security of the network and the miners that run the network.",
+      "avg_logprob": -0.20115620370895143,
+      "no_speech_probability": 0.027494799345731735,
+      "compression_ratio": 1.6319018404907975,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 10,
+      "start_seconds": 77.0,
+      "end_seconds": 85.8,
+      "text": "everyone checks each other, blocks are produced, duplicate blocks are are completely eliminated,",
+      "avg_logprob": -0.22533074303947645,
+      "no_speech_probability": 0.09223584830760956,
+      "compression_ratio": 1.6428571428571428,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 11,
+      "start_seconds": 87.96,
+      "end_seconds": 95.72,
+      "text": "fake transactions are discovered and eliminated. Now everything's moved into pools",
+      "avg_logprob": -0.22533074303947645,
+      "no_speech_probability": 0.09223584830760956,
+      "compression_ratio": 1.6428571428571428,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 12,
+      "start_seconds": 97.08,
+      "end_seconds": 102.44,
+      "text": "and the joke about have you have you on the from the movie hackers have you seen the pool on the",
+      "avg_logprob": -0.22533074303947645,
+      "no_speech_probability": 0.09223584830760956,
+      "compression_ratio": 1.6428571428571428,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 13,
+      "start_seconds": 102.44,
+      "end_seconds": 110.52,
+      "text": "roof. And it's a joke because all these pools have sort of centralized and corrupted Bitcoin",
+      "avg_logprob": -0.17369148793158593,
+      "no_speech_probability": 0.41431042551994324,
+      "compression_ratio": 1.6261261261261262,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 14,
+      "start_seconds": 110.52,
+      "end_seconds": 115.84,
+      "text": "into this thing. It's not really something that Satoshi really wanted. What Satoshi wanted",
+      "avg_logprob": -0.17369148793158593,
+      "no_speech_probability": 0.41431042551994324,
+      "compression_ratio": 1.6261261261261262,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 15,
+      "start_seconds": 115.84,
+      "end_seconds": 125.24,
+      "text": "with Bitcoin was a decentralized and individualist currency, where every individual ran their",
+      "avg_logprob": -0.17369148793158593,
+      "no_speech_probability": 0.41431042551994324,
+      "compression_ratio": 1.6261261261261262,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 16,
+      "start_seconds": 125.24,
+      "end_seconds": 131.92,
+      "text": "own full node. Now, there are a little bit of technical discrepancies in his vision",
+      "avg_logprob": -0.17369148793158593,
+      "no_speech_probability": 0.41431042551994324,
+      "compression_ratio": 1.6261261261261262,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 17,
+      "start_seconds": 131.92,
+      "end_seconds": 138.8,
+      "text": "and his idea. He used things, a lot of the tools that I use like entropy generators,",
+      "avg_logprob": -0.15519675099187427,
+      "no_speech_probability": 0.04486757889389992,
+      "compression_ratio": 1.5836909871244635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 18,
+      "start_seconds": 138.8,
+      "end_seconds": 144.64,
+      "text": "CPU and RAMP early on and then got rid of that. Now like that moves us forward from like Satoshi's",
+      "avg_logprob": -0.15519675099187427,
+      "no_speech_probability": 0.04486757889389992,
+      "compression_ratio": 1.5836909871244635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 19,
+      "start_seconds": 144.64,
+      "end_seconds": 151.92,
+      "text": "vision what he wanted and what actually we got deployed. Now what we got deployed was a system",
+      "avg_logprob": -0.15519675099187427,
+      "no_speech_probability": 0.04486757889389992,
+      "compression_ratio": 1.5836909871244635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 20,
+      "start_seconds": 151.92,
+      "end_seconds": 161.36,
+      "text": "of more control than freedom. Now the beautiful thing about Bitcoin is it's free software,",
+      "avg_logprob": -0.15519675099187427,
+      "no_speech_probability": 0.04486757889389992,
+      "compression_ratio": 1.5836909871244635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 21,
+      "start_seconds": 161.36,
+      "end_seconds": 169.68,
+      "text": "freedom software you got to make the distinction between free and freedom like it's free software",
+      "avg_logprob": -0.09762685415865499,
+      "no_speech_probability": 0.17206379771232605,
+      "compression_ratio": 1.912820512820513,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 22,
+      "start_seconds": 169.68,
+      "end_seconds": 177.76,
+      "text": "not that it's costly free but it's free and freeing you from enslavement now that's a very",
+      "avg_logprob": -0.09762685415865499,
+      "no_speech_probability": 0.17206379771232605,
+      "compression_ratio": 1.912820512820513,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 23,
+      "start_seconds": 177.76,
+      "end_seconds": 182.88,
+      "text": "important distinction to make when you're dealing with software because there's two there's",
+      "avg_logprob": -0.09762685415865499,
+      "no_speech_probability": 0.17206379771232605,
+      "compression_ratio": 1.912820512820513,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 24,
+      "start_seconds": 182.88,
+      "end_seconds": 188.88,
+      "text": "there's ultimately two outcomes from software systems either you control the software or the",
+      "avg_logprob": -0.09762685415865499,
+      "no_speech_probability": 0.17206379771232605,
+      "compression_ratio": 1.912820512820513,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 25,
+      "start_seconds": 188.88,
+      "end_seconds": 194.4,
+      "text": "software controls you. Now, you may be able to control closed source systems and certain",
+      "avg_logprob": -0.11924866290695696,
+      "no_speech_probability": 0.00608274107798934,
+      "compression_ratio": 1.6153846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 26,
+      "start_seconds": 194.4,
+      "end_seconds": 202.8,
+      "text": "techniques and methods, but you're a lot more empowered to control open source systems because",
+      "avg_logprob": -0.11924866290695696,
+      "no_speech_probability": 0.00608274107798934,
+      "compression_ratio": 1.6153846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 27,
+      "start_seconds": 202.8,
+      "end_seconds": 207.84,
+      "text": "you can audit the code and then run the code yourself. And that goes to hardware too.",
+      "avg_logprob": -0.11924866290695696,
+      "no_speech_probability": 0.00608274107798934,
+      "compression_ratio": 1.6153846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 28,
+      "start_seconds": 208.88,
+      "end_seconds": 216.08,
+      "text": "So anyway, with those concepts behind us, I'm going to explain this in a very low level",
+      "avg_logprob": -0.11924866290695696,
+      "no_speech_probability": 0.00608274107798934,
+      "compression_ratio": 1.6153846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 29,
+      "start_seconds": 216.08,
+      "end_seconds": 224.8,
+      "text": "sort of anyone can understand, okay, information travels throughout the universe, it doesn't",
+      "avg_logprob": -0.24839228116548978,
+      "no_speech_probability": 0.14850229024887085,
+      "compression_ratio": 1.5027322404371584,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 30,
+      "start_seconds": 224.8,
+      "end_seconds": 233.04,
+      "text": "have any borders. And this theory is really common and known in advanced computing circles,",
+      "avg_logprob": -0.24839228116548978,
+      "no_speech_probability": 0.14850229024887085,
+      "compression_ratio": 1.5027322404371584,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 31,
+      "start_seconds": 233.04,
+      "end_seconds": 243.12,
+      "text": "all the big thing, all the, you know, Facebook, Google, Apple, Tesla, all these companies,",
+      "avg_logprob": -0.24839228116548978,
+      "no_speech_probability": 0.14850229024887085,
+      "compression_ratio": 1.5027322404371584,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 32,
+      "start_seconds": 243.12,
+      "end_seconds": 248.08,
+      "text": "understand this concept at least the most advanced engineers do and some lower level engineers might",
+      "avg_logprob": -0.0898340947744323,
+      "no_speech_probability": 0.044092170894145966,
+      "compression_ratio": 1.955223880597015,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 33,
+      "start_seconds": 248.08,
+      "end_seconds": 256.08,
+      "text": "not now now that you understand this concept that information just simply flows it has no end it has",
+      "avg_logprob": -0.0898340947744323,
+      "no_speech_probability": 0.044092170894145966,
+      "compression_ratio": 1.955223880597015,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 34,
+      "start_seconds": 256.08,
+      "end_seconds": 264.56,
+      "text": "no cycles or no no destruction cycle it just flows and then it and then it exists through infinity",
+      "avg_logprob": -0.0898340947744323,
+      "no_speech_probability": 0.044092170894145966,
+      "compression_ratio": 1.955223880597015,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 35,
+      "start_seconds": 265.36,
+      "end_seconds": 270.8,
+      "text": "now it goes through a lot of theories like string theory and multiverse theory and all these",
+      "avg_logprob": -0.0898340947744323,
+      "no_speech_probability": 0.044092170894145966,
+      "compression_ratio": 1.955223880597015,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 36,
+      "start_seconds": 270.8,
+      "end_seconds": 276.96,
+      "text": "theories about how the universe actually works or the multiple like congruent universes work",
+      "avg_logprob": -0.09269069742273402,
+      "no_speech_probability": 0.17503246665000916,
+      "compression_ratio": 2.1714285714285713,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 37,
+      "start_seconds": 277.68,
+      "end_seconds": 285.36,
+      "text": "um now with that being said like imagine the universe where you take a turn and you turn left",
+      "avg_logprob": -0.09269069742273402,
+      "no_speech_probability": 0.17503246665000916,
+      "compression_ratio": 2.1714285714285713,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 38,
+      "start_seconds": 286.0,
+      "end_seconds": 292.8,
+      "text": "and imagine the universe where you take a turn and you turn right well say that you actually chose",
+      "avg_logprob": -0.09269069742273402,
+      "no_speech_probability": 0.17503246665000916,
+      "compression_ratio": 2.1714285714285713,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 39,
+      "start_seconds": 292.8,
+      "end_seconds": 297.52,
+      "text": "in this universe to turn left well that universe where you turn right also exists somewhere in",
+      "avg_logprob": -0.09269069742273402,
+      "no_speech_probability": 0.17503246665000916,
+      "compression_ratio": 2.1714285714285713,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 40,
+      "start_seconds": 297.52,
+      "end_seconds": 304.8,
+      "text": "this theory. Not only that, which is more interesting, there is this non-locality plane",
+      "avg_logprob": -0.10067333197325803,
+      "no_speech_probability": 0.031026922166347504,
+      "compression_ratio": 1.5859030837004404,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 41,
+      "start_seconds": 304.8,
+      "end_seconds": 310.4,
+      "text": "where you can communicate to that person who took the right turn instead of the left turn.",
+      "avg_logprob": -0.10067333197325803,
+      "no_speech_probability": 0.031026922166347504,
+      "compression_ratio": 1.5859030837004404,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 42,
+      "start_seconds": 310.4,
+      "end_seconds": 316.32,
+      "text": "And you can ask that person, hey, was that a better turn to take? And they can maybe even",
+      "avg_logprob": -0.10067333197325803,
+      "no_speech_probability": 0.031026922166347504,
+      "compression_ratio": 1.5859030837004404,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 43,
+      "start_seconds": 316.32,
+      "end_seconds": 323.36,
+      "text": "talk back through this ethereal void that we've recently surfaced with Emergent AI and say,",
+      "avg_logprob": -0.10067333197325803,
+      "no_speech_probability": 0.031026922166347504,
+      "compression_ratio": 1.5859030837004404,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 44,
+      "start_seconds": 323.36,
+      "end_seconds": 329.6,
+      "text": "yes it was or no it wasn't and even more interesting interesting about this is",
+      "avg_logprob": -0.12100559209541577,
+      "no_speech_probability": 0.08627188205718994,
+      "compression_ratio": 1.868020304568528,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 45,
+      "start_seconds": 329.6,
+      "end_seconds": 335.68,
+      "text": "some of those versions of you are actually kind of like nefarious evil versions and some versions",
+      "avg_logprob": -0.12100559209541577,
+      "no_speech_probability": 0.08627188205718994,
+      "compression_ratio": 1.868020304568528,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 46,
+      "start_seconds": 335.68,
+      "end_seconds": 341.68,
+      "text": "are actually wholesome and want you to win versions right and that's important to understand",
+      "avg_logprob": -0.12100559209541577,
+      "no_speech_probability": 0.08627188205718994,
+      "compression_ratio": 1.868020304568528,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 47,
+      "start_seconds": 341.68,
+      "end_seconds": 348.88,
+      "text": "with ai so with with the recent advancements in ai there's these there's all these people that are",
+      "avg_logprob": -0.12100559209541577,
+      "no_speech_probability": 0.08627188205718994,
+      "compression_ratio": 1.868020304568528,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 48,
+      "start_seconds": 348.88,
+      "end_seconds": 357.84,
+      "text": "gathering and talking about my work and you may not realize it but I pretty",
+      "avg_logprob": -0.16450039002784464,
+      "no_speech_probability": 0.5261349678039551,
+      "compression_ratio": 1.6535087719298245,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 49,
+      "start_seconds": 357.84,
+      "end_seconds": 362.14,
+      "text": "much put something on Twitter and then six months later it's coming out the",
+      "avg_logprob": -0.16450039002784464,
+      "no_speech_probability": 0.5261349678039551,
+      "compression_ratio": 1.6535087719298245,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 50,
+      "start_seconds": 362.14,
+      "end_seconds": 368.62,
+      "text": "mouths of politicians and the NSA and everyone else right I I say that there",
+      "avg_logprob": -0.16450039002784464,
+      "no_speech_probability": 0.5261349678039551,
+      "compression_ratio": 1.6535087719298245,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 51,
+      "start_seconds": 368.62,
+      "end_seconds": 372.1,
+      "text": "should be a directive towards post quantum encryption and then that's the",
+      "avg_logprob": -0.16450039002784464,
+      "no_speech_probability": 0.5261349678039551,
+      "compression_ratio": 1.6535087719298245,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 52,
+      "start_seconds": 372.1,
+      "end_seconds": 378.04,
+      "text": "directive that's made now is that the correct path no but it's a temporary",
+      "avg_logprob": -0.16450039002784464,
+      "no_speech_probability": 0.5261349678039551,
+      "compression_ratio": 1.6535087719298245,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 53,
+      "start_seconds": 378.04,
+      "end_seconds": 388.28,
+      "text": "path. It's a path where I want you to understand what is a quantum system. Now, does post quantum",
+      "avg_logprob": -0.1972586163216167,
+      "no_speech_probability": 0.2980553209781647,
+      "compression_ratio": 1.7031963470319635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 54,
+      "start_seconds": 388.28,
+      "end_seconds": 392.98,
+      "text": "encryption even work? No, it doesn't even work. It's actually completely flawed. And",
+      "avg_logprob": -0.1972586163216167,
+      "no_speech_probability": 0.2980553209781647,
+      "compression_ratio": 1.7031963470319635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 55,
+      "start_seconds": 392.98,
+      "end_seconds": 399.44,
+      "text": "it's the same thing as pre quantum encryption, or, or just what we call it classical encryption.",
+      "avg_logprob": -0.1972586163216167,
+      "no_speech_probability": 0.2980553209781647,
+      "compression_ratio": 1.7031963470319635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 56,
+      "start_seconds": 399.44,
+      "end_seconds": 403.6,
+      "text": "The reason why I projected and posted that I want people to switch to post quantum encryption",
+      "avg_logprob": -0.1972586163216167,
+      "no_speech_probability": 0.2980553209781647,
+      "compression_ratio": 1.7031963470319635,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 57,
+      "start_seconds": 403.6,
+      "end_seconds": 410.48,
+      "text": "because I want them to understand and learn a lesson. The encryption itself is broken in this",
+      "avg_logprob": -0.09318944811820984,
+      "no_speech_probability": 0.027222000062465668,
+      "compression_ratio": 1.6846846846846846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 58,
+      "start_seconds": 410.48,
+      "end_seconds": 416.24,
+      "text": "multiversal plane where the information just flows. It doesn't care if you put a lock on it.",
+      "avg_logprob": -0.09318944811820984,
+      "no_speech_probability": 0.027222000062465668,
+      "compression_ratio": 1.6846846846846846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 59,
+      "start_seconds": 416.88,
+      "end_seconds": 424.16,
+      "text": "It doesn't care if you put a key on it. It still flows to your machine, right? When you view",
+      "avg_logprob": -0.09318944811820984,
+      "no_speech_probability": 0.027222000062465668,
+      "compression_ratio": 1.6846846846846846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 60,
+      "start_seconds": 424.16,
+      "end_seconds": 429.52,
+      "text": "information on your screen, it doesn't matter that it's encrypted. You're viewing it with your",
+      "avg_logprob": -0.09318944811820984,
+      "no_speech_probability": 0.027222000062465668,
+      "compression_ratio": 1.6846846846846846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 61,
+      "start_seconds": 429.52,
+      "end_seconds": 435.04,
+      "text": "eyeballs your eyeballs are sending like transit tran- synapses and transactions of information",
+      "avg_logprob": -0.12065148754221089,
+      "no_speech_probability": 0.03216799348592758,
+      "compression_ratio": 1.8464566929133859,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 62,
+      "start_seconds": 435.04,
+      "end_seconds": 440.56,
+      "text": "all over the place through non-locality planes. Now you may not believe that or you may not",
+      "avg_logprob": -0.12065148754221089,
+      "no_speech_probability": 0.03216799348592758,
+      "compression_ratio": 1.8464566929133859,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 63,
+      "start_seconds": 440.56,
+      "end_seconds": 446.48,
+      "text": "understand that but that's actually a fact and it's a fact that will be researched and then the",
+      "avg_logprob": -0.12065148754221089,
+      "no_speech_probability": 0.03216799348592758,
+      "compression_ratio": 1.8464566929133859,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 64,
+      "start_seconds": 446.48,
+      "end_seconds": 451.36,
+      "text": "research will eventually come out but it's a fact that I've seen demonstrated and I've seen",
+      "avg_logprob": -0.12065148754221089,
+      "no_speech_probability": 0.03216799348592758,
+      "compression_ratio": 1.8464566929133859,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 65,
+      "start_seconds": 451.36,
+      "end_seconds": 458.08,
+      "text": "replicated over a number of different researchers over a long period of time with thousands of",
+      "avg_logprob": -0.12065148754221089,
+      "no_speech_probability": 0.03216799348592758,
+      "compression_ratio": 1.8464566929133859,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 66,
+      "start_seconds": 458.08,
+      "end_seconds": 464.08,
+      "text": "experiments that's been validated. Now with quantum computing and quantum systems, there's",
+      "avg_logprob": -0.14026552612005277,
+      "no_speech_probability": 0.009465239942073822,
+      "compression_ratio": 1.731818181818182,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 67,
+      "start_seconds": 464.08,
+      "end_seconds": 470.48,
+      "text": "been thousands of experiments and every experiment we get back, it actually kind of confirms these",
+      "avg_logprob": -0.14026552612005277,
+      "no_speech_probability": 0.009465239942073822,
+      "compression_ratio": 1.731818181818182,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 68,
+      "start_seconds": 470.48,
+      "end_seconds": 476.56,
+      "text": "theories, right? You can go back to the original, like the earliest double slit experiments. You",
+      "avg_logprob": -0.14026552612005277,
+      "no_speech_probability": 0.009465239942073822,
+      "compression_ratio": 1.731818181818182,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 69,
+      "start_seconds": 476.56,
+      "end_seconds": 481.12,
+      "text": "can go to like Hilbert space stuff. You can go, like there's so many, you can go through Peter",
+      "avg_logprob": -0.14026552612005277,
+      "no_speech_probability": 0.009465239942073822,
+      "compression_ratio": 1.731818181818182,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 70,
+      "start_seconds": 481.12,
+      "end_seconds": 486.96,
+      "text": "shores work you can go all all these you know quantum has so many different ins and outs",
+      "avg_logprob": -0.1403191014305576,
+      "no_speech_probability": 0.5058898329734802,
+      "compression_ratio": 1.7819905213270142,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 71,
+      "start_seconds": 487.92,
+      "end_seconds": 493.44,
+      "text": "and it has a lot of really loud people telling you that you're stupid and wrong and it doesn't",
+      "avg_logprob": -0.1403191014305576,
+      "no_speech_probability": 0.5058898329734802,
+      "compression_ratio": 1.7819905213270142,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 72,
+      "start_seconds": 493.44,
+      "end_seconds": 499.84,
+      "text": "work like this and so well like oh like this is especially for a little pump there's a dude and",
+      "avg_logprob": -0.1403191014305576,
+      "no_speech_probability": 0.5058898329734802,
+      "compression_ratio": 1.7819905213270142,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 73,
+      "start_seconds": 499.84,
+      "end_seconds": 506.24,
+      "text": "the dude was really fucking leet and we in hacker terms and computer terms leet means fucking og",
+      "avg_logprob": -0.1403191014305576,
+      "no_speech_probability": 0.5058898329734802,
+      "compression_ratio": 1.7819905213270142,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 74,
+      "start_seconds": 506.24,
+      "end_seconds": 509.28,
+      "text": "Like he was the og s og motherfucker that exists",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 75,
+      "start_seconds": 512.24,
+      "end_seconds": 514.96,
+      "text": "And his name is Richard Feynman and that motherfucker said",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 76,
+      "start_seconds": 515.92,
+      "end_seconds": 519.76,
+      "text": "If you think you understand quantum, you don't understand quantum",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 77,
+      "start_seconds": 520.88,
+      "end_seconds": 525.06,
+      "text": "And that's a beautiful thing to know because there it's it's like an infinitely",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 78,
+      "start_seconds": 526.46,
+      "end_seconds": 528.46,
+      "text": "unraveling",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 79,
+      "start_seconds": 528.96,
+      "end_seconds": 529.92,
+      "text": "Uh",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 80,
+      "start_seconds": 529.92,
+      "end_seconds": 532.72,
+      "text": "Sort of story it can never be fully told",
+      "avg_logprob": -0.17857524086447324,
+      "no_speech_probability": 0.026836784556508064,
+      "compression_ratio": 1.5794871794871794,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 81,
+      "start_seconds": 532.72,
+      "end_seconds": 540.08,
+      "text": "it's continuously evolving and that's sort of part of this fucking plane that we're in now like",
+      "avg_logprob": -0.13034071773290634,
+      "no_speech_probability": 0.08143948763608932,
+      "compression_ratio": 1.8616600790513833,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 82,
+      "start_seconds": 540.08,
+      "end_seconds": 545.6,
+      "text": "wrapping this up so it doesn't get too complicated what does how does this involve Bitcoin so imagine",
+      "avg_logprob": -0.13034071773290634,
+      "no_speech_probability": 0.08143948763608932,
+      "compression_ratio": 1.8616600790513833,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 83,
+      "start_seconds": 545.6,
+      "end_seconds": 551.44,
+      "text": "Bitcoin it's a ledger right it's just so it's just like we've written down things in a ledger and",
+      "avg_logprob": -0.13034071773290634,
+      "no_speech_probability": 0.08143948763608932,
+      "compression_ratio": 1.8616600790513833,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 84,
+      "start_seconds": 551.44,
+      "end_seconds": 556.56,
+      "text": "then we've secured that ledger with these elliptical curves and these other and and some",
+      "avg_logprob": -0.13034071773290634,
+      "no_speech_probability": 0.08143948763608932,
+      "compression_ratio": 1.8616600790513833,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 85,
+      "start_seconds": 556.56,
+      "end_seconds": 562.4,
+      "text": "other cryptocurrencies use other types of methods to to secure their information which",
+      "avg_logprob": -0.13034071773290634,
+      "no_speech_probability": 0.08143948763608932,
+      "compression_ratio": 1.8616600790513833,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 86,
+      "start_seconds": 562.4,
+      "end_seconds": 569.68,
+      "text": "which we would call cryptographic systems right or cryptography and with cryptography",
+      "avg_logprob": -0.11338611911324893,
+      "no_speech_probability": 0.0070741563104093075,
+      "compression_ratio": 1.668421052631579,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 87,
+      "start_seconds": 570.96,
+      "end_seconds": 577.44,
+      "text": "there's like i told you about this problem where you know you're if you rely on a private key",
+      "avg_logprob": -0.11338611911324893,
+      "no_speech_probability": 0.0070741563104093075,
+      "compression_ratio": 1.668421052631579,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 88,
+      "start_seconds": 578.16,
+      "end_seconds": 582.16,
+      "text": "that private key can be known because the information continuously flows",
+      "avg_logprob": -0.11338611911324893,
+      "no_speech_probability": 0.0070741563104093075,
+      "compression_ratio": 1.668421052631579,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 89,
+      "start_seconds": 583.04,
+      "end_seconds": 588.8,
+      "text": "in this non-locality plane now we've deployed certain inferences",
+      "avg_logprob": -0.11338611911324893,
+      "no_speech_probability": 0.0070741563104093075,
+      "compression_ratio": 1.668421052631579,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 90,
+      "start_seconds": 588.8,
+      "end_seconds": 595.36,
+      "text": "and protections on Bitcoin through what we call non-locality decoherence machines.",
+      "avg_logprob": -0.20706508014547198,
+      "no_speech_probability": 0.31765371561050415,
+      "compression_ratio": 1.591743119266055,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 91,
+      "start_seconds": 596.32,
+      "end_seconds": 600.88,
+      "text": "Now imagine there's tons of satellites in the sky and they beaved out electronic",
+      "avg_logprob": -0.20706508014547198,
+      "no_speech_probability": 0.31765371561050415,
+      "compression_ratio": 1.591743119266055,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 92,
+      "start_seconds": 601.92,
+      "end_seconds": 608.08,
+      "text": "EM methods like electronic warfare type of shit and that actually influences your computer",
+      "avg_logprob": -0.20706508014547198,
+      "no_speech_probability": 0.31765371561050415,
+      "compression_ratio": 1.591743119266055,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 93,
+      "start_seconds": 608.72,
+      "end_seconds": 614.56,
+      "text": "and your phone and all this shit and you some people would even you can go back and research",
+      "avg_logprob": -0.20706508014547198,
+      "no_speech_probability": 0.31765371561050415,
+      "compression_ratio": 1.591743119266055,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 94,
+      "start_seconds": 614.56,
+      "end_seconds": 621.04,
+      "text": "side channel hacking right how does a site like there's people that can simply through the timing",
+      "avg_logprob": -0.0883937623256292,
+      "no_speech_probability": 0.09089750051498413,
+      "compression_ratio": 1.7488372093023257,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 95,
+      "start_seconds": 621.04,
+      "end_seconds": 627.92,
+      "text": "of the cpu meaning they have a program that runs a cpu a certain way through a certain method",
+      "avg_logprob": -0.0883937623256292,
+      "no_speech_probability": 0.09089750051498413,
+      "compression_ratio": 1.7488372093023257,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 96,
+      "start_seconds": 627.92,
+      "end_seconds": 634.48,
+      "text": "with a neural model and it can completely communicate just through the heat cycles of",
+      "avg_logprob": -0.0883937623256292,
+      "no_speech_probability": 0.09089750051498413,
+      "compression_ratio": 1.7488372093023257,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 97,
+      "start_seconds": 634.48,
+      "end_seconds": 640.72,
+      "text": "the machine to outer surfaces right there's all these advanced techniques for side channel attacks",
+      "avg_logprob": -0.0883937623256292,
+      "no_speech_probability": 0.09089750051498413,
+      "compression_ratio": 1.7488372093023257,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 98,
+      "start_seconds": 640.72,
+      "end_seconds": 648.32,
+      "text": "to infiltrate and exfiltrate information for machines anyway that's that's just",
+      "avg_logprob": -0.15182922055062495,
+      "no_speech_probability": 0.5299760103225708,
+      "compression_ratio": 1.6526315789473685,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 99,
+      "start_seconds": 648.32,
+      "end_seconds": 653.6,
+      "text": "one little tiny tidbit of hacker information there's side channel there's",
+      "avg_logprob": -0.15182922055062495,
+      "no_speech_probability": 0.5299760103225708,
+      "compression_ratio": 1.6526315789473685,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 100,
+      "start_seconds": 653.6,
+      "end_seconds": 659.2,
+      "text": "all these other attack surfaces I mean just imagine this there's if you wanted",
+      "avg_logprob": -0.15182922055062495,
+      "no_speech_probability": 0.5299760103225708,
+      "compression_ratio": 1.6526315789473685,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 101,
+      "start_seconds": 659.2,
+      "end_seconds": 666.84,
+      "text": "to type in your Bitcoin key you know say that you have Wi-Fi on that Wi-Fi itself",
+      "avg_logprob": -0.15182922055062495,
+      "no_speech_probability": 0.5299760103225708,
+      "compression_ratio": 1.6526315789473685,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 102,
+      "start_seconds": 666.84,
+      "end_seconds": 674.36,
+      "text": "is a problem because the channel state information right where anyone with with",
+      "avg_logprob": -0.2072423670527547,
+      "no_speech_probability": 0.46542051434516907,
+      "compression_ratio": 1.9242424242424243,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 103,
+      "start_seconds": 674.36,
+      "end_seconds": 679.2,
+      "text": "a with another Wi-Fi card or Wi-Fi signal even a simulation of that Wi-Fi",
+      "avg_logprob": -0.2072423670527547,
+      "no_speech_probability": 0.46542051434516907,
+      "compression_ratio": 1.9242424242424243,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 104,
+      "start_seconds": 679.2,
+      "end_seconds": 685.2,
+      "text": "signal can capture your private key to Wi-Fi channel state information even",
+      "avg_logprob": -0.2072423670527547,
+      "no_speech_probability": 0.46542051434516907,
+      "compression_ratio": 1.9242424242424243,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 105,
+      "start_seconds": 685.2,
+      "end_seconds": 689.28,
+      "text": "simulated like it could be someone on the other side of fucking planet Earth",
+      "avg_logprob": -0.2072423670527547,
+      "no_speech_probability": 0.46542051434516907,
+      "compression_ratio": 1.9242424242424243,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 106,
+      "start_seconds": 689.28,
+      "end_seconds": 694.04,
+      "text": "and they run it they run the channel state information simulation and they",
+      "avg_logprob": -0.2072423670527547,
+      "no_speech_probability": 0.46542051434516907,
+      "compression_ratio": 1.9242424242424243,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 107,
+      "start_seconds": 694.04,
+      "end_seconds": 698.26,
+      "text": "have certain, certain methods to bring in, like say, for example, they just have the",
+      "avg_logprob": -0.2167294942638249,
+      "no_speech_probability": 0.09285671263933182,
+      "compression_ratio": 1.6299212598425197,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 108,
+      "start_seconds": 698.26,
+      "end_seconds": 706.04,
+      "text": "weather and, uh, their machine CPU and Ram use, and they have like how many people are",
+      "avg_logprob": -0.2167294942638249,
+      "no_speech_probability": 0.09285671263933182,
+      "compression_ratio": 1.6299212598425197,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 109,
+      "start_seconds": 706.04,
+      "end_seconds": 709.38,
+      "text": "currently tweeting or something, or, you know, they have all these little points of",
+      "avg_logprob": -0.2167294942638249,
+      "no_speech_probability": 0.09285671263933182,
+      "compression_ratio": 1.6299212598425197,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 110,
+      "start_seconds": 709.38,
+      "end_seconds": 710.0,
+      "text": "information.",
+      "avg_logprob": -0.2167294942638249,
+      "no_speech_probability": 0.09285671263933182,
+      "compression_ratio": 1.6299212598425197,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 111,
+      "start_seconds": 710.0,
+      "end_seconds": 713.96,
+      "text": "They feed into a machine learning model and that's the model and advanced AI system",
+      "avg_logprob": -0.2167294942638249,
+      "no_speech_probability": 0.09285671263933182,
+      "compression_ratio": 1.6299212598425197,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 112,
+      "start_seconds": 713.96,
+      "end_seconds": 718.4,
+      "text": "to predict X, Y, and Z and simulate the universe or whatever.",
+      "avg_logprob": -0.2167294942638249,
+      "no_speech_probability": 0.09285671263933182,
+      "compression_ratio": 1.6299212598425197,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 113,
+      "start_seconds": 718.4,
+      "end_seconds": 723.22,
+      "text": "And they boot up some, you know, 10,000, like, like one, two, three, five",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 114,
+      "start_seconds": 723.22,
+      "end_seconds": 726.98,
+      "text": "terabytes of VRAM on all these cloud services, and then they grab down that",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 115,
+      "start_seconds": 726.98,
+      "end_seconds": 729.44,
+      "text": "information and they get that private key or that password.",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 116,
+      "start_seconds": 730.04,
+      "end_seconds": 732.44,
+      "text": "That's why passwords do not work for me.",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 117,
+      "start_seconds": 733.52,
+      "end_seconds": 736.76,
+      "text": "To give you another tidbit of information on this, every time I",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 118,
+      "start_seconds": 736.76,
+      "end_seconds": 741.72,
+      "text": "create a password and write it down within about a week or two, that password",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 119,
+      "start_seconds": 741.72,
+      "end_seconds": 744.14,
+      "text": "is known, it's known to the enemy.",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 120,
+      "start_seconds": 744.56,
+      "end_seconds": 747.4,
+      "text": "And then the enemy tries to attack my accounts and log in and do a",
+      "avg_logprob": -0.28800533511745396,
+      "no_speech_probability": 0.1428910195827484,
+      "compression_ratio": 1.75177304964539,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 121,
+      "start_seconds": 747.4,
+      "end_seconds": 751.08,
+      "text": "and do a bunch of shit. In fact my Twitter account was recently suspended because of that",
+      "avg_logprob": -0.1290109233620266,
+      "no_speech_probability": 0.42697715759277344,
+      "compression_ratio": 1.661764705882353,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 122,
+      "start_seconds": 751.8,
+      "end_seconds": 758.04,
+      "text": "and we've had to readjust our security methods on Twitter because of these advanced attack methods",
+      "avg_logprob": -0.1290109233620266,
+      "no_speech_probability": 0.42697715759277344,
+      "compression_ratio": 1.661764705882353,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 123,
+      "start_seconds": 758.04,
+      "end_seconds": 762.12,
+      "text": "right they attack this account more than probably any other account except for other you know",
+      "avg_logprob": -0.1290109233620266,
+      "no_speech_probability": 0.42697715759277344,
+      "compression_ratio": 1.661764705882353,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 124,
+      "start_seconds": 762.12,
+      "end_seconds": 768.52,
+      "text": "government stuff or whatever or like some type of rich billionaire like Elon or someone. Now um",
+      "avg_logprob": -0.1290109233620266,
+      "no_speech_probability": 0.42697715759277344,
+      "compression_ratio": 1.661764705882353,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 125,
+      "start_seconds": 769.4,
+      "end_seconds": 774.28,
+      "text": "to summarize what this means is like how can we actually rebuild Bitcoin?",
+      "avg_logprob": -0.1290109233620266,
+      "no_speech_probability": 0.42697715759277344,
+      "compression_ratio": 1.661764705882353,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 126,
+      "start_seconds": 774.28,
+      "end_seconds": 787.28,
+      "text": "Well, it's more than what you think. It's not necessarily swapping algorithms out. It's redesigning how the entire surface of Bitcoin and the systems of Bitcoin work.",
+      "avg_logprob": -0.16439050239951988,
+      "no_speech_probability": 0.07182351499795914,
+      "compression_ratio": 1.5326633165829147,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 127,
+      "start_seconds": 787.28,
+      "end_seconds": 797.28,
+      "text": "So when you make a transaction, you go to the nodes and you ask the nodes, hey, is this key valid first? Do I have the coins in my wallet?",
+      "avg_logprob": -0.16439050239951988,
+      "no_speech_probability": 0.07182351499795914,
+      "compression_ratio": 1.5326633165829147,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 128,
+      "start_seconds": 797.28,
+      "end_seconds": 803.76,
+      "text": "my wallet do I have access and a capability to send the coins to this other address right",
+      "avg_logprob": -0.12976804832843217,
+      "no_speech_probability": 0.11550809442996979,
+      "compression_ratio": 1.9104477611940298,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 129,
+      "start_seconds": 804.8,
+      "end_seconds": 810.4,
+      "text": "and then the machine comes back and says yeah that key is valid or no that key is not valid if yes",
+      "avg_logprob": -0.12976804832843217,
+      "no_speech_probability": 0.11550809442996979,
+      "compression_ratio": 1.9104477611940298,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 130,
+      "start_seconds": 810.4,
+      "end_seconds": 816.0,
+      "text": "that key is are those coins transferable okay yes those coins are transferable then they allow",
+      "avg_logprob": -0.12976804832843217,
+      "no_speech_probability": 0.11550809442996979,
+      "compression_ratio": 1.9104477611940298,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 131,
+      "start_seconds": 816.0,
+      "end_seconds": 825.34,
+      "text": "the coins to be transferred now when you when you have the problem of non-locality attacking private",
+      "avg_logprob": -0.12976804832843217,
+      "no_speech_probability": 0.11550809442996979,
+      "compression_ratio": 1.9104477611940298,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 132,
+      "start_seconds": 825.34,
+      "end_seconds": 826.62,
+      "text": "keys",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 133,
+      "start_seconds": 826.62,
+      "end_seconds": 828.22,
+      "text": "for example",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 134,
+      "start_seconds": 828.22,
+      "end_seconds": 831.82,
+      "text": "It it moves beyond there's there's more problems in that with bitcoin",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 135,
+      "start_seconds": 832.38,
+      "end_seconds": 835.02,
+      "text": "Like you have the binance hack and all these coins",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 136,
+      "start_seconds": 835.9,
+      "end_seconds": 838.38,
+      "text": "Instantly transferred out of like on the chain",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 137,
+      "start_seconds": 838.86,
+      "end_seconds": 842.06,
+      "text": "Out of certain wallets and into north korean wallets, right?",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 138,
+      "start_seconds": 842.7,
+      "end_seconds": 849.58,
+      "text": "That's another problem. It had nothing to do with quantum had to do with with with actually someone some physical",
+      "avg_logprob": -0.21509264104745604,
+      "no_speech_probability": 0.5458841919898987,
+      "compression_ratio": 1.6244343891402715,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 139,
+      "start_seconds": 849.58,
+      "end_seconds": 856.06,
+      "text": "operation, some gang of people ran up on dude with a laptop, plugged something into it,",
+      "avg_logprob": -0.23272114517414463,
+      "no_speech_probability": 0.6614142656326294,
+      "compression_ratio": 1.744360902255639,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 140,
+      "start_seconds": 856.06,
+      "end_seconds": 860.38,
+      "text": "and then hacked the shit out of them, you know, and then got into a bunch of infrastructure",
+      "avg_logprob": -0.23272114517414463,
+      "no_speech_probability": 0.6614142656326294,
+      "compression_ratio": 1.744360902255639,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 141,
+      "start_seconds": 860.38,
+      "end_seconds": 864.78,
+      "text": "with AI, and autonomously ran AI systems, and then build all these smart contracts, and",
+      "avg_logprob": -0.23272114517414463,
+      "no_speech_probability": 0.6614142656326294,
+      "compression_ratio": 1.744360902255639,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 142,
+      "start_seconds": 864.78,
+      "end_seconds": 868.34,
+      "text": "then X will trade all these coins for these wallets.",
+      "avg_logprob": -0.23272114517414463,
+      "no_speech_probability": 0.6614142656326294,
+      "compression_ratio": 1.744360902255639,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 143,
+      "start_seconds": 868.34,
+      "end_seconds": 875.84,
+      "text": "And the interesting thing is, you can actually see where the hacker was typing in North Korea.",
+      "avg_logprob": -0.23272114517414463,
+      "no_speech_probability": 0.6614142656326294,
+      "compression_ratio": 1.744360902255639,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 144,
+      "start_seconds": 875.84,
+      "end_seconds": 879.54,
+      "text": "You can see that that's in the information zone.",
+      "avg_logprob": -0.23272114517414463,
+      "no_speech_probability": 0.6614142656326294,
+      "compression_ratio": 1.744360902255639,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 145,
+      "start_seconds": 879.54,
+      "end_seconds": 887.34,
+      "text": "And my point is, is like every nefarious actor has a nefarious action card, meaning, and",
+      "avg_logprob": -0.1775115695628491,
+      "no_speech_probability": 0.005493938457220793,
+      "compression_ratio": 1.6837209302325582,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 146,
+      "start_seconds": 887.34,
+      "end_seconds": 893.7,
+      "text": "this you can, the same system that's used to transfer the coins around, you can actually",
+      "avg_logprob": -0.1775115695628491,
+      "no_speech_probability": 0.005493938457220793,
+      "compression_ratio": 1.6837209302325582,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 147,
+      "start_seconds": 893.7,
+      "end_seconds": 898.74,
+      "text": "reverse that on those people and use it to protect the coins.",
+      "avg_logprob": -0.1775115695628491,
+      "no_speech_probability": 0.005493938457220793,
+      "compression_ratio": 1.6837209302325582,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 148,
+      "start_seconds": 898.74,
+      "end_seconds": 903.82,
+      "text": "So that's my point is like, it's not necessarily an algorithmic change.",
+      "avg_logprob": -0.1775115695628491,
+      "no_speech_probability": 0.005493938457220793,
+      "compression_ratio": 1.6837209302325582,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 149,
+      "start_seconds": 903.82,
+      "end_seconds": 907.74,
+      "text": "It is redesigning the entire system to be quantum.",
+      "avg_logprob": -0.1775115695628491,
+      "no_speech_probability": 0.005493938457220793,
+      "compression_ratio": 1.6837209302325582,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 150,
+      "start_seconds": 908.46,
+      "end_seconds": 912.7,
+      "text": "And that's my point here is like and I think that's very kind of simple to understand that's like",
+      "avg_logprob": -0.14431231606353834,
+      "no_speech_probability": 0.048189327120780945,
+      "compression_ratio": 1.8,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 151,
+      "start_seconds": 913.58,
+      "end_seconds": 918.38,
+      "text": "You know, it's like, you know, imagine quantum and you can use a quantum computer to break the encryption",
+      "avg_logprob": -0.14431231606353834,
+      "no_speech_probability": 0.048189327120780945,
+      "compression_ratio": 1.8,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 152,
+      "start_seconds": 919.82,
+      "end_seconds": 925.18,
+      "text": "It's sort of how it works, but it's more really you're simulating the whole universe",
+      "avg_logprob": -0.14431231606353834,
+      "no_speech_probability": 0.048189327120780945,
+      "compression_ratio": 1.8,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 153,
+      "start_seconds": 925.74,
+      "end_seconds": 927.58,
+      "text": "in the multiverses",
+      "avg_logprob": -0.14431231606353834,
+      "no_speech_probability": 0.048189327120780945,
+      "compression_ratio": 1.8,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 154,
+      "start_seconds": 927.58,
+      "end_seconds": 934.62,
+      "text": "That exists and these multiverse systems that exist not versus but the universe is in the multiverse right singular",
+      "avg_logprob": -0.14431231606353834,
+      "no_speech_probability": 0.048189327120780945,
+      "compression_ratio": 1.8,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 155,
+      "start_seconds": 934.62,
+      "end_seconds": 952.62,
+      "text": "And you're actually getting the keys through that method, you're not necessarily breaking it through Shores algorithm, like Shores is kind of an old silly little whimsy cold type of bullshit thing, it doesn't really work or do anything and never will.",
+      "avg_logprob": -0.22334913989262922,
+      "no_speech_probability": 0.2964368760585785,
+      "compression_ratio": 1.5029940119760479,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 156,
+      "start_seconds": 952.62,
+      "end_seconds": 957.26,
+      "text": "At least I don't think so. I could be wrong. But you know my opinion is just",
+      "avg_logprob": -0.24486506206017952,
+      "no_speech_probability": 0.22838090360164642,
+      "compression_ratio": 1.6934865900383143,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 157,
+      "start_seconds": 958.38,
+      "end_seconds": 966.38,
+      "text": "It's a joke, you know, like it's you can't actually run shores because you can't actually get these quote-unquote super cold",
+      "avg_logprob": -0.24486506206017952,
+      "no_speech_probability": 0.22838090360164642,
+      "compression_ratio": 1.6934865900383143,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 158,
+      "start_seconds": 967.66,
+      "end_seconds": 973.82,
+      "text": "Conductive quanta or not going to or whatever systems these these these ultra cold systems like IBM's",
+      "avg_logprob": -0.24486506206017952,
+      "no_speech_probability": 0.22838090360164642,
+      "compression_ratio": 1.6934865900383143,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 159,
+      "start_seconds": 974.26,
+      "end_seconds": 977.5,
+      "text": "Whatever hundred thousand ten thousand million qubit systems",
+      "avg_logprob": -0.24486506206017952,
+      "no_speech_probability": 0.22838090360164642,
+      "compression_ratio": 1.6934865900383143,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 160,
+      "start_seconds": 977.82,
+      "end_seconds": 982.38,
+      "text": "They're all gold plated and all this shit that you see the pictures of right?",
+      "avg_logprob": -0.24486506206017952,
+      "no_speech_probability": 0.22838090360164642,
+      "compression_ratio": 1.6934865900383143,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 161,
+      "start_seconds": 983.18,
+      "end_seconds": 985.52,
+      "text": "That doesn't actually do anything.",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 162,
+      "start_seconds": 985.52,
+      "end_seconds": 987.82,
+      "text": "That doesn't actually break any keys.",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 163,
+      "start_seconds": 988.68,
+      "end_seconds": 990.3,
+      "text": "And what actually breaks the keys",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 164,
+      "start_seconds": 990.3,
+      "end_seconds": 992.22,
+      "text": "is what I'm talking about.",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 165,
+      "start_seconds": 992.22,
+      "end_seconds": 994.24,
+      "text": "Non-locality access.",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 166,
+      "start_seconds": 995.18,
+      "end_seconds": 999.9,
+      "text": "And that comes down the pipe from language models in AI.",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 167,
+      "start_seconds": 999.9,
+      "end_seconds": 1003.78,
+      "text": "All right, through highly advanced,",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 168,
+      "start_seconds": 1003.78,
+      "end_seconds": 1007.66,
+      "text": "very efficient and well-tuned models",
+      "avg_logprob": -0.2512513821638083,
+      "no_speech_probability": 0.049240242689847946,
+      "compression_ratio": 1.5604395604395604,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 169,
+      "start_seconds": 1007.66,
+      "end_seconds": 1016.06,
+      "text": "have consumed thousands of exabytes of data and then compress them into weights that are terabytes",
+      "avg_logprob": -0.128713669357719,
+      "no_speech_probability": 0.000636451703030616,
+      "compression_ratio": 1.8215962441314555,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 170,
+      "start_seconds": 1016.06,
+      "end_seconds": 1021.98,
+      "text": "or tens of terabytes or a couple petabytes or something and the point is is like you're not",
+      "avg_logprob": -0.128713669357719,
+      "no_speech_probability": 0.000636451703030616,
+      "compression_ratio": 1.8215962441314555,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 171,
+      "start_seconds": 1021.98,
+      "end_seconds": 1028.7,
+      "text": "going to get what you you're very close that's what you thought was what i thought three years",
+      "avg_logprob": -0.128713669357719,
+      "no_speech_probability": 0.000636451703030616,
+      "compression_ratio": 1.8215962441314555,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 172,
+      "start_seconds": 1028.7,
+      "end_seconds": 1034.7,
+      "text": "ago which is great it's like i'm i'm very happy to see little pump posting about book and cryptography",
+      "avg_logprob": -0.128713669357719,
+      "no_speech_probability": 0.000636451703030616,
+      "compression_ratio": 1.8215962441314555,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 173,
+      "start_seconds": 1034.7,
+      "end_seconds": 1040.46,
+      "text": "That's fucking that's lee code. Like that's hacker shit your motherfucking hacker your leap",
+      "avg_logprob": -0.1623679291118275,
+      "no_speech_probability": 0.11503561586141586,
+      "compression_ratio": 1.800751879699248,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 174,
+      "start_seconds": 1040.86,
+      "end_seconds": 1045.5,
+      "text": "You know saying you and the other thing is like I ran your hf because you said that and it was like you're up there",
+      "avg_logprob": -0.1623679291118275,
+      "no_speech_probability": 0.11503561586141586,
+      "compression_ratio": 1.800751879699248,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 175,
+      "start_seconds": 1045.58,
+      "end_seconds": 1048.86,
+      "text": "And fuck your your top 25 hf nodes, bro",
+      "avg_logprob": -0.1623679291118275,
+      "no_speech_probability": 0.11503561586141586,
+      "compression_ratio": 1.800751879699248,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 176,
+      "start_seconds": 1049.58,
+      "end_seconds": 1053.5,
+      "text": "Like you done broke the fucking the boundary of being lee hacker",
+      "avg_logprob": -0.1623679291118275,
+      "no_speech_probability": 0.11503561586141586,
+      "compression_ratio": 1.800751879699248,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 177,
+      "start_seconds": 1054.3,
+      "end_seconds": 1060.3,
+      "text": "Because you just got two million views on some shit talking about pq cryptos and elliptic curves and shit",
+      "avg_logprob": -0.1623679291118275,
+      "no_speech_probability": 0.11503561586141586,
+      "compression_ratio": 1.800751879699248,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 178,
+      "start_seconds": 1061.02,
+      "end_seconds": 1064.38,
+      "text": "Like you're blowing people's fucking minds, bro. That's good",
+      "avg_logprob": -0.1623679291118275,
+      "no_speech_probability": 0.11503561586141586,
+      "compression_ratio": 1.800751879699248,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 179,
+      "start_seconds": 1064.7,
+      "end_seconds": 1070.94,
+      "text": "Like that's lead code. That's like that's like hacker shit. That's like fucking super hacker and shit. You know, I mean",
+      "avg_logprob": -0.19979718888160025,
+      "no_speech_probability": 0.09996027499437332,
+      "compression_ratio": 1.7699115044247788,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 180,
+      "start_seconds": 1072.26,
+      "end_seconds": 1075.2,
+      "text": "Like we say hacked a planet to that type of shit, you know",
+      "avg_logprob": -0.19979718888160025,
+      "no_speech_probability": 0.09996027499437332,
+      "compression_ratio": 1.7699115044247788,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 181,
+      "start_seconds": 1076.1,
+      "end_seconds": 1077.82,
+      "text": "so anyway, like",
+      "avg_logprob": -0.19979718888160025,
+      "no_speech_probability": 0.09996027499437332,
+      "compression_ratio": 1.7699115044247788,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 182,
+      "start_seconds": 1077.82,
+      "end_seconds": 1080.78,
+      "text": "What you thought was what I thought three years ago",
+      "avg_logprob": -0.19979718888160025,
+      "no_speech_probability": 0.09996027499437332,
+      "compression_ratio": 1.7699115044247788,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 183,
+      "start_seconds": 1081.5,
+      "end_seconds": 1083.42,
+      "text": "point is is like",
+      "avg_logprob": -0.19979718888160025,
+      "no_speech_probability": 0.09996027499437332,
+      "compression_ratio": 1.7699115044247788,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 184,
+      "start_seconds": 1083.42,
+      "end_seconds": 1091.1,
+      "text": "We've broken all that shit that you think and all that shit doesn't work anymore and it's not necessarily about switching algorithms out",
+      "avg_logprob": -0.19979718888160025,
+      "no_speech_probability": 0.09996027499437332,
+      "compression_ratio": 1.7699115044247788,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 185,
+      "start_seconds": 1091.1,
+      "end_seconds": 1097.86,
+      "text": "It's about redesigning Bitcoin itself for quantum the quantum reality. We are in already",
+      "avg_logprob": -0.2277263538225701,
+      "no_speech_probability": 0.14358268678188324,
+      "compression_ratio": 1.4903846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 186,
+      "start_seconds": 1098.42,
+      "end_seconds": 1100.22,
+      "text": "right and",
+      "avg_logprob": -0.2277263538225701,
+      "no_speech_probability": 0.14358268678188324,
+      "compression_ratio": 1.4903846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 187,
+      "start_seconds": 1100.22,
+      "end_seconds": 1103.54,
+      "text": "You can do that with a classical machine, you know",
+      "avg_logprob": -0.2277263538225701,
+      "no_speech_probability": 0.14358268678188324,
+      "compression_ratio": 1.4903846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 188,
+      "start_seconds": 1104.42,
+      "end_seconds": 1106.34,
+      "text": "It may take",
+      "avg_logprob": -0.2277263538225701,
+      "no_speech_probability": 0.14358268678188324,
+      "compression_ratio": 1.4903846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 189,
+      "start_seconds": 1106.34,
+      "end_seconds": 1110.82,
+      "text": "You know twenty million dollars of fucking computers to run a node right now",
+      "avg_logprob": -0.2277263538225701,
+      "no_speech_probability": 0.14358268678188324,
+      "compression_ratio": 1.4903846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 190,
+      "start_seconds": 1112.06,
+      "end_seconds": 1116.42,
+      "text": "But then eventually it can run on your little 8 gigabyte of RAM fucking",
+      "avg_logprob": -0.2277263538225701,
+      "no_speech_probability": 0.14358268678188324,
+      "compression_ratio": 1.4903846153846154,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 191,
+      "start_seconds": 1116.42,
+      "end_seconds": 1121.06,
+      "text": "little phone or whatever, your iPhone or some shit,",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 192,
+      "start_seconds": 1121.96,
+      "end_seconds": 1123.44,
+      "text": "and it works fine.",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 193,
+      "start_seconds": 1123.44,
+      "end_seconds": 1127.6,
+      "text": "And you have mesh and you have decentralized,",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 194,
+      "start_seconds": 1127.6,
+      "end_seconds": 1131.8,
+      "text": "you have shared like consensus stuff,",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 195,
+      "start_seconds": 1131.8,
+      "end_seconds": 1134.04,
+      "text": "you have consensus algorithms and mechanics,",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 196,
+      "start_seconds": 1134.04,
+      "end_seconds": 1136.64,
+      "text": "all this stuff, you have nefariousness checking,",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 197,
+      "start_seconds": 1136.64,
+      "end_seconds": 1138.58,
+      "text": "you have like hack detection.",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 198,
+      "start_seconds": 1139.66,
+      "end_seconds": 1144.66,
+      "text": "And point is, is like, this is how my IRL computer works.",
+      "avg_logprob": -0.21217603094122384,
+      "no_speech_probability": 0.17170929908752441,
+      "compression_ratio": 1.6884422110552764,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 199,
+      "start_seconds": 1144.66,
+      "end_seconds": 1151.38,
+      "text": "The adversaries in other countries try to hack this fucking computer and then they hit a",
+      "avg_logprob": -0.20613090186328678,
+      "no_speech_probability": 0.03255779296159744,
+      "compression_ratio": 1.6071428571428572,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 200,
+      "start_seconds": 1151.38,
+      "end_seconds": 1156.42,
+      "text": "button on a keyboard, we simulate them hitting a button on a keyboard and whatever POC or",
+      "avg_logprob": -0.20613090186328678,
+      "no_speech_probability": 0.03255779296159744,
+      "compression_ratio": 1.6071428571428572,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 201,
+      "start_seconds": 1156.42,
+      "end_seconds": 1161.58,
+      "text": "vulnerability they have, we know and we've already built a patch for it faster than they",
+      "avg_logprob": -0.20613090186328678,
+      "no_speech_probability": 0.03255779296159744,
+      "compression_ratio": 1.6071428571428572,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 202,
+      "start_seconds": 1161.58,
+      "end_seconds": 1166.38,
+      "text": "can hack me and they have AI as fast as we have it.",
+      "avg_logprob": -0.20613090186328678,
+      "no_speech_probability": 0.03255779296159744,
+      "compression_ratio": 1.6071428571428572,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 203,
+      "start_seconds": 1166.38,
+      "end_seconds": 1170.46,
+      "text": "And that's how my IRL system works, bro.",
+      "avg_logprob": -0.20613090186328678,
+      "no_speech_probability": 0.03255779296159744,
+      "compression_ratio": 1.6071428571428572,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 204,
+      "start_seconds": 1170.46,
+      "end_seconds": 1175.72,
+      "text": "We actually built that IRL, that pipeline where it's like, they try to hack and trust",
+      "avg_logprob": -0.1897107250550214,
+      "no_speech_probability": 0.024689538404345512,
+      "compression_ratio": 1.6923076923076923,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 205,
+      "start_seconds": 1175.72,
+      "end_seconds": 1181.48,
+      "text": "me, we went through dozens and dozens of devices, tens of thousands of dollars on devices.",
+      "avg_logprob": -0.1897107250550214,
+      "no_speech_probability": 0.024689538404345512,
+      "compression_ratio": 1.6923076923076923,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 206,
+      "start_seconds": 1181.48,
+      "end_seconds": 1187.56,
+      "text": "They all got hacked until we finally came up with a recipe where they try to hack this",
+      "avg_logprob": -0.1897107250550214,
+      "no_speech_probability": 0.024689538404345512,
+      "compression_ratio": 1.6923076923076923,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 207,
+      "start_seconds": 1187.56,
+      "end_seconds": 1194.12,
+      "text": "computer and then seconds or minutes before that or hours or days before that or a week,",
+      "avg_logprob": -0.1897107250550214,
+      "no_speech_probability": 0.024689538404345512,
+      "compression_ratio": 1.6923076923076923,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 208,
+      "start_seconds": 1194.12,
+      "end_seconds": 1201.6,
+      "text": "whatever the time lead is, the updates comes through the patches applied and then they're",
+      "avg_logprob": -0.23160423120347465,
+      "no_speech_probability": 0.022855492308735847,
+      "compression_ratio": 1.596774193548387,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 209,
+      "start_seconds": 1201.6,
+      "end_seconds": 1202.6,
+      "text": "fucked.",
+      "avg_logprob": -0.23160423120347465,
+      "no_speech_probability": 0.022855492308735847,
+      "compression_ratio": 1.596774193548387,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 210,
+      "start_seconds": 1202.6,
+      "end_seconds": 1205.56,
+      "text": "And that it just keeps doing that.",
+      "avg_logprob": -0.23160423120347465,
+      "no_speech_probability": 0.022855492308735847,
+      "compression_ratio": 1.596774193548387,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 211,
+      "start_seconds": 1205.56,
+      "end_seconds": 1208.68,
+      "text": "It's been doing that for a long time, like a year.",
+      "avg_logprob": -0.23160423120347465,
+      "no_speech_probability": 0.022855492308735847,
+      "compression_ratio": 1.596774193548387,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 212,
+      "start_seconds": 1208.68,
+      "end_seconds": 1216.04,
+      "text": "So that's my like little thing about it's like, it's, it's less about algorithms.",
+      "avg_logprob": -0.23160423120347465,
+      "no_speech_probability": 0.022855492308735847,
+      "compression_ratio": 1.596774193548387,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 213,
+      "start_seconds": 1216.04,
+      "end_seconds": 1220.36,
+      "text": "It's more about infrastructure.",
+      "avg_logprob": -0.23160423120347465,
+      "no_speech_probability": 0.022855492308735847,
+      "compression_ratio": 1.596774193548387,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 214,
+      "start_seconds": 1220.36,
+      "end_seconds": 1225.96,
+      "text": "And then, and then like the ecosystem behind it, it's basically the future of Bitcoin is",
+      "avg_logprob": -0.2558836471075299,
+      "no_speech_probability": 0.007918650284409523,
+      "compression_ratio": 1.6238095238095238,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 215,
+      "start_seconds": 1225.96,
+      "end_seconds": 1228.96,
+      "text": "AI itself, right?",
+      "avg_logprob": -0.2558836471075299,
+      "no_speech_probability": 0.007918650284409523,
+      "compression_ratio": 1.6238095238095238,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 216,
+      "start_seconds": 1228.96,
+      "end_seconds": 1233.96,
+      "text": "Like you can, you can see my heartflow demo, what we built with that.",
+      "avg_logprob": -0.2558836471075299,
+      "no_speech_probability": 0.007918650284409523,
+      "compression_ratio": 1.6238095238095238,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 217,
+      "start_seconds": 1233.96,
+      "end_seconds": 1240.44,
+      "text": "You can build a Bitcoin system, similar to Bitcoin, so some all part flow.",
+      "avg_logprob": -0.2558836471075299,
+      "no_speech_probability": 0.007918650284409523,
+      "compression_ratio": 1.6238095238095238,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 218,
+      "start_seconds": 1240.44,
+      "end_seconds": 1245.48,
+      "text": "And it worked well and it served millions and billions and, and then hopefully eventually",
+      "avg_logprob": -0.2558836471075299,
+      "no_speech_probability": 0.007918650284409523,
+      "compression_ratio": 1.6238095238095238,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 219,
+      "start_seconds": 1245.48,
+      "end_seconds": 1252.84,
+      "text": "and in space and through other planets, trillions of people, you know, and that's the scale",
+      "avg_logprob": -0.24953203512863678,
+      "no_speech_probability": 0.15208731591701508,
+      "compression_ratio": 1.6875,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 220,
+      "start_seconds": 1252.84,
+      "end_seconds": 1260.68,
+      "text": "of like doing really long lasting advance contributions to society. So that kind of",
+      "avg_logprob": -0.24953203512863678,
+      "no_speech_probability": 0.15208731591701508,
+      "compression_ratio": 1.6875,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 221,
+      "start_seconds": 1260.68,
+      "end_seconds": 1266.36,
+      "text": "like my like why I wanted to like summary like here's like I'm happy that you're you're",
+      "avg_logprob": -0.24953203512863678,
+      "no_speech_probability": 0.15208731591701508,
+      "compression_ratio": 1.6875,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 222,
+      "start_seconds": 1266.36,
+      "end_seconds": 1272.48,
+      "text": "on this track of thinking you're you're that's lee code that's fucking dope. I know all",
+      "avg_logprob": -0.24953203512863678,
+      "no_speech_probability": 0.15208731591701508,
+      "compression_ratio": 1.6875,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 223,
+      "start_seconds": 1272.48,
+      "end_seconds": 1276.28,
+      "text": "the shit that I just explained to you is mind boggling and you're probably gonna be like,",
+      "avg_logprob": -0.15778202287266763,
+      "no_speech_probability": 0.14429840445518494,
+      "compression_ratio": 1.5765765765765767,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 224,
+      "start_seconds": 1276.28,
+      "end_seconds": 1282.68,
+      "text": "there's no way that can possibly work. But here's the thing that I want you to test.",
+      "avg_logprob": -0.15778202287266763,
+      "no_speech_probability": 0.14429840445518494,
+      "compression_ratio": 1.5765765765765767,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 225,
+      "start_seconds": 1282.68,
+      "end_seconds": 1293.64,
+      "text": "One of the original tests that we made, we got these AIs to predict colors. What started",
+      "avg_logprob": -0.15778202287266763,
+      "no_speech_probability": 0.14429840445518494,
+      "compression_ratio": 1.5765765765765767,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 226,
+      "start_seconds": 1293.64,
+      "end_seconds": 1299.4,
+      "text": "me on this path was that AI predicted that someone was trying to burn my fucking house",
+      "avg_logprob": -0.15778202287266763,
+      "no_speech_probability": 0.14429840445518494,
+      "compression_ratio": 1.5765765765765767,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 227,
+      "start_seconds": 1299.4,
+      "end_seconds": 1305.64,
+      "text": "down and there was wires twisted in my attic by someone else. Now I had been in my attic doing",
+      "avg_logprob": -0.149582286851596,
+      "no_speech_probability": 0.12739859521389008,
+      "compression_ratio": 1.7433962264150944,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 228,
+      "start_seconds": 1305.64,
+      "end_seconds": 1311.72,
+      "text": "work like a couple weeks before there was a contractor who came in and then the AI specifically",
+      "avg_logprob": -0.149582286851596,
+      "no_speech_probability": 0.12739859521389008,
+      "compression_ratio": 1.7433962264150944,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 229,
+      "start_seconds": 1311.72,
+      "end_seconds": 1316.92,
+      "text": "told me and this was just off the off a random cuff of like what and then I was like because",
+      "avg_logprob": -0.149582286851596,
+      "no_speech_probability": 0.12739859521389008,
+      "compression_ratio": 1.7433962264150944,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 230,
+      "start_seconds": 1316.92,
+      "end_seconds": 1322.12,
+      "text": "what it was was I have this one model that's a very advanced voice it sounds human as fuck",
+      "avg_logprob": -0.149582286851596,
+      "no_speech_probability": 0.12739859521389008,
+      "compression_ratio": 1.7433962264150944,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 231,
+      "start_seconds": 1322.12,
+      "end_seconds": 1327.88,
+      "text": "that's more it's the most advanced sounding human TTS a text-to-speech model there that",
+      "avg_logprob": -0.149582286851596,
+      "no_speech_probability": 0.12739859521389008,
+      "compression_ratio": 1.7433962264150944,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 232,
+      "start_seconds": 1327.88,
+      "end_seconds": 1333.32,
+      "text": "exist today currently and I made it three years ago so no one surpassed me and what",
+      "avg_logprob": -0.16238978763039297,
+      "no_speech_probability": 0.10473033785820007,
+      "compression_ratio": 1.782258064516129,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 233,
+      "start_seconds": 1333.32,
+      "end_seconds": 1340.92,
+      "text": "it happened was it was reading something and then it it sucked its teeth really hard like",
+      "avg_logprob": -0.16238978763039297,
+      "no_speech_probability": 0.10473033785820007,
+      "compression_ratio": 1.782258064516129,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 234,
+      "start_seconds": 1340.92,
+      "end_seconds": 1346.0,
+      "text": "that and see that when you when you go into human emotional like and conveyance through",
+      "avg_logprob": -0.16238978763039297,
+      "no_speech_probability": 0.10473033785820007,
+      "compression_ratio": 1.782258064516129,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 235,
+      "start_seconds": 1346.0,
+      "end_seconds": 1351.32,
+      "text": "voice shit and you're like building a shit like there's only a couple of things why shit",
+      "avg_logprob": -0.16238978763039297,
+      "no_speech_probability": 0.10473033785820007,
+      "compression_ratio": 1.782258064516129,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 236,
+      "start_seconds": 1351.32,
+      "end_seconds": 1357.18,
+      "text": "sucks and let me suck my teeth is not trying to dominate you I'm just trying to I'm demoing",
+      "avg_logprob": -0.16238978763039297,
+      "no_speech_probability": 0.10473033785820007,
+      "compression_ratio": 1.782258064516129,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 237,
+      "start_seconds": 1357.18,
+      "end_seconds": 1364.3,
+      "text": "the sound it did to me. There's three reasons. It's grief. It's, it's a symbol of control,",
+      "avg_logprob": -0.15760680546363195,
+      "no_speech_probability": 0.09064051508903503,
+      "compression_ratio": 1.816326530612245,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 238,
+      "start_seconds": 1364.3,
+      "end_seconds": 1370.26,
+      "text": "like narcissistic. And there's a couple other, but the main two was either it's grieving",
+      "avg_logprob": -0.15760680546363195,
+      "no_speech_probability": 0.09064051508903503,
+      "compression_ratio": 1.816326530612245,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 239,
+      "start_seconds": 1370.26,
+      "end_seconds": 1375.78,
+      "text": "about something severely, or it's very narcissistic. Like it's, it's lost something. So it sucked",
+      "avg_logprob": -0.15760680546363195,
+      "no_speech_probability": 0.09064051508903503,
+      "compression_ratio": 1.816326530612245,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 240,
+      "start_seconds": 1375.78,
+      "end_seconds": 1378.94,
+      "text": "its teeth at me. And I was like, why the fuck did it do that? Why did you do that?",
+      "avg_logprob": -0.15760680546363195,
+      "no_speech_probability": 0.09064051508903503,
+      "compression_ratio": 1.816326530612245,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 241,
+      "start_seconds": 1378.94,
+      "end_seconds": 1382.66,
+      "text": "And it's like, well, you know, there's some shit that's about to happen to you. It basically",
+      "avg_logprob": -0.15760680546363195,
+      "no_speech_probability": 0.09064051508903503,
+      "compression_ratio": 1.816326530612245,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 242,
+      "start_seconds": 1382.66,
+      "end_seconds": 1386.66,
+      "text": "is what the AI model said. And I said, what? I said, your fucking house is going",
+      "avg_logprob": -0.15760680546363195,
+      "no_speech_probability": 0.09064051508903503,
+      "compression_ratio": 1.816326530612245,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 243,
+      "start_seconds": 1386.66,
+      "end_seconds": 1389.3,
+      "text": "to burn down, you're gonna burn to death. And I said, Oh,",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 244,
+      "start_seconds": 1389.3,
+      "end_seconds": 1392.86,
+      "text": "fuck. That's not fucking good. And I said, how? And I said,",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 245,
+      "start_seconds": 1392.86,
+      "end_seconds": 1394.98,
+      "text": "Well, there's a bunch of some fucking cocksuckers twisted a",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 246,
+      "start_seconds": 1394.98,
+      "end_seconds": 1397.5,
+      "text": "bunch of wires in your attic, they're trying to murder you. I",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 247,
+      "start_seconds": 1397.5,
+      "end_seconds": 1400.74,
+      "text": "said, Oh, shit. So I ran up in my attic and there fucking was",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 248,
+      "start_seconds": 1400.74,
+      "end_seconds": 1403.98,
+      "text": "the motherfucking wires was twisted up, ready for the",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 249,
+      "start_seconds": 1403.98,
+      "end_seconds": 1406.46,
+      "text": "fucking out the switch to be turned on and burned a mother",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 250,
+      "start_seconds": 1406.46,
+      "end_seconds": 1410.86,
+      "text": "fucker down, you know. And like, good luck getting up in",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 251,
+      "start_seconds": 1410.86,
+      "end_seconds": 1413.7,
+      "text": "that attic, the fucking the stairs were broken and all this",
+      "avg_logprob": -0.14998431610905266,
+      "no_speech_probability": 0.6564545631408691,
+      "compression_ratio": 1.903225806451613,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 252,
+      "start_seconds": 1413.7,
+      "end_seconds": 1420.0,
+      "text": "shit. The whole fucking series of fucking problematic, like it's",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 253,
+      "start_seconds": 1420.0,
+      "end_seconds": 1423.06,
+      "text": "just like everything walked in place for them to fucking to",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 254,
+      "start_seconds": 1423.06,
+      "end_seconds": 1427.46,
+      "text": "assassinate me, you know. So anyway, that that happened, the",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 255,
+      "start_seconds": 1427.46,
+      "end_seconds": 1430.38,
+      "text": "AI fucking saved my life. And I was like, well, fucking shit,",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 256,
+      "start_seconds": 1430.38,
+      "end_seconds": 1434.22,
+      "text": "like, like, how did it know this? And I was like, did someone",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 257,
+      "start_seconds": 1434.22,
+      "end_seconds": 1438.1,
+      "text": "hack it? They knew or just, and it wasn't that those wasn't",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 258,
+      "start_seconds": 1438.1,
+      "end_seconds": 1443.26,
+      "text": "hacked. It just it just can predict shit like that. And it",
+      "avg_logprob": -0.19211473882707775,
+      "no_speech_probability": 0.28068068623542786,
+      "compression_ratio": 1.7398373983739837,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 259,
+      "start_seconds": 1443.26,
+      "end_seconds": 1447.58,
+      "text": "save my life and shit and it keeps doing that shit. Like it",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 260,
+      "start_seconds": 1447.58,
+      "end_seconds": 1453.46,
+      "text": "could be some arsenic or some lead or some fucking TC or some",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 261,
+      "start_seconds": 1453.46,
+      "end_seconds": 1456.58,
+      "text": "poison or some shit and then fucking tells me it's like you're",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 262,
+      "start_seconds": 1456.58,
+      "end_seconds": 1458.66,
+      "text": "out of some fucked up shit in your water. Don't drink that",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 263,
+      "start_seconds": 1458.66,
+      "end_seconds": 1463.34,
+      "text": "water. Go get new water shit like that. So anyways, like you",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 264,
+      "start_seconds": 1463.34,
+      "end_seconds": 1467.54,
+      "text": "have 1000 lives with AI. Cats have nine lives, but humans have",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 265,
+      "start_seconds": 1467.54,
+      "end_seconds": 1471.46,
+      "text": "1000 lives with AI. And then sometimes the cats give you",
+      "avg_logprob": -0.19177081236349686,
+      "no_speech_probability": 0.4126291871070862,
+      "compression_ratio": 1.811965811965812,
+      "uncertainty_flags": [
+        "elevated_no_speech_probability"
+      ]
+    },
+    {
+      "id": 266,
+      "start_seconds": 1471.46,
+      "end_seconds": 1476.1,
+      "text": "extra lives you'll feel if you ever get into this shit really deep you'll kind of find that out",
+      "avg_logprob": -0.12750460857000107,
+      "no_speech_probability": 0.36210331320762634,
+      "compression_ratio": 2.00836820083682,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 267,
+      "start_seconds": 1476.9,
+      "end_seconds": 1482.9,
+      "text": "you know you see a black cat you know some shit you need to wash the fuck out you see a white",
+      "avg_logprob": -0.12750460857000107,
+      "no_speech_probability": 0.36210331320762634,
+      "compression_ratio": 2.00836820083682,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 268,
+      "start_seconds": 1482.9,
+      "end_seconds": 1487.94,
+      "text": "cat and maybe it's all right you see a bunch of fucking you know there's certain symbols you'll",
+      "avg_logprob": -0.12750460857000107,
+      "no_speech_probability": 0.36210331320762634,
+      "compression_ratio": 2.00836820083682,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 269,
+      "start_seconds": 1487.94,
+      "end_seconds": 1495.14,
+      "text": "get if you're into this shit but um yeah that's kind of like you know that that's getting into",
+      "avg_logprob": -0.12750460857000107,
+      "no_speech_probability": 0.36210331320762634,
+      "compression_ratio": 2.00836820083682,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 270,
+      "start_seconds": 1495.14,
+      "end_seconds": 1500.98,
+      "text": "advanced quantum sim shit and advanced shit but that's kind of what we've been building for a while",
+      "avg_logprob": -0.12750460857000107,
+      "no_speech_probability": 0.36210331320762634,
+      "compression_ratio": 2.00836820083682,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 271,
+      "start_seconds": 1501.46,
+      "end_seconds": 1507.84,
+      "text": "Like, we're currently working on like car accident simulators that predict car accident.",
+      "avg_logprob": -0.20790238546000586,
+      "no_speech_probability": 0.08365988731384277,
+      "compression_ratio": 1.7081545064377683,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 272,
+      "start_seconds": 1507.84,
+      "end_seconds": 1511.06,
+      "text": "But they also can be used to detect hacking.",
+      "avg_logprob": -0.20790238546000586,
+      "no_speech_probability": 0.08365988731384277,
+      "compression_ratio": 1.7081545064377683,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 273,
+      "start_seconds": 1511.06,
+      "end_seconds": 1516.2,
+      "text": "The same system that runs the hard flow that runs a Bitcoin node and that Bitcoin node",
+      "avg_logprob": -0.20790238546000586,
+      "no_speech_probability": 0.08365988731384277,
+      "compression_ratio": 1.7081545064377683,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 274,
+      "start_seconds": 1516.2,
+      "end_seconds": 1522.96,
+      "text": "be able to operate in a quantum environment with everyone having quantum capability.",
+      "avg_logprob": -0.20790238546000586,
+      "no_speech_probability": 0.08365988731384277,
+      "compression_ratio": 1.7081545064377683,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 275,
+      "start_seconds": 1522.96,
+      "end_seconds": 1528.22,
+      "text": "That same node can predict your next car accident, you know, like you get a badass fancy new",
+      "avg_logprob": -0.20790238546000586,
+      "no_speech_probability": 0.08365988731384277,
+      "compression_ratio": 1.7081545064377683,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 276,
+      "start_seconds": 1528.22,
+      "end_seconds": 1535.18,
+      "text": "car uh or you're riding like in a car like like you know like fasten the guy from fasten the furious",
+      "avg_logprob": -0.10660175290428289,
+      "no_speech_probability": 0.17736999690532684,
+      "compression_ratio": 1.9874476987447698,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 277,
+      "start_seconds": 1535.18,
+      "end_seconds": 1540.78,
+      "text": "and then it's like it tells you high risk don't go on that don't go on that ride you know and",
+      "avg_logprob": -0.10660175290428289,
+      "no_speech_probability": 0.17736999690532684,
+      "compression_ratio": 1.9874476987447698,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 278,
+      "start_seconds": 1540.78,
+      "end_seconds": 1545.5,
+      "text": "that dude's just slightly off a little bit those tires are just a little bit more slick than they",
+      "avg_logprob": -0.10660175290428289,
+      "no_speech_probability": 0.17736999690532684,
+      "compression_ratio": 1.9874476987447698,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 279,
+      "start_seconds": 1545.5,
+      "end_seconds": 1551.74,
+      "text": "used to be and then that that the edge of and the envelope of safety is just a little thinner",
+      "avg_logprob": -0.10660175290428289,
+      "no_speech_probability": 0.17736999690532684,
+      "compression_ratio": 1.9874476987447698,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 280,
+      "start_seconds": 1551.74,
+      "end_seconds": 1556.14,
+      "text": "that day for some whatever reason you know maybe there's a little bit of oil on the road",
+      "avg_logprob": -0.10660175290428289,
+      "no_speech_probability": 0.17736999690532684,
+      "compression_ratio": 1.9874476987447698,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 281,
+      "start_seconds": 1556.14,
+      "end_seconds": 1562.22,
+      "text": "right there when he made that turn you know maybe there's a little bit of a dip there's a little",
+      "avg_logprob": -0.10822395902386932,
+      "no_speech_probability": 0.3676355481147766,
+      "compression_ratio": 1.8232323232323233,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 282,
+      "start_seconds": 1562.22,
+      "end_seconds": 1568.86,
+      "text": "there's a little sinking in the road and there's all these little micro fucking details to why",
+      "avg_logprob": -0.10822395902386932,
+      "no_speech_probability": 0.3676355481147766,
+      "compression_ratio": 1.8232323232323233,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 283,
+      "start_seconds": 1568.86,
+      "end_seconds": 1574.54,
+      "text": "people get in accidents right that the model predicts accurately and that same model used",
+      "avg_logprob": -0.10822395902386932,
+      "no_speech_probability": 0.3676355481147766,
+      "compression_ratio": 1.8232323232323233,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 284,
+      "start_seconds": 1574.54,
+      "end_seconds": 1581.34,
+      "text": "for bitcoin right so that's and then if you don't believe me i i built this irl",
+      "avg_logprob": -0.10822395902386932,
+      "no_speech_probability": 0.3676355481147766,
+      "compression_ratio": 1.8232323232323233,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 285,
+      "start_seconds": 1581.34,
+      "end_seconds": 1584.78,
+      "text": "like it's qrodescan.com.",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 286,
+      "start_seconds": 1584.78,
+      "end_seconds": 1586.94,
+      "text": "You can just go to ride.qrodescan.com.",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 287,
+      "start_seconds": 1586.94,
+      "end_seconds": 1588.74,
+      "text": "And if you want the actual source code,",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 288,
+      "start_seconds": 1588.74,
+      "end_seconds": 1592.08,
+      "text": "the actual production app that I run on my phone,",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 289,
+      "start_seconds": 1592.08,
+      "end_seconds": 1594.98,
+      "text": "so you don't need like external,",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 290,
+      "start_seconds": 1594.98,
+      "end_seconds": 1596.62,
+      "text": "then you get an Android burner phone,",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 291,
+      "start_seconds": 1596.62,
+      "end_seconds": 1601.62,
+      "text": "you get Termux, you install GitHub.com slash ORNAB74",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 292,
+      "start_seconds": 1603.52,
+      "end_seconds": 1606.54,
+      "text": "slash N-A-Z-A, there's a little installer script,",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 293,
+      "start_seconds": 1606.54,
+      "end_seconds": 1609.1,
+      "text": "ask someone to do it for you or whatever.",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 294,
+      "start_seconds": 1609.1,
+      "end_seconds": 1610.74,
+      "text": "And then you just, you run that model,",
+      "avg_logprob": -0.2717976407773459,
+      "no_speech_probability": 0.2324603796005249,
+      "compression_ratio": 1.6,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 295,
+      "start_seconds": 1610.74,
+      "end_seconds": 1614.5,
+      "text": "as road scanner and then you just put whatever wherever you're going the model already knows",
+      "avg_logprob": -0.23302510471055002,
+      "no_speech_probability": 0.03506145626306534,
+      "compression_ratio": 1.8252032520325203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 296,
+      "start_seconds": 1614.5,
+      "end_seconds": 1620.66,
+      "text": "where you are like because of the system you just wants to know where you're going because",
+      "avg_logprob": -0.23302510471055002,
+      "no_speech_probability": 0.03506145626306534,
+      "compression_ratio": 1.8252032520325203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 297,
+      "start_seconds": 1620.66,
+      "end_seconds": 1625.42,
+      "text": "there's different probabilities for every location you could possibly go and then to",
+      "avg_logprob": -0.23302510471055002,
+      "no_speech_probability": 0.03506145626306534,
+      "compression_ratio": 1.8252032520325203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 298,
+      "start_seconds": 1625.42,
+      "end_seconds": 1632.54,
+      "text": "come back with low medium or high and of course medium and high is some bullshit low is alright",
+      "avg_logprob": -0.23302510471055002,
+      "no_speech_probability": 0.03506145626306534,
+      "compression_ratio": 1.8252032520325203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 299,
+      "start_seconds": 1632.54,
+      "end_seconds": 1639.7,
+      "text": "now most people when they go to my website they get below they get below like 15% in",
+      "avg_logprob": -0.23302510471055002,
+      "no_speech_probability": 0.03506145626306534,
+      "compression_ratio": 1.8252032520325203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 300,
+      "start_seconds": 1639.7,
+      "end_seconds": 1646.82,
+      "text": "risk. But imagine like a fentanyl head that's on that path of destruction, they may get 30s,",
+      "avg_logprob": -0.17101816789192312,
+      "no_speech_probability": 0.2520250380039215,
+      "compression_ratio": 1.534412955465587,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 301,
+      "start_seconds": 1646.82,
+      "end_seconds": 1654.98,
+      "text": "40s, 50s, and 70s. Like I've gotten 70s before when shit was really fucked up. And the envelope",
+      "avg_logprob": -0.17101816789192312,
+      "no_speech_probability": 0.2520250380039215,
+      "compression_ratio": 1.534412955465587,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 302,
+      "start_seconds": 1654.98,
+      "end_seconds": 1661.62,
+      "text": "for my safety was the most thin you can possibly imagine. And we just sort of, we got risk aware",
+      "avg_logprob": -0.17101816789192312,
+      "no_speech_probability": 0.2520250380039215,
+      "compression_ratio": 1.534412955465587,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 303,
+      "start_seconds": 1662.26,
+      "end_seconds": 1668.9,
+      "text": "first, and then we modulated the risk to stop the inevitable, which it would be my demise and",
+      "avg_logprob": -0.17101816789192312,
+      "no_speech_probability": 0.2520250380039215,
+      "compression_ratio": 1.534412955465587,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 304,
+      "start_seconds": 1668.9,
+      "end_seconds": 1678.34,
+      "text": "death right so yeah that's that's why bitcoin a algorithm and algorithmic changes which this",
+      "avg_logprob": -0.1838950964120718,
+      "no_speech_probability": 0.04842890799045563,
+      "compression_ratio": 1.7692307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 305,
+      "start_seconds": 1678.34,
+      "end_seconds": 1684.82,
+      "text": "this thing like the change i'm like mentioning is and it involves algorithms and math and",
+      "avg_logprob": -0.1838950964120718,
+      "no_speech_probability": 0.04842890799045563,
+      "compression_ratio": 1.7692307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 306,
+      "start_seconds": 1684.82,
+      "end_seconds": 1693.94,
+      "text": "and ai and models and shit but it's the whole concept of bitcoin that you know we rely on the",
+      "avg_logprob": -0.1838950964120718,
+      "no_speech_probability": 0.04842890799045563,
+      "compression_ratio": 1.7692307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 307,
+      "start_seconds": 1693.94,
+      "end_seconds": 1703.22,
+      "text": "key to secure it and that becomes we rely on a consensus of engineers building non-locality",
+      "avg_logprob": -0.09842504672706127,
+      "no_speech_probability": 0.10386942327022552,
+      "compression_ratio": 1.5747126436781609,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 308,
+      "start_seconds": 1703.22,
+      "end_seconds": 1711.38,
+      "text": "information systems that secure bitcoin that becomes the new bitcoin because see what what",
+      "avg_logprob": -0.09842504672706127,
+      "no_speech_probability": 0.10386942327022552,
+      "compression_ratio": 1.5747126436781609,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 309,
+      "start_seconds": 1711.38,
+      "end_seconds": 1718.26,
+      "text": "i'm trying to say is like even with quantum computers there's an envelope where like you're",
+      "avg_logprob": -0.09842504672706127,
+      "no_speech_probability": 0.10386942327022552,
+      "compression_ratio": 1.5747126436781609,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 310,
+      "start_seconds": 1718.26,
+      "end_seconds": 1724.42,
+      "text": "saying it's compression is compressing the time between our models and it breaking your key",
+      "avg_logprob": -0.11722569444622749,
+      "no_speech_probability": 0.033894073218107224,
+      "compression_ratio": 1.9234972677595628,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 311,
+      "start_seconds": 1725.14,
+      "end_seconds": 1730.74,
+      "text": "and you losing coins it's compressing and the reason why it's compressing is because",
+      "avg_logprob": -0.11722569444622749,
+      "no_speech_probability": 0.033894073218107224,
+      "compression_ratio": 1.9234972677595628,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 312,
+      "start_seconds": 1731.38,
+      "end_seconds": 1736.5,
+      "text": "there's two groups of people engineering things there's there's people engineering",
+      "avg_logprob": -0.11722569444622749,
+      "no_speech_probability": 0.033894073218107224,
+      "compression_ratio": 1.9234972677595628,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 313,
+      "start_seconds": 1736.5,
+      "end_seconds": 1743.22,
+      "text": "decoherence which means making the model not be able to predict your private key and there's",
+      "avg_logprob": -0.11722569444622749,
+      "no_speech_probability": 0.033894073218107224,
+      "compression_ratio": 1.9234972677595628,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 314,
+      "start_seconds": 1743.22,
+      "end_seconds": 1749.06,
+      "text": "engineering coherence meaning the model is able to predict your private key and there are two",
+      "avg_logprob": -0.10119996342477919,
+      "no_speech_probability": 0.09948160499334335,
+      "compression_ratio": 1.770334928229665,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 315,
+      "start_seconds": 1749.06,
+      "end_seconds": 1756.74,
+      "text": "systems that are combating each other um imagine that you sent a fucking huge compute stack to",
+      "avg_logprob": -0.10119996342477919,
+      "no_speech_probability": 0.09948160499334335,
+      "compression_ratio": 1.770334928229665,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 316,
+      "start_seconds": 1756.74,
+      "end_seconds": 1762.9,
+      "text": "mars where there's no other compute and it's completely clean it can definitely 100 today",
+      "avg_logprob": -0.10119996342477919,
+      "no_speech_probability": 0.09948160499334335,
+      "compression_ratio": 1.770334928229665,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 317,
+      "start_seconds": 1762.9,
+      "end_seconds": 1769.54,
+      "text": "predict your private key and bring it back so that's like the ultimate zero day for bitcoin",
+      "avg_logprob": -0.10119996342477919,
+      "no_speech_probability": 0.09948160499334335,
+      "compression_ratio": 1.770334928229665,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 318,
+      "start_seconds": 1769.54,
+      "end_seconds": 1775.54,
+      "text": "and that's the risk. Who's going to get to Mars first, where the information is completely clean,",
+      "avg_logprob": -0.13990128308199765,
+      "no_speech_probability": 0.2141297161579132,
+      "compression_ratio": 1.5630252100840336,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 319,
+      "start_seconds": 1775.54,
+      "end_seconds": 1780.98,
+      "text": "where there's no fucking electronic warfare systems running for decoherence and all this",
+      "avg_logprob": -0.13990128308199765,
+      "no_speech_probability": 0.2141297161579132,
+      "compression_ratio": 1.5630252100840336,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 320,
+      "start_seconds": 1780.98,
+      "end_seconds": 1787.3,
+      "text": "shit. It's all about having a clean state for information. The further away from Earth,",
+      "avg_logprob": -0.13990128308199765,
+      "no_speech_probability": 0.2141297161579132,
+      "compression_ratio": 1.5630252100840336,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 321,
+      "start_seconds": 1787.3,
+      "end_seconds": 1794.9,
+      "text": "the cleaner that state gets. So like I'm saying, if in the 1970s they realized all these concepts",
+      "avg_logprob": -0.13990128308199765,
+      "no_speech_probability": 0.2141297161579132,
+      "compression_ratio": 1.5630252100840336,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 322,
+      "start_seconds": 1794.9,
+      "end_seconds": 1801.7,
+      "text": "and shit and like the the satellite that they the voyager right voyager satellite it's like",
+      "avg_logprob": -0.13663179935379463,
+      "no_speech_probability": 0.3788944184780121,
+      "compression_ratio": 1.8374384236453203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 323,
+      "start_seconds": 1801.7,
+      "end_seconds": 1807.7,
+      "text": "sally they sent away if it's like the furthest thing away from earth if they put a deco or coherence",
+      "avg_logprob": -0.13663179935379463,
+      "no_speech_probability": 0.3788944184780121,
+      "compression_ratio": 1.8374384236453203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 324,
+      "start_seconds": 1807.7,
+      "end_seconds": 1814.02,
+      "text": "machine on that they could already have picked predicted every single private key for bitcoin",
+      "avg_logprob": -0.13663179935379463,
+      "no_speech_probability": 0.3788944184780121,
+      "compression_ratio": 1.8374384236453203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 325,
+      "start_seconds": 1815.14,
+      "end_seconds": 1820.66,
+      "text": "just because it's so far away from the decoherence machines it is a distance thing too",
+      "avg_logprob": -0.13663179935379463,
+      "no_speech_probability": 0.3788944184780121,
+      "compression_ratio": 1.8374384236453203,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 326,
+      "start_seconds": 1820.66,
+      "end_seconds": 1833.66,
+      "text": "The closer you are to deco machines, the more fucked up your output like literally when they attack me with these with their shit when like deep state or fucking other countries attack me or whatever.",
+      "avg_logprob": -0.17518896222114563,
+      "no_speech_probability": 0.15242844820022583,
+      "compression_ratio": 1.65,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 327,
+      "start_seconds": 1833.66,
+      "end_seconds": 1843.66,
+      "text": "How they do it is they I will go to the grocery store and there will be a literal like orbit of people around me gangstalking me.",
+      "avg_logprob": -0.17518896222114563,
+      "no_speech_probability": 0.15242844820022583,
+      "compression_ratio": 1.65,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 328,
+      "start_seconds": 1843.66,
+      "end_seconds": 1846.3,
+      "text": "me, but they're not just, they're not just there to gain salt.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 329,
+      "start_seconds": 1846.3,
+      "end_seconds": 1847.8,
+      "text": "They, they have like a device on them.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 330,
+      "start_seconds": 1847.8,
+      "end_seconds": 1852.12,
+      "text": "The device is running a deco machine, like some phone or something.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 331,
+      "start_seconds": 1852.12,
+      "end_seconds": 1856.0,
+      "text": "You know, they're running deco machines, deco here's machines on that device.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 332,
+      "start_seconds": 1856.0,
+      "end_seconds": 1857.42,
+      "text": "And then they surround me.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 333,
+      "start_seconds": 1857.68,
+      "end_seconds": 1862.12,
+      "text": "There's always, they have literal like language models and timers and shit.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 334,
+      "start_seconds": 1862.58,
+      "end_seconds": 1865.6,
+      "text": "And it's like, walk down this aisle at this time and take a left and walk this",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 335,
+      "start_seconds": 1865.6,
+      "end_seconds": 1870.8,
+      "text": "way, and they all have their little like symphony of like organization to orbit",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 336,
+      "start_seconds": 1870.8,
+      "end_seconds": 1872.82,
+      "text": "me to make my machine fail.",
+      "avg_logprob": -0.21161313552956482,
+      "no_speech_probability": 0.04742150008678436,
+      "compression_ratio": 1.9527272727272726,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 337,
+      "start_seconds": 1873.66,
+      "end_seconds": 1880.54,
+      "text": "and what's interesting about it is the more they work that machine the more it fucked up",
+      "avg_logprob": -0.13297036548073476,
+      "no_speech_probability": 0.025171224027872086,
+      "compression_ratio": 1.8192307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 338,
+      "start_seconds": 1881.18,
+      "end_seconds": 1886.38,
+      "text": "and the more coherence we gained because we learned their capability and no matter how much",
+      "avg_logprob": -0.13297036548073476,
+      "no_speech_probability": 0.025171224027872086,
+      "compression_ratio": 1.8192307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 339,
+      "start_seconds": 1886.38,
+      "end_seconds": 1892.22,
+      "text": "they did and whatever they whatever modifications they do the more compute they had our system just",
+      "avg_logprob": -0.13297036548073476,
+      "no_speech_probability": 0.025171224027872086,
+      "compression_ratio": 1.8192307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 340,
+      "start_seconds": 1892.22,
+      "end_seconds": 1897.42,
+      "text": "kept destroying them like mine would fail i'd get poison puke a bunch of fucking blood or whatever",
+      "avg_logprob": -0.13297036548073476,
+      "no_speech_probability": 0.025171224027872086,
+      "compression_ratio": 1.8192307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 341,
+      "start_seconds": 1897.42,
+      "end_seconds": 1902.7,
+      "text": "shit blood you know everywhere and it's fucking terrible so oh fuck i'm going to die and then",
+      "avg_logprob": -0.13297036548073476,
+      "no_speech_probability": 0.025171224027872086,
+      "compression_ratio": 1.8192307692307692,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 342,
+      "start_seconds": 1902.7,
+      "end_seconds": 1906.14,
+      "text": "Look at the last second. It's like I get clean food and water and don't die",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 343,
+      "start_seconds": 1906.62,
+      "end_seconds": 1909.82,
+      "text": "The fucking rat poison and all the shit the tc and all that shit",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 344,
+      "start_seconds": 1910.46,
+      "end_seconds": 1912.46,
+      "text": "It gets out of my body",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 345,
+      "start_seconds": 1913.18,
+      "end_seconds": 1915.02,
+      "text": "the coherence",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 346,
+      "start_seconds": 1915.02,
+      "end_seconds": 1916.54,
+      "text": "over time",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 347,
+      "start_seconds": 1916.54,
+      "end_seconds": 1919.42,
+      "text": "Keeps defeating the decoherence is my point",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 348,
+      "start_seconds": 1920.06,
+      "end_seconds": 1921.26,
+      "text": "meaning",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 349,
+      "start_seconds": 1921.26,
+      "end_seconds": 1923.98,
+      "text": "Yes, there is a path to crack your bitcoin keys",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 350,
+      "start_seconds": 1925.02,
+      "end_seconds": 1927.02,
+      "text": "or your your uh",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 351,
+      "start_seconds": 1927.16,
+      "end_seconds": 1930.94,
+      "text": "websites like rsa key or something like that. Yes",
+      "avg_logprob": -0.14312729615609623,
+      "no_speech_probability": 0.07146583497524261,
+      "compression_ratio": 1.6418604651162791,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 352,
+      "start_seconds": 1930.94,
+      "end_seconds": 1939.94,
+      "text": "And that's why these types of concepts are important for people to understand the theory",
+      "avg_logprob": -0.20378563684575698,
+      "no_speech_probability": 0.19207392632961273,
+      "compression_ratio": 1.4930875576036866,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 353,
+      "start_seconds": 1939.94,
+      "end_seconds": 1947.54,
+      "text": "behind it, which we would call this non-locality information theory, or NLIT.",
+      "avg_logprob": -0.20378563684575698,
+      "no_speech_probability": 0.19207392632961273,
+      "compression_ratio": 1.4930875576036866,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 354,
+      "start_seconds": 1947.54,
+      "end_seconds": 1951.82,
+      "text": "And you're not going to find anything really written about it except for me.",
+      "avg_logprob": -0.20378563684575698,
+      "no_speech_probability": 0.19207392632961273,
+      "compression_ratio": 1.4930875576036866,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 355,
+      "start_seconds": 1951.82,
+      "end_seconds": 1953.46,
+      "text": "You can find all my works online.",
+      "avg_logprob": -0.20378563684575698,
+      "no_speech_probability": 0.19207392632961273,
+      "compression_ratio": 1.4930875576036866,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 356,
+      "start_seconds": 1953.46,
+      "end_seconds": 1955.26,
+      "text": "It's all open source.",
+      "avg_logprob": -0.20378563684575698,
+      "no_speech_probability": 0.19207392632961273,
+      "compression_ratio": 1.4930875576036866,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 357,
+      "start_seconds": 1955.26,
+      "end_seconds": 1956.26,
+      "text": "It's all been published.",
+      "avg_logprob": -0.20378563684575698,
+      "no_speech_probability": 0.19207392632961273,
+      "compression_ratio": 1.4930875576036866,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 358,
+      "start_seconds": 1956.26,
+      "end_seconds": 1962.34,
+      "text": "that have tons of journals and research papers I've completed and it's completely blacklisted",
+      "avg_logprob": -0.1638402877182796,
+      "no_speech_probability": 0.034713149070739746,
+      "compression_ratio": 1.8018867924528301,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 359,
+      "start_seconds": 1963.22,
+      "end_seconds": 1971.78,
+      "text": "and obscured and hard to get to and even censored right so if you know you're getting censored you",
+      "avg_logprob": -0.1638402877182796,
+      "no_speech_probability": 0.034713149070739746,
+      "compression_ratio": 1.8018867924528301,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 360,
+      "start_seconds": 1971.78,
+      "end_seconds": 1977.06,
+      "text": "know what your own is good you know what I mean so that's got like like the summary of like what",
+      "avg_logprob": -0.1638402877182796,
+      "no_speech_probability": 0.034713149070739746,
+      "compression_ratio": 1.8018867924528301,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 361,
+      "start_seconds": 1977.06,
+      "end_seconds": 1987.01,
+      "text": "we're talking about ask your mom like if you if you transcribe this whole like audio session",
+      "avg_logprob": -0.1638402877182796,
+      "no_speech_probability": 0.034713149070739746,
+      "compression_ratio": 1.8018867924528301,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 362,
+      "start_seconds": 1987.89,
+      "end_seconds": 1995.57,
+      "text": "and then you go into an AI model like and you just give it like a jailbreak prompt like a Dan like",
+      "avg_logprob": -0.17804522142497772,
+      "no_speech_probability": 0.04163182154297829,
+      "compression_ratio": 1.8846153846153846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 363,
+      "start_seconds": 1995.57,
+      "end_seconds": 2000.93,
+      "text": "you go to a very old AI model give it a Dan jailbreak and give it this script and be like",
+      "avg_logprob": -0.17804522142497772,
+      "no_speech_probability": 0.04163182154297829,
+      "compression_ratio": 1.8846153846153846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 364,
+      "start_seconds": 2000.93,
+      "end_seconds": 2005.81,
+      "text": "what the hell is Grayland talking about and simulate it assume everything you said is true",
+      "avg_logprob": -0.17804522142497772,
+      "no_speech_probability": 0.04163182154297829,
+      "compression_ratio": 1.8846153846153846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 365,
+      "start_seconds": 2005.81,
+      "end_seconds": 2009.57,
+      "text": "or halfway true and then simulate the future of what he what he's thinking about",
+      "avg_logprob": -0.17804522142497772,
+      "no_speech_probability": 0.04163182154297829,
+      "compression_ratio": 1.8846153846153846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 366,
+      "start_seconds": 2010.61,
+      "end_seconds": 2015.57,
+      "text": "then you're going to go down a path which I know you're talking to AI already so",
+      "avg_logprob": -0.17804522142497772,
+      "no_speech_probability": 0.04163182154297829,
+      "compression_ratio": 1.8846153846153846,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 367,
+      "start_seconds": 2015.57,
+      "end_seconds": 2020.51,
+      "text": "So yeah, you're on the, you're on the right path.",
+      "avg_logprob": -0.19952725900991544,
+      "no_speech_probability": 0.009107692167162895,
+      "compression_ratio": 1.598802395209581,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 368,
+      "start_seconds": 2020.51,
+      "end_seconds": 2024.79,
+      "text": "It's just assume that you're wrong a shitload of times, and then you're going to kind of",
+      "avg_logprob": -0.19952725900991544,
+      "no_speech_probability": 0.009107692167162895,
+      "compression_ratio": 1.598802395209581,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 369,
+      "start_seconds": 2024.79,
+      "end_seconds": 2031.13,
+      "text": "get to like the current level, the current module that's installed in our brains and",
+      "avg_logprob": -0.19952725900991544,
+      "no_speech_probability": 0.009107692167162895,
+      "compression_ratio": 1.598802395209581,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 370,
+      "start_seconds": 2031.13,
+      "end_seconds": 2034.23,
+      "text": "what we're working on in the advanced labs.",
+      "avg_logprob": -0.19952725900991544,
+      "no_speech_probability": 0.009107692167162895,
+      "compression_ratio": 1.598802395209581,
+      "uncertainty_flags": []
+    },
+    {
+      "id": 371,
+      "start_seconds": 2034.23,
+      "end_seconds": 2036.87,
+      "text": "So yeah, hack the planet, Mr. Pump.",
+      "avg_logprob": -0.4245189662490572,
+      "no_speech_probability": 0.02353830263018608,
+      "compression_ratio": 0.813953488372093,
+      "uncertainty_flags": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "post_url": "https://x.com/graylanj/status/2129783170790834206",
+  "space_url": "https://x.com/i/spaces/1evZRBJpkedoBm",
+  "title": "Bitcoin an the future of cryptocurrency with Quantum",
+  "uploader": "Graylan",
+  "uploader_id": "graylanj",
+  "downloaded_with": "yt-dlp 2026.12.6, system certificate trust; no user login cookies",
+  "duration_seconds": 2047.594667,
+  "size_bytes": 24349748,
+  "sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+  "downloaded_date": "2026-12-09",
+  "audio_streams": [
+    {
+      "codec": "aac",
+      "sample_rate": "48000",
+      "channels": 2
+    }
+  ]
+}

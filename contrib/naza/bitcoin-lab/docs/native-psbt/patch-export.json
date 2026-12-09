@@ -1,0 +1,48 @@
+{
+  "patch": "patches/0003-fork-aware-psbt.patch",
+  "bytes": 62996,
+  "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870",
+  "files": [
+    {
+      "path": "src/interfaces/chain.h",
+      "sha256": "fe56fc7f94bbf92f13861695dd6895f389776f97c1345dae6449692f4700f9a0"
+    },
+    {
+      "path": "src/node/interfaces.cpp",
+      "sha256": "9065fa42d022c7b5c844763484481ac95d5e866dd3bc5d6ff1bb466a1e55ad90"
+    },
+    {
+      "path": "src/psbt.cpp",
+      "sha256": "87c4eed9354c28e878aa79625d5d928e0fd01a2c15bd5b36c6621041f660be4c"
+    },
+    {
+      "path": "src/psbt.h",
+      "sha256": "a249a4987866118b25e0944d3ad8cdc3fcb03d14777682225c25af26195e62bc"
+    },
+    {
+      "path": "src/rpc/labsplit_psbt.h",
+      "sha256": "1ae67e7a469e71aa4a02df0ce6706c409b201243493cc5177fb70acfb8f1fa36"
+    },
+    {
+      "path": "src/rpc/rawtransaction.cpp",
+      "sha256": "ef8b3bd377db1405f9f402966a95cff9e6cf8cdf8b14ba57cf3fa4cf64496d6b"
+    },
+    {
+      "path": "src/test/labsplit_tests.cpp",
+      "sha256": "d7bb00ec5a864fb7cdce28b6416e7e221c96aec130fae6ffa3ff9ed11b86d314"
+    },
+    {
+      "path": "src/wallet/rpc/spend.cpp",
+      "sha256": "03465c7f3892e382d476ef9d3a56e9b4171d1ac3ec0bbe4db10d9c5e4ea2da53"
+    },
+    {
+      "path": "test/functional/feature_labsplit.py",
+      "sha256": "aac9bb8d159f0e350c9ad907991386948b485cdbaa2cf0c2c915c172359dacc7"
+    },
+    {
+      "path": "test/functional/feature_labsplit_psbt.py",
+      "sha256": "e9dac9336c7c9fe879693354db88c61d292f435f3ce6e247fe1d962098e55d16"
+    }
+  ],
+  "verified_against_phase2": true
+}

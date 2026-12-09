@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/test/functional/feature_labsplit_psbt.py",
+    "--configfile=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/test/config.ini",
+    "--baseline-bitcoind=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin/build/bin/bitcoind",
+    "--project-root=/workspace/scratch/3f81bcc178de/naza-history-split-lab",
+    "--report=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression.json",
+    "--tmpdir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-nodes",
+    "--cachedir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-cache",
+    "--naza-python=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python",
+    "--portseed=194"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 2.333
+}

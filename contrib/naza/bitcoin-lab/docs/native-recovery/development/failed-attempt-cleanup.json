@@ -1,0 +1,12 @@
+[
+  {
+    "attempt": 1,
+    "all_owned_nodes_stopped": true,
+    "ephemeral_node_directory_removed": true
+  },
+  {
+    "attempt": 2,
+    "all_owned_nodes_stopped": true,
+    "ephemeral_node_directory_removed": true
+  }
+]

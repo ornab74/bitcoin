@@ -1,0 +1,1096 @@
+diff --git a/src/interfaces/chain.h b/src/interfaces/chain.h
+index 1ee433a02a6736bbac4468c67d73e4eeb5c85ec7..876a72720ba8f2a32650b4b56f8b0c4f15c3caed 100644
+--- a/src/interfaces/chain.h
++++ b/src/interfaces/chain.h
+@@ -34,6 +34,7 @@ enum class MemPoolRemovalReason;
+ enum class RBFTransactionState;
+ struct bilingual_str;
+ struct CBlockLocator;
++struct LabSplitPSBTContext;
+ namespace kernel {
+ struct ChainstateRole;
+ } // namespace kernel
+@@ -389,6 +390,10 @@ public:
+     //! restart.
+     virtual bool hasAssumedValidChain() = 0;
+ 
++    //! Atomic private-regtest signing context snapshot. Not provided over IPC.
++    //! Returns false when this chain has no configured private split.
++    virtual bool getLabSplitPSBTContext(LabSplitPSBTContext& context, bool& active, bool& ancestry_valid) { return false; }
++
+     //! Get internal node context. Useful for testing, but not
+     //! accessible across processes.
+     virtual node::NodeContext* context() { return nullptr; }
+diff --git a/src/node/interfaces.cpp b/src/node/interfaces.cpp
+index 14c74cc784557444d876e35015586a85aa48c2a1..fce7c9550155c9d7f13fe50389d5044b7de894ab 100644
+--- a/src/node/interfaces.cpp
++++ b/src/node/interfaces.cpp
+@@ -12,6 +12,7 @@
+ #include <common/args.h>
+ #include <common/settings.h>
+ #include <consensus/amount.h>
++#include <consensus/labsplit.h>
+ #include <consensus/merkle.h>
+ #include <consensus/validation.h>
+ #include <external_signer.h>
+@@ -46,6 +47,7 @@
+ #include <node/types.h>
+ #include <node/warnings.h>
+ #include <policy/feerate.h>
++#include <psbt.h>
+ #include <policy/fees/estimator_man.h>
+ #include <policy/policy.h>
+ #include <policy/rbf.h>
+@@ -561,6 +563,17 @@ class ChainImpl : public Chain
+ {
+ public:
+     explicit ChainImpl(NodeContext& node) : m_node(node) {}
++    bool getLabSplitPSBTContext(LabSplitPSBTContext& context, bool& active, bool& ancestry_valid) override
++    {
++        LOCK(::cs_main);
++        const auto& params = chainman().GetConsensus();
++        if (!params.lab_split) return false;
++        const CBlockIndex* tip = chainman().ActiveChain().Tip();
++        active = LabSplitActive(params, tip ? tip->nHeight + 1 : 0);
++        ancestry_valid = LabSplitAncestorValid(params, tip);
++        context = LabSplitPSBTContext{1, static_cast<uint32_t>(params.lab_split->height), params.lab_split->anchor, params.lab_split->chain_id};
++        return true;
++    }
+     std::optional<int> getHeight() override
+     {
+         const int height{WITH_LOCK(::cs_main, return chainman().ActiveChain().Height())};
+diff --git a/src/psbt.cpp b/src/psbt.cpp
+index c590c5f37c64087cec32474ea284b378a4184161..40060b0328f89a1c228e921f49088a31efa6ac54 100644
+--- a/src/psbt.cpp
++++ b/src/psbt.cpp
+@@ -18,10 +18,12 @@
+ 
+ using common::PSBTError;
+ 
+-PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version) : m_version(version)
++PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version, std::optional<LabSplitPSBTContext> lab_split) : m_version(version), m_lab_split(std::move(lab_split))
+ {
+     assert(m_version == 0 || m_version == 2);
+-    if (!tx.split_domain.IsNull()) throw std::ios_base::failure("Lab split domain PSBT conversion is unsupported; use the raw transaction workflow");
++    if ((m_lab_split && !m_lab_split->IsValid()) || tx.split_domain != (m_lab_split ? m_lab_split->chain_id : uint256{})) {
++        throw std::ios_base::failure("Lab split transaction requires matching PSBT context");
++    }
+ 
+     tx_version = tx.version;
+     fallback_locktime = tx.nLockTime;
+@@ -37,6 +39,18 @@ PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction
+ 
+ bool PartiallySignedTransaction::Merge(const PartiallySignedTransaction& psbt)
+ {
++    // Context must agree before merging even when different manifests reuse C.
++    if (m_lab_split != psbt.m_lab_split || !CheckLabSplitConsistency() || !psbt.CheckLabSplitConsistency()) return false;
++    if (m_lab_split) {
++        if (inputs.size() != psbt.inputs.size()) return false;
++        for (size_t i = 0; i < inputs.size(); ++i) {
++            const auto& a = inputs[i];
++            const auto& b = psbt.inputs[i];
++            if (!a.witness_utxo.IsNull() && !b.witness_utxo.IsNull() && a.witness_utxo != b.witness_utxo) return false;
++            if (a.non_witness_utxo && !b.witness_utxo.IsNull() && a.non_witness_utxo->vout[a.prev_out] != b.witness_utxo) return false;
++            if (b.non_witness_utxo && !a.witness_utxo.IsNull() && b.non_witness_utxo->vout[b.prev_out] != a.witness_utxo) return false;
++        }
++    }
+     // Prohibited to merge two PSBTs over different transactions
+     std::optional<Txid> this_id = GetUniqueID();
+     std::optional<Txid> psbt_id = psbt.GetUniqueID();
+@@ -120,7 +134,9 @@ std::optional<uint32_t> PartiallySignedTransaction::ComputeTimeLock() const
+ 
+ std::optional<CMutableTransaction> PartiallySignedTransaction::GetUnsignedTx() const
+ {
++    if (!CheckLabSplitConsistency()) return std::nullopt;
+     CMutableTransaction mtx;
++    if (m_lab_split) mtx.split_domain = m_lab_split->chain_id;
+     mtx.version = tx_version;
+     std::optional<uint32_t> locktime = ComputeTimeLock();
+     if (!locktime) {
+@@ -144,6 +160,25 @@ std::optional<CMutableTransaction> PartiallySignedTransaction::GetUnsignedTx() c
+     return mtx;
+ }
+ 
++bool PartiallySignedTransaction::CheckLabSplitConsistency() const
++{
++    if (m_lab_split && !m_lab_split->IsValid()) return false;
++    for (const auto& entry : m_proprietary) {
++        if (entry.identifier == LAB_PSBT_IDENTIFIER || entry.key == LAB_PSBT_CONTEXT_KEY) return false;
++    }
++    if (unknown.contains(LAB_PSBT_CONTEXT_KEY)) return false;
++    for (const PSBTInput& input : inputs) {
++        if (!input.non_witness_utxo) continue;
++        const CTransaction& previous = *input.non_witness_utxo;
++        if (!previous.split_domain.IsNull() && (!m_lab_split || previous.split_domain != m_lab_split->chain_id)) return false;
++        if (m_lab_split) {
++            if (previous.GetHash() != input.prev_txid || input.prev_out >= previous.vout.size()) return false;
++            if (!input.witness_utxo.IsNull() && input.witness_utxo != previous.vout[input.prev_out]) return false;
++        }
++    }
++    return true;
++}
++
+ std::optional<Txid> PartiallySignedTransaction::GetUniqueID() const
+ {
+     // Get the unsigned transaction
+@@ -813,6 +848,11 @@ bool FinalizePSBT(PartiallySignedTransaction& psbtx)
+         complete &= sign_result.has_value();
+     }
+ 
++    // A supplied final field is not evidence of a valid fork signature.
++    if (psbtx.m_lab_split) {
++        for (unsigned int i = 0; i < psbtx.inputs.size(); ++i) complete &= PSBTInputSignedAndVerified(psbtx, i, &txdata);
++    }
++
+     return complete;
+ }
+ 
+diff --git a/src/psbt.h b/src/psbt.h
+index c1e48eea566bf40b748b1109eef6dc0635aafd96..d8d7883da2f34a93d2081f8c7302cc02f8c6dde5 100644
+--- a/src/psbt.h
++++ b/src/psbt.h
+@@ -31,6 +31,21 @@ using common::PSBTError;
+ 
+ // Magic bytes
+ inline constexpr uint8_t PSBT_MAGIC_BYTES[5] = {'p', 's', 'b', 't', 0xff};
++// Private regtest signing container; deliberately rejected by ordinary PSBT tools.
++inline constexpr uint8_t LAB_PSBT_MAGIC_BYTES[5] = {'l', 'p', 's', 'b', 0xff};
++inline const std::vector<unsigned char> LAB_PSBT_IDENTIFIER{'B','i','t','c','o','i','n','I','n','n','o','v','a','t','i','o','n','L','a','b'};
++inline const std::vector<unsigned char> LAB_PSBT_CONTEXT_KEY{0xfc, 20, 'B','i','t','c','o','i','n','I','n','n','o','v','a','t','i','o','n','L','a','b', 1};
++
++struct LabSplitPSBTContext {
++    uint8_t version{1};
++    uint32_t activation_height{0};
++    uint256 anchor;
++    uint256 chain_id;
++
++    bool IsValid() const { return version == 1 && activation_height >= 1 && activation_height <= 2147483646U && !anchor.IsNull() && !chain_id.IsNull(); }
++    bool operator==(const LabSplitPSBTContext&) const = default;
++    SERIALIZE_METHODS(LabSplitPSBTContext, obj) { READWRITE(obj.version, obj.activation_height, obj.anchor, obj.chain_id); }
++};
+ 
+ // Global types
+ inline constexpr uint8_t PSBT_GLOBAL_UNSIGNED_TX = 0x00;
+@@ -1250,6 +1265,9 @@ public:
+     std::map<std::vector<unsigned char>, std::vector<unsigned char>> unknown;
+     std::set<PSBTProprietary> m_proprietary;
+ 
++    // Required for private lpsb containers; never an optional advisory field.
++    std::optional<LabSplitPSBTContext> m_lab_split;
++
+     uint32_t tx_version;
+     std::optional<uint32_t> fallback_locktime;
+ 
+@@ -1266,13 +1284,16 @@ public:
+     std::optional<uint32_t> ComputeTimeLock() const;
+     std::optional<CMutableTransaction> GetUnsignedTx() const;
+     std::optional<Txid> GetUniqueID() const;
+-    explicit PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version = 2);
++    bool CheckLabSplitConsistency() const;
++    explicit PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version = 2, std::optional<LabSplitPSBTContext> lab_split = std::nullopt);
+ 
+     template <typename Stream>
+     inline void Serialize(Stream& s) const {
+ 
+-        // magic bytes
+-        s << PSBT_MAGIC_BYTES;
++        if (!CheckLabSplitConsistency()) throw std::ios_base::failure("Invalid lab split PSBT context or UTXO data");
++        // magic bytes: a private container cannot be emitted as standard PSBT.
++        if (m_lab_split) s << LAB_PSBT_MAGIC_BYTES;
++        else s << PSBT_MAGIC_BYTES;
+ 
+         if (GetVersion() < 2) {
+             // unsigned tx flag
+@@ -1320,6 +1341,11 @@ public:
+             SerializeToVector(s, *m_version);
+         }
+ 
++        if (m_lab_split) {
++            s << LAB_PSBT_CONTEXT_KEY;
++            SerializeToVector(s, *m_lab_split);
++        }
++
+         // Write proprietary things
+         for (const auto& entry : m_proprietary) {
+             s << entry.key;
+@@ -1351,7 +1377,8 @@ public:
+         // Read the magic bytes
+         uint8_t magic[5];
+         s >> magic;
+-        if (!std::equal(magic, magic + 5, PSBT_MAGIC_BYTES)) {
++        const bool private_format = std::equal(magic, magic + 5, LAB_PSBT_MAGIC_BYTES);
++        if (!private_format && !std::equal(magic, magic + 5, PSBT_MAGIC_BYTES)) {
+             throw std::ios_base::failure("Invalid PSBT magic bytes");
+         }
+ 
+@@ -1401,12 +1428,19 @@ public:
+                     std::vector<unsigned char> raw_unsigned;
+                     s >> raw_unsigned;
+                     bool decoded = false;
+-                    try {
++                    if (private_format) {
+                         SpanReader domain_reader{raw_unsigned};
+                         domain_reader >> TX_NO_WITNESS(*tx);
+-                        decoded = domain_reader.empty();
+-                    } catch (const std::ios_base::failure&) {}
+-                    if (decoded && !tx->split_domain.IsNull()) throw std::ios_base::failure("Lab split domain PSBT conversion is unsupported");
++                        if (!domain_reader.empty() || tx->split_domain.IsNull()) throw std::ios_base::failure("Private PSBT requires an exact domain unsigned transaction");
++                        decoded = true;
++                    } else {
++                        try {
++                            SpanReader domain_reader{raw_unsigned};
++                            domain_reader >> TX_NO_WITNESS(*tx);
++                            decoded = domain_reader.empty();
++                        } catch (const std::ios_base::failure&) {}
++                        if (decoded && !tx->split_domain.IsNull()) throw std::ios_base::failure("Standard PSBT cannot carry a lab split domain");
++                    }
+                     if (!decoded) {
+                         SpanReader legacy_reader{raw_unsigned};
+                         legacy_reader >> TX_LEGACY_NO_WITNESS(*tx);
+@@ -1507,7 +1541,17 @@ public:
+                     this_prop.key = key;
+ 
+                     s >> this_prop.value;
+-                    m_proprietary.insert(this_prop);
++                    if (this_prop.identifier == LAB_PSBT_IDENTIFIER) {
++                        if (!private_format) throw std::ios_base::failure("Standard PSBT cannot carry lab split context");
++                        if (key != LAB_PSBT_CONTEXT_KEY || this_prop.subtype != 1 || !skey.empty() || m_lab_split) throw std::ios_base::failure("Invalid lab split PSBT context key");
++                        if (this_prop.value.size() != 69) throw std::ios_base::failure("Invalid lab split PSBT context length");
++                        SpanReader value_reader{this_prop.value};
++                        m_lab_split.emplace();
++                        value_reader >> *m_lab_split;
++                        if (!value_reader.empty() || !m_lab_split->IsValid()) throw std::ios_base::failure("Invalid lab split PSBT context");
++                    } else {
++                        m_proprietary.insert(this_prop);
++                    }
+                     break;
+                 }
+                 // Unknown stuff
+@@ -1524,6 +1568,9 @@ public:
+             throw std::ios_base::failure("Separator is missing at the end of the global map");
+         }
+ 
++        if (private_format != m_lab_split.has_value()) throw std::ios_base::failure("Private PSBT requires lab split context");
++        if (tx && tx->split_domain != (m_lab_split ? m_lab_split->chain_id : uint256{})) throw std::ios_base::failure("PSBT unsigned transaction domain differs from context");
++
+         const uint32_t psbt_ver = GetVersion();
+ 
+         // Check PSBT version constraints
+@@ -1624,6 +1671,7 @@ public:
+         if (outputs.size() != output_count) {
+             throw std::ios_base::failure("Outputs provided does not match the number of outputs in transaction.");
+         }
++        if (!CheckLabSplitConsistency()) throw std::ios_base::failure("Invalid lab split PSBT context or UTXO data");
+     }
+ 
+     template <typename Stream>
+diff --git a/src/rpc/labsplit_psbt.h b/src/rpc/labsplit_psbt.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..9c04f0aa3527b614c4a5cc493ef056f4b7180101
+--- /dev/null
++++ b/src/rpc/labsplit_psbt.h
+@@ -0,0 +1,49 @@
++// Copyright (c) 2026 The Bitcoin Innovation Lab contributors
++// Distributed under the MIT software license, see the accompanying COPYING.
++#ifndef BITCOIN_RPC_LABSPLIT_PSBT_H
++#define BITCOIN_RPC_LABSPLIT_PSBT_H
++
++#include <consensus/labsplit.h>
++#include <interfaces/chain.h>
++#include <node/context.h>
++#include <psbt.h>
++#include <rpc/protocol.h>
++#include <rpc/server_util.h>
++#include <rpc/util.h>
++#include <validation.h>
++
++/** Local wallet policy at the observed next-block height, not a consensus rule. */
++inline std::optional<LabSplitPSBTContext> ActiveLabSplitPSBTContext(const node::NodeContext& node)
++{
++    ChainstateManager& chainman = EnsureChainman(node);
++    LOCK(cs_main);
++    const auto& params = chainman.GetConsensus();
++    const CBlockIndex* tip = chainman.ActiveChain().Tip();
++    const int next_height = tip ? tip->nHeight + 1 : 0;
++    if (!LabSplitActive(params, next_height)) return std::nullopt;
++    if (!LabSplitAncestorValid(params, tip)) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split PSBT ancestry is not established");
++    return LabSplitPSBTContext{1, static_cast<uint32_t>(params.lab_split->height), params.lab_split->anchor, params.lab_split->chain_id};
++}
++
++inline std::optional<LabSplitPSBTContext> ActiveLabSplitPSBTContext(interfaces::Chain& chain)
++{
++    LabSplitPSBTContext context;
++    bool active{false}, ancestry_valid{false};
++    if (!chain.getLabSplitPSBTContext(context, active, ancestry_valid) || !active) return std::nullopt;
++    if (!ancestry_valid) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split PSBT ancestry is not established");
++    return context;
++}
++
++inline void CheckActiveLabSplitPSBT(const PartiallySignedTransaction& psbt, const node::NodeContext& node)
++{
++    if (!psbt.CheckLabSplitConsistency()) throw JSONRPCError(RPC_INVALID_PARAMETER, "Invalid lab split PSBT context or UTXO data");
++    if (psbt.m_lab_split != ActiveLabSplitPSBTContext(node)) throw JSONRPCError(RPC_INVALID_PARAMETER, "PSBT context differs from the active lab split signing context");
++}
++
++inline void CheckActiveLabSplitPSBT(const PartiallySignedTransaction& psbt, interfaces::Chain& chain)
++{
++    if (!psbt.CheckLabSplitConsistency()) throw JSONRPCError(RPC_INVALID_PARAMETER, "Invalid lab split PSBT context or UTXO data");
++    if (psbt.m_lab_split != ActiveLabSplitPSBTContext(chain)) throw JSONRPCError(RPC_INVALID_PARAMETER, "PSBT context differs from the active lab split signing context");
++}
++
++#endif // BITCOIN_RPC_LABSPLIT_PSBT_H
+diff --git a/src/rpc/rawtransaction.cpp b/src/rpc/rawtransaction.cpp
+index 97b10cc7041ec9bd2695841e3153b9cd282f23ad..057720c37d69508b2cc8c330a87ba82abee70cb2 100644
+--- a/src/rpc/rawtransaction.cpp
++++ b/src/rpc/rawtransaction.cpp
+@@ -31,6 +31,7 @@
+ #include <pubkey.h>
+ #include <random.h>
+ #include <rpc/protocol.h>
++#include <rpc/labsplit_psbt.h>
+ #include <rpc/rawtransaction_util.h>
+ #include <rpc/request.h>
+ #include <rpc/server.h>
+@@ -162,6 +163,7 @@ PartiallySignedTransaction ProcessPSBT(const std::string& psbt_string, const std
+ 
+     if (g_txindex) g_txindex->BlockUntilSyncedToCurrentChain();
+     const NodeContext& node = EnsureAnyNodeContext(context);
++    CheckActiveLabSplitPSBT(psbtx, node);
+ 
+     // If we can't find the corresponding full transaction for all of our inputs,
+     // this will be used to find just the utxos for the segwit inputs for which
+@@ -1102,6 +1104,15 @@ static RPCMethod decodepsbt()
+                         {RPCResult::Type::BOOL, "outputs_modifiable", /* optional */ true, "Whether outputs can be modified"},
+                         {RPCResult::Type::BOOL, "has_sighash_single", /* optional */ true, "Whether this PSBT has SIGHASH_SINGLE inputs"},
+                         {RPCResult::Type::NUM, "psbt_version", /* optional */ true, "The PSBT version number. Not to be confused with the unsigned transaction version"},
++                        {RPCResult::Type::OBJ, "lab_split", /*optional=*/true, "Private lpsb signing context; inspection does not establish active-chain validity",
++                        {
++                            {RPCResult::Type::NUM, "version", "Private context format version"},
++                            {RPCResult::Type::NUM, "activation_height", "Configured activation height"},
++                            {RPCResult::Type::STR_HEX, "anchor_hash", "Required parent checkpoint"},
++                            {RPCResult::Type::STR_HEX, "chain_id", "Transaction signing domain"},
++                        }},
++                        {RPCResult::Type::STR_HEX, "unsigned_txid", /*optional=*/true, "Private container reconstructed unsigned transaction ID"},
++                        {RPCResult::Type::STR_HEX, "psbt_unique_id", /*optional=*/true, "Private container unique ID under its PSBT version"},
+                         {RPCResult::Type::ARR, "proprietary", "The global proprietary map",
+                         {
+                             {RPCResult::Type::OBJ, "", "",
+@@ -1134,6 +1145,16 @@ static RPCMethod decodepsbt()
+     PartiallySignedTransaction psbtx = *psbt_res;
+ 
+     UniValue result(UniValue::VOBJ);
++    if (psbtx.m_lab_split) {
++        UniValue split(UniValue::VOBJ);
++        split.pushKV("version", psbtx.m_lab_split->version);
++        split.pushKV("activation_height", static_cast<uint64_t>(psbtx.m_lab_split->activation_height));
++        split.pushKV("anchor_hash", psbtx.m_lab_split->anchor.GetHex());
++        split.pushKV("chain_id", psbtx.m_lab_split->chain_id.GetHex());
++        result.pushKV("lab_split", std::move(split));
++        result.pushKV("unsigned_txid", CHECK_NONFATAL(psbtx.GetUnsignedTx())->GetHash().GetHex());
++        result.pushKV("psbt_unique_id", CHECK_NONFATAL(psbtx.GetUniqueID())->GetHex());
++    }
+ 
+     if (psbtx.GetVersion() < 2) {
+         // Add the decoded tx
+@@ -1699,6 +1720,7 @@ static RPCMethod finalizepsbt()
+     }
+     PartiallySignedTransaction psbtx = *psbt_res;
+ 
++    CheckActiveLabSplitPSBT(psbtx, EnsureAnyNodeContext(request.context));
+     bool extract = request.params[1].isNull() || (!request.params[1].isNull() && request.params[1].get_bool());
+ 
+     CMutableTransaction mtx;
+@@ -1760,7 +1782,9 @@ static RPCMethod createpsbt()
+     if (psbt_version != 2 && psbt_version != 0) {
+         throw JSONRPCError(RPC_INVALID_PARAMETER, "The PSBT version can only be 2 or 0");
+     }
+-    PartiallySignedTransaction psbtx(rawTx, psbt_version);
++    const auto lab_context = ActiveLabSplitPSBTContext(EnsureAnyNodeContext(request.context));
++    if (lab_context) rawTx.split_domain = lab_context->chain_id;
++    PartiallySignedTransaction psbtx(rawTx, psbt_version, lab_context);
+ 
+     // Serialize the PSBT
+     DataStream ssTx{};
+@@ -1829,7 +1853,8 @@ static RPCMethod converttopsbt()
+     if (psbt_version != 2 && psbt_version != 0) {
+         throw JSONRPCError(RPC_INVALID_PARAMETER, "The PSBT version can only be 2 or 0");
+     }
+-    PartiallySignedTransaction psbtx(tx, psbt_version);
++    const auto lab_context = ActiveLabSplitPSBTContext(EnsureAnyNodeContext(request.context));
++    PartiallySignedTransaction psbtx(tx, psbt_version, lab_context);
+ 
+     // Serialize the PSBT
+     DataStream ssTx{};
+@@ -1927,6 +1952,14 @@ static RPCMethod joinpsbts()
+         if (psbtx.GetVersion() != 0) {
+             throw JSONRPCError(RPC_INVALID_PARAMETER, "joinpsbts only operates on version 0 PSBTs");
+         }
++        if (psbtx.m_lab_split != psbtxs.front().m_lab_split) throw JSONRPCError(RPC_INVALID_PARAMETER, "Cannot join different lab split PSBT contexts");
++        if (psbtx.m_lab_split) {
++            for (const auto& input : psbtx.inputs) {
++                if (!input.partial_sigs.empty() || PSBTInputSigned(input) || !input.m_tap_key_sig.empty() || !input.m_tap_script_sigs.empty() || !input.m_musig2_pubnonces.empty() || !input.m_musig2_partial_sigs.empty()) {
++                    throw JSONRPCError(RPC_INVALID_PARAMETER, "Private PSBT join requires unsigned inputs without MuSig2 nonce state");
++                }
++            }
++        }
+         // Choose the highest version number
+         if (psbtx.tx_version > best_version) {
+             best_version = psbtx.tx_version;
+@@ -1942,7 +1975,8 @@ static RPCMethod joinpsbts()
+     CMutableTransaction tx;
+     tx.version = best_version;
+     tx.nLockTime = best_locktime;
+-    PartiallySignedTransaction merged_psbt(tx, psbtxs.at(0).GetVersion());
++    if (psbtxs.front().m_lab_split) tx.split_domain = psbtxs.front().m_lab_split->chain_id;
++    PartiallySignedTransaction merged_psbt(tx, psbtxs.at(0).GetVersion(), psbtxs.front().m_lab_split);
+ 
+     // Merge
+     for (auto& psbt : psbtxs) {
+diff --git a/src/test/labsplit_tests.cpp b/src/test/labsplit_tests.cpp
+index 597182b56409a3a81a805461f1549ba9ce3eebf1..bf67902ed5bce77a8486033a8978eba08335f1e3 100644
+--- a/src/test/labsplit_tests.cpp
++++ b/src/test/labsplit_tests.cpp
+@@ -140,7 +140,7 @@ BOOST_AUTO_TEST_CASE(activation_and_anchor)
+     BOOST_CHECK(LabSplitAncestorValid(params, &anchor));
+ }
+ 
+-BOOST_AUTO_TEST_CASE(reject_domain_psbt_conversion)
++BOOST_AUTO_TEST_CASE(reject_domain_psbt_without_context)
+ {
+     auto tx = ExampleTx();
+     tx.split_domain = DOMAIN;
+@@ -148,6 +148,153 @@ BOOST_AUTO_TEST_CASE(reject_domain_psbt_conversion)
+     BOOST_CHECK_THROW(PartiallySignedTransaction(tx, 2), std::ios_base::failure);
+ }
+ 
++BOOST_AUTO_TEST_CASE(private_psbt_versions_roundtrip_and_identity)
++{
++    const LabSplitPSBTContext context{1, 104, uint256::ONE, DOMAIN};
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    for (const uint32_t version : {0, 2}) {
++        PartiallySignedTransaction original(tx, version, context);
++        DataStream stream;
++        stream << original;
++        BOOST_CHECK_EQUAL(std::to_integer<unsigned char>(stream[0]), 'l');
++        BOOST_CHECK_EQUAL(std::to_integer<unsigned char>(stream[4]), 0xff);
++        PartiallySignedTransaction decoded(deserialize, stream);
++        BOOST_CHECK(stream.empty());
++        BOOST_REQUIRE(decoded.m_lab_split == context);
++        BOOST_REQUIRE(decoded.GetUnsignedTx());
++        BOOST_CHECK(CTransaction(*decoded.GetUnsignedTx()).Equals(CTransaction(tx)));
++        BOOST_CHECK(decoded.GetUniqueID() == original.GetUniqueID());
++        PartiallySignedTransaction copied = decoded;
++        BOOST_CHECK(copied.m_lab_split == context);
++        auto changed = copied;
++        changed.m_lab_split->chain_id = uint256::ONE;
++        BOOST_CHECK(changed.GetUniqueID() != original.GetUniqueID());
++    }
++    DataStream context_bytes;
++    context_bytes << context;
++    BOOST_CHECK_EQUAL(context_bytes.size(), 69);
++    BOOST_CHECK_EQUAL(std::to_integer<unsigned char>(context_bytes[1]), 104);
++    BOOST_CHECK_EQUAL(std::to_integer<unsigned char>(context_bytes[5]), 1);
++}
++
++BOOST_AUTO_TEST_CASE(private_psbt_magic_context_and_reserved_namespace)
++{
++    const LabSplitPSBTContext context{1, 104, uint256::ONE, DOMAIN};
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    for (const uint32_t version : {0, 2}) {
++        PartiallySignedTransaction original(tx, version, context);
++        DataStream encoded;
++        encoded << original;
++        std::vector<std::byte> bytes(encoded.begin(), encoded.end());
++        for (size_t i = 0; i < 5; ++i) bytes[i] = std::byte{PSBT_MAGIC_BYTES[i]};
++        SpanReader downgraded{bytes};
++        BOOST_CHECK_THROW(PartiallySignedTransaction(deserialize, downgraded), std::ios_base::failure);
++
++        DataStream context_field;
++        context_field << LAB_PSBT_CONTEXT_KEY;
++        SerializeToVector(context_field, context);
++        bytes.assign(encoded.begin(), encoded.end());
++        const auto location = std::search(bytes.begin(), bytes.end(), context_field.begin(), context_field.end());
++        BOOST_REQUIRE(location != bytes.end());
++        bytes.erase(location, location + context_field.size());
++        SpanReader missing_context{bytes};
++        BOOST_CHECK_THROW(PartiallySignedTransaction(deserialize, missing_context), std::ios_base::failure);
++
++        bytes.assign(encoded.begin(), encoded.end());
++        auto key_location = std::search(bytes.begin(), bytes.end(), context_field.begin(), context_field.begin() + 24);
++        BOOST_REQUIRE(key_location != bytes.end());
++        *(key_location + 23) = std::byte{2}; // Unknown subtype in the reserved namespace.
++        SpanReader unknown_subtype{bytes};
++        BOOST_CHECK_THROW(PartiallySignedTransaction(deserialize, unknown_subtype), std::ios_base::failure);
++
++        bytes.assign(encoded.begin(), encoded.end());
++        auto value_location = std::search(bytes.begin(), bytes.end(), context_field.begin(), context_field.end());
++        *(value_location + 25) = std::byte{2}; // Unsupported context version.
++        SpanReader bad_version{bytes};
++        BOOST_CHECK_THROW(PartiallySignedTransaction(deserialize, bad_version), std::ios_base::failure);
++    }
++    auto bad_context = context;
++    bad_context.activation_height = 2147483647U;
++    BOOST_CHECK_THROW(PartiallySignedTransaction(tx, 0, bad_context), std::ios_base::failure);
++    bad_context = context;
++    bad_context.anchor.SetNull();
++    BOOST_CHECK_THROW(PartiallySignedTransaction(tx, 2, bad_context), std::ios_base::failure);
++}
++
++BOOST_AUTO_TEST_CASE(private_psbt_merge_context_is_atomic)
++{
++    const LabSplitPSBTContext context{1, 104, uint256::ONE, DOMAIN};
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    for (const uint32_t version : {0, 2}) {
++        PartiallySignedTransaction original(tx, version, context);
++        PartiallySignedTransaction other = original;
++        other.unknown.emplace(std::vector<unsigned char>{0x70}, std::vector<unsigned char>{1});
++        other.m_lab_split->activation_height++;
++        BOOST_CHECK(original.GetUniqueID() == other.GetUniqueID());
++        BOOST_CHECK(!original.Merge(other));
++        BOOST_CHECK(original.unknown.empty());
++        BOOST_CHECK(original.m_lab_split == context);
++        other.m_lab_split = context;
++        other.m_lab_split->anchor = DOMAIN;
++        BOOST_CHECK(!original.Merge(other));
++        BOOST_CHECK(original.unknown.empty());
++        other.m_lab_split = context;
++        BOOST_CHECK(original.Merge(other));
++        BOOST_CHECK_EQUAL(original.unknown.size(), 1);
++    }
++}
++
++BOOST_AUTO_TEST_CASE(private_psbt_funding_evidence_consistency)
++{
++    const LabSplitPSBTContext context{1, 104, uint256::ONE, DOMAIN};
++    auto funding = ExampleTx();
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    tx.vin[0].prevout = COutPoint{funding.GetHash(), 0};
++    for (const uint32_t version : {0, 2}) {
++        PartiallySignedTransaction psbt(tx, version, context);
++        psbt.inputs[0].non_witness_utxo = MakeTransactionRef(funding);
++        psbt.inputs[0].witness_utxo = funding.vout[0];
++        BOOST_CHECK(psbt.CheckLabSplitConsistency());
++        psbt.inputs[0].witness_utxo.nValue++;
++        BOOST_CHECK(!psbt.CheckLabSplitConsistency());
++        BOOST_CHECK(!psbt.GetUnsignedTx());
++        psbt.inputs[0].witness_utxo = funding.vout[0];
++        psbt.inputs[0].prev_out++;
++        BOOST_CHECK(!psbt.CheckLabSplitConsistency());
++        psbt.inputs[0].prev_out = 0;
++        auto foreign_funding = funding;
++        foreign_funding.split_domain = uint256::ONE;
++        psbt.inputs[0].prev_txid = foreign_funding.GetHash();
++        psbt.inputs[0].non_witness_utxo = MakeTransactionRef(foreign_funding);
++        BOOST_CHECK(!psbt.CheckLabSplitConsistency());
++        foreign_funding.split_domain = DOMAIN;
++        psbt.inputs[0].prev_txid = foreign_funding.GetHash();
++        psbt.inputs[0].non_witness_utxo = MakeTransactionRef(foreign_funding);
++        BOOST_CHECK(psbt.CheckLabSplitConsistency());
++    }
++}
++
++BOOST_AUTO_TEST_CASE(private_psbt_invalid_final_script_is_not_complete)
++{
++    const LabSplitPSBTContext context{1, 104, uint256::ONE, DOMAIN};
++    auto funding = ExampleTx();
++    funding.vout[0].scriptPubKey = CScript{} << OP_FALSE;
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    tx.vin[0].prevout = COutPoint{funding.GetHash(), 0};
++    for (const uint32_t version : {0, 2}) {
++        PartiallySignedTransaction psbt(tx, version, context);
++        psbt.inputs[0].non_witness_utxo = MakeTransactionRef(funding);
++        psbt.inputs[0].final_script_sig = CScript{} << OP_TRUE;
++        CMutableTransaction result;
++        BOOST_CHECK(!FinalizeAndExtractPSBT(psbt, result));
++    }
++}
++
+ BOOST_AUTO_TEST_CASE(legacy_empty_input_psbt_roundtrip)
+ {
+     for (const uint32_t version : {0, 2}) {
+diff --git a/src/wallet/rpc/spend.cpp b/src/wallet/rpc/spend.cpp
+index c179e14f704f17a43e65431c5ecabfd715a894ea..8b3af30125e8b43c796d04f0c5cd105dd8492fa2 100644
+--- a/src/wallet/rpc/spend.cpp
++++ b/src/wallet/rpc/spend.cpp
+@@ -10,6 +10,7 @@
+ #include <policy/policy.h>
+ #include <policy/truc_policy.h>
+ #include <rpc/rawtransaction_util.h>
++#include <rpc/labsplit_psbt.h>
+ #include <rpc/util.h>
+ #include <script/script.h>
+ #include <util/rbf.h>
+@@ -95,6 +96,8 @@ std::set<int> InterpretSubtractFeeFromOutputInstructions(const UniValue& sffo_in
+ 
+ static UniValue FinishTransaction(const std::shared_ptr<CWallet> pwallet, const UniValue& options, CMutableTransaction& rawTx)
+ {
++    const auto lab_context = ActiveLabSplitPSBTContext(pwallet->chain());
++    if (lab_context || !rawTx.split_domain.IsNull()) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split send/sendall is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
+     bool can_anti_fee_snipe = !options.exists("locktime");
+ 
+     for (const CTxIn& tx_in : rawTx.vin) {
+@@ -170,6 +173,7 @@ static void PreventOutdatedOptions(const UniValue& options)
+ 
+ UniValue SendMoney(CWallet& wallet, const CCoinControl &coin_control, std::vector<CRecipient> &recipients, std::optional<std::string> comment, std::optional<std::string> comment_to, bool verbose)
+ {
++    if (ActiveLabSplitPSBTContext(wallet.chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split automatic sending is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
+     EnsureWalletIsUnlocked(wallet);
+ 
+     // This function is only used by sendtoaddress and sendmany.
+@@ -1036,6 +1040,7 @@ static RPCMethod bumpfee_helper(std::string method_name)
+ {
+     std::shared_ptr<CWallet> const pwallet = GetWalletForJSONRPCRequest(request);
+     if (!pwallet) return UniValue::VNULL;
++    if (ActiveLabSplitPSBTContext(pwallet->chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split fee bumping is unsupported; construct a new fork-aware PSBT explicitly");
+ 
+     if (pwallet->IsWalletFlagSet(WALLET_FLAG_DISABLE_PRIVATE_KEYS) && !pwallet->IsWalletFlagSet(WALLET_FLAG_EXTERNAL_SIGNER) && !want_psbt) {
+         throw JSONRPCError(RPC_WALLET_ERROR, "bumpfee is not available with wallets that have private keys disabled. Use psbtbumpfee instead.");
+@@ -1265,6 +1270,7 @@ RPCMethod send()
+         {
+             std::shared_ptr<CWallet> const pwallet = GetWalletForJSONRPCRequest(request);
+             if (!pwallet) return UniValue::VNULL;
++    if (ActiveLabSplitPSBTContext(pwallet->chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split send/sendall is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
+ 
+             UniValue options{request.params[4].isNull() ? UniValue::VOBJ : request.params[4]};
+             InterpretFeeEstimationInstructions(/*conf_target=*/request.params[1], /*estimate_mode=*/request.params[2], /*fee_rate=*/request.params[3], options);
+@@ -1378,6 +1384,7 @@ RPCMethod sendall()
+         {
+             std::shared_ptr<CWallet> const pwallet{GetWalletForJSONRPCRequest(request)};
+             if (!pwallet) return UniValue::VNULL;
++    if (ActiveLabSplitPSBTContext(pwallet->chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split send/sendall is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
+             // Make sure the results are valid at least up to the most recent block
+             // the user could have gotten from another RPC command prior to now
+             pwallet->BlockUntilSyncedToCurrentChain();
+@@ -1635,6 +1642,7 @@ RPCMethod walletprocesspsbt()
+         throw JSONRPCError(RPC_DESERIALIZATION_ERROR, strprintf("TX decode failed %s", util::ErrorString(psbt_res).original));
+     }
+     PartiallySignedTransaction psbtx = *psbt_res;
++    CheckActiveLabSplitPSBT(psbtx, wallet.chain());
+ 
+     // Get the sighash type
+     std::optional<int> nHashType = ParseSighashString(request.params[2]);
+@@ -1645,6 +1653,7 @@ RPCMethod walletprocesspsbt()
+     bool finalize = request.params[4].isNull() ? true : request.params[4].get_bool();
+     bool complete = true;
+ 
++    if (sign && psbtx.m_lab_split && wallet.IsWalletFlagSet(WALLET_FLAG_EXTERNAL_SIGNER)) throw JSONRPCError(RPC_INVALID_PARAMETER, "Private lab split PSBT external signing is unsupported");
+     if (sign) EnsureWalletIsUnlocked(*pwallet);
+ 
+     const auto err{wallet.FillPSBT(psbtx, {.sign = sign, .sighash_type = nHashType, .finalize = finalize, .bip32_derivs = bip32derivs}, complete)};
+@@ -1769,6 +1778,11 @@ RPCMethod walletcreatefundedpsbt()
+     const UniValue &replaceable_arg = options["replaceable"];
+     const bool rbf{replaceable_arg.isNull() ? wallet.m_signal_rbf : replaceable_arg.get_bool()};
+     CMutableTransaction rawTx = ConstructTransaction(request.params[0], request.params[1], request.params[2], rbf, coin_control.m_version);
++    const auto lab_context = ActiveLabSplitPSBTContext(wallet.chain());
++    if (lab_context) {
++        rawTx.split_domain = lab_context->chain_id;
++        coin_control.m_split_domain = lab_context->chain_id;
++    }
+     UniValue outputs(UniValue::VOBJ);
+     outputs = NormalizeOutputs(request.params[1]);
+     std::vector<CRecipient> recipients = CreateRecipients(
+@@ -1793,7 +1807,7 @@ RPCMethod walletcreatefundedpsbt()
+         throw JSONRPCError(RPC_INVALID_PARAMETER, "The PSBT version can only be 2 or 0");
+     }
+ 
+-    PartiallySignedTransaction psbtx(CMutableTransaction(*txr.tx), psbt_version);
++    PartiallySignedTransaction psbtx(CMutableTransaction(*txr.tx), psbt_version, lab_context);
+ 
+     // Fill transaction with out data but don't sign
+     bool bip32derivs = request.params[4].isNull() ? true : request.params[4].get_bool();
+diff --git a/test/functional/feature_labsplit.py b/test/functional/feature_labsplit.py
+index 38f488af420c08735385b847a8705de178789fec..392550ed4fa72aaac215f663dcc34a0a1f9b2c41 100644
+--- a/test/functional/feature_labsplit.py
++++ b/test/functional/feature_labsplit.py
+@@ -198,13 +198,14 @@ class LabSplitTest(BitcoinTestFramework):
+             unsigned.split_domain = int(self.domain, 16)
+             funded = wallet.fundrawtransaction(unsigned.serialize().hex(), {"add_inputs": False, "fee_rate": 1})
+             assert_equal(split.decoderawtransaction(funded["hex"])["split_domain"], self.domain)
+-            assert_raises_rpc_error(-1, "PSBT conversion is unsupported", split.converttopsbt, funded["hex"])
++            converted = split.converttopsbt(funded["hex"])
++            assert_equal(split.decodepsbt(converted)["lab_split"]["chain_id"], self.domain)
+             signed = wallet.signrawtransactionwithwallet(funded["hex"])
+             assert_equal(signed["complete"], True)
+             assert_equal(split.testmempoolaccept([signed["hex"]])[0]["allowed"], True)
+             signed_txids.append(split.sendrawtransaction(signed["hex"]))
+             self.record(f"native_raw_wallet_{mode}")
+-        self.record("psbt_domain_conversion_refused")
++        self.record("psbt_domain_conversion_preserves_context")
+         last_hash = self.generatetodescriptor(split, 1, self.base_wallet.get_descriptor(), sync_fun=self.no_op)[0]
+         self.results["wallet_spends"] = signed_txids
+         self.results["final_block_before_reorg"] = last_hash
+@@ -258,7 +259,7 @@ class LabSplitTest(BitcoinTestFramework):
+         self.results["success"] = True
+         self.results["final_height"] = self.nodes[1].getblockcount()
+         self.results["final_tip"] = self.nodes[1].getbestblockhash()
+-        self.results["limitations"] = ["Private regtest only; no Bitcoin mainnet history imported", "No external pool/IPC or domain PSBT support", "No universal semantic replay guarantee for inherited signature-free scripts"]
++        self.results["limitations"] = ["Private regtest only; no Bitcoin mainnet history imported", "No external pool/IPC or standard-tool private PSBT interoperability", "No universal semantic replay guarantee for inherited signature-free scripts"]
+         self.record("all_assertions_passed")
+ 
+ 
+diff --git a/test/functional/feature_labsplit_psbt.py b/test/functional/feature_labsplit_psbt.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f24dbaafe8488ba6d137760b57d3d40a0d5a2ef7
+--- /dev/null
++++ b/test/functional/feature_labsplit_psbt.py
+@@ -0,0 +1,355 @@
++#!/usr/bin/env python3
++# Copyright (c) 2026 The Bitcoin Innovation Lab contributors
++# Distributed under the MIT software license, see the accompanying COPYING.
++"""Native private PSBT v0/v2 workflows on owned loopback regtest nodes only."""
++
++import base64
++import copy
++import hashlib
++import json
++import struct
++import subprocess
++from pathlib import Path
++
++from feature_labsplit import HEIGHT, LabSplitTest
++from test_framework.descriptors import descsum_create
++from test_framework.messages import CTransaction, COIN, tx_from_hex
++from test_framework.psbt import (
++    PSBT, PSBT_GLOBAL_UNSIGNED_TX, PSBT_IN_NON_WITNESS_UTXO,
++    PSBT_IN_WITNESS_UTXO, PSBT_IN_FINAL_SCRIPTSIG,
++)
++from test_framework.util import assert_equal, assert_raises_rpc_error
++from test_framework.wallet_util import bytes_to_wif, get_generate_key
++
++
++CONTEXT_KEY = b"\xfc\x14BitcoinInnovationLab\x01"
++PRIVATE_MAGIC = b"lpsb\xff"
++
++
++def unpack_private(value):
++    raw = base64.b64decode(value, validate=True)
++    assert_equal(raw[:5], PRIVATE_MAGIC)
++    return PSBT.from_base64(base64.b64encode(b"psbt\xff" + raw[5:]).decode())
++
++
++def pack_private(value):
++    return base64.b64encode(PRIVATE_MAGIC + value.serialize()[5:]).decode()
++
++
++class LabSplitPSBTTest(LabSplitTest):
++    def set_test_params(self):
++        super().set_test_params()
++        self.results["scope"] = "actual private regtest fork-aware PSBT v0/v2 workflows"
++
++    def vector(self, name, value):
++        raw = base64.b64decode(value, validate=True)
++        binary = self.vector_dir / (name + ".lpsbt")
++        binary.write_bytes(raw)
++        (self.vector_dir / (name + ".base64.txt")).write_text(value + "\n")
++        self.results.setdefault("vectors", []).append({"name": name, "path": str(binary), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
++        import psbt_review
++        import split_manifest
++        review = psbt_review.review_binary(raw, self.results["manifest"], expected_manifest_digest=split_manifest.digest(self.results["manifest"]))
++        native = self.nodes[1].decodepsbt(value)
++        assert_equal(review["transaction"]["unsigned_txid"], native["unsigned_txid"])
++        assert_equal(review["transaction"]["psbt_unique_id"], native["psbt_unique_id"])
++        (self.vector_dir / (name + ".review.json")).write_text(json.dumps(review, indent=2) + "\n")
++
++    def check_context(self, psbt):
++        decoded = self.nodes[1].decodepsbt(psbt)
++        assert_equal(decoded["lab_split"], {"version": 1, "activation_height": HEIGHT, "anchor_hash": self.anchor, "chain_id": self.domain})
++        value = unpack_private(psbt).g.map[CONTEXT_KEY]
++        assert_equal(value, b"\x01" + struct.pack("<I", HEIGHT) + bytes.fromhex(self.anchor)[::-1] + bytes.fromhex(self.domain)[::-1])
++        return decoded
++
++    def run_test(self):
++        base, split, wrong = self.nodes
++        self.vector_dir = Path(self.options.report).with_name(Path(self.options.report).stem + "-vectors")
++        self.vector_dir.mkdir(exist_ok=False)
++        (self.vector_dir / "manifest.json").write_text(json.dumps(self.results["manifest"], indent=2) + "\n")
++        self.results["vector_directory"] = str(self.vector_dir)
++        split.createwallet("psbt_owner")
++        owner = split.get_wallet_rpc("psbt_owner")
++        segwit_address = owner.getnewaddress("", "bech32")
++        taproot_address = owner.getnewaddress("", "bech32m")
++        change_address = owner.getnewaddress()
++
++        # Separate signing wallets each hold one independently generated lab key.
++        key_a, key_b = get_generate_key(), get_generate_key()
++        public_descriptors = [descsum_create(f"wsh(multi(2,{key_a.pubkey},{key_b.pubkey}))"), descsum_create(f"wsh(multi(2,{key_b.pubkey},{key_a.pubkey}))")]
++        private_a = [descsum_create(f"wsh(multi(2,{key_a.privkey},{key_b.pubkey}))"), descsum_create(f"wsh(multi(2,{key_b.pubkey},{key_a.privkey}))")]
++        private_b = [descsum_create(f"wsh(multi(2,{key_a.pubkey},{key_b.privkey}))"), descsum_create(f"wsh(multi(2,{key_b.privkey},{key_a.pubkey}))")]
++        split.createwallet("psbt_watch", disable_private_keys=True, blank=True)
++        split.createwallet("psbt_signer_a", blank=True)
++        split.createwallet("psbt_signer_b", blank=True)
++        watch = split.get_wallet_rpc("psbt_watch")
++        signer_a = split.get_wallet_rpc("psbt_signer_a")
++        signer_b = split.get_wallet_rpc("psbt_signer_b")
++        for wallet, descriptors in [(watch, public_descriptors), (signer_a, private_a), (signer_b, private_b)]:
++            for result in wallet.importdescriptors([{"desc": descriptor, "timestamp": "now"} for descriptor in descriptors]):
++                assert_equal(result["success"], True)
++        multisig_addresses = [split.deriveaddresses(descriptor)[0] for descriptor in public_descriptors]
++
++        coinbase_id = base.getblock(base.getblockhash(1), 2)["tx"][0]["txid"]
++        inherited = {"txid": coinbase_id, "vout": 0}
++        historical_raw = base.getrawtransaction(coinbase_id, False, base.getblockhash(1))
++        historical = split.createpsbt([inherited], {change_address: 49}, psbt_version=0)
++        assert_equal(base64.b64decode(historical)[:5], b"psbt\xff")
++        assert "lab_split" not in split.decodepsbt(historical)
++        assert "lab_split" not in base.decodepsbt(historical)
++        historical2 = split.createpsbt([inherited], {change_address: 49}, psbt_version=2)
++        assert_equal(base.decodepsbt(historical2)["psbt_version"], 2)
++        self.record("historical_standard_psbt_v0_v2_preserved")
++
++        # Establish the exact checkpoint and prospective activation context.
++        anchor_raw = base.getblock(self.anchor, 0)
++        assert_equal(split.submitblock(anchor_raw), None)
++        assert_equal(wrong.submitblock(anchor_raw), None)
++        assert_raises_rpc_error(-8, "context differs", owner.walletprocesspsbt, historical)
++        assert_raises_rpc_error(-8, "context differs", split.finalizepsbt, historical)
++        assert_raises_rpc_error(-8, "ancestry is not established", wrong.createpsbt, [inherited], {change_address: 49})
++        self.record("active_height_and_anchor_signing_policy")
++
++        outputs = [{segwit_address: 10}, {taproot_address: 10}, {multisig_addresses[0]: 10}, {multisig_addresses[1]: 10}, {change_address: 9.99}]
++        if self.naza_payload is not None:
++            outputs.append({"data": self.naza_payload.hex()})
++        inherited_psbt = split.createpsbt([inherited], outputs, psbt_version=0)
++        supplied = unpack_private(inherited_psbt)
++        supplied.i[0].map[PSBT_IN_NON_WITNESS_UTXO] = bytes.fromhex(historical_raw)
++        inherited_psbt = pack_private(supplied)
++        self.check_context(inherited_psbt)
++        assert_raises_rpc_error(-22, "Invalid PSBT magic", base.decodepsbt, inherited_psbt)
++        legacy_descriptor = descsum_create(f"pk({bytes_to_wif((1).to_bytes(32, 'big'))})")
++        processed = split.descriptorprocesspsbt(inherited_psbt, [legacy_descriptor])
++        assert_equal(processed["complete"], True)
++        finalized = split.finalizepsbt(processed["psbt"])
++        assert_equal(finalized["complete"], True)
++        assert_equal(split.decoderawtransaction(finalized["hex"])["split_domain"], self.domain)
++        assert_equal(split.testmempoolaccept([finalized["hex"]])[0]["allowed"], True)
++        fork_txid = split.sendrawtransaction(finalized["hex"])
++        fork_block = self.generatetodescriptor(split, 1, self.base_wallet.get_descriptor(), sync_fun=self.no_op)[0]
++        self.results["inherited_psbt_spend"] = {"txid": fork_txid, "blockhash": fork_block, "height": HEIGHT}
++        self.vector("inherited-legacy-v0", processed["psbt"])
++        self.record("inherited_legacy_psbt_signed_and_mined")
++        self.record("baseline_rejects_private_container_magic")
++
++        # Exercise default-funded native single-owner signing for both versions.
++        funded_vectors = {}
++        signed_vectors = {}
++        txids = []
++        for version, vout, label in [(0, 0, "segwit-v0"), (2, 1, "taproot-v2")]:
++            funded = owner.walletcreatefundedpsbt(
++                [{"txid": fork_txid, "vout": vout}], {owner.getnewaddress(): 9},
++                options={"add_inputs": False, "fee_rate": 2, "changeAddress": change_address}, psbt_version=version)
++            self.check_context(funded["psbt"])
++            funded_vectors[version] = funded["psbt"]
++            self.vector("funded-" + label, funded["psbt"])
++            if version == 2 and self.options.naza_python:
++                import split_manifest
++                self.intent_advisory_dir = self.vector_dir / "intent-advisory"
++                self.intent_common = ["--encoding", "base64", "--manifest", str(self.vector_dir / "manifest.json"),
++                                      "--expected-manifest-digest", split_manifest.digest(self.results["manifest"]),
++                                      "--height", str(split.getblockcount())]
++                command = [self.options.naza_python, str(Path(self.options.project_root) / "psbt_advisory.py"), "demo",
++                           "--input", str(self.vector_dir / "funded-taproot-v2.base64.txt"), *self.intent_common,
++                           "--expires-height", str(split.getblockcount() + 144), "--output-dir", str(self.intent_advisory_dir)]
++                subprocess.run(command, check=True, capture_output=True, text=True, timeout=120)
++                self.intent_report = json.loads((self.intent_advisory_dir / "report.json").read_text())
++                assert_equal(self.intent_report["success"], True)
++            updated = split.utxoupdatepsbt(funded["psbt"])
++            self.check_context(updated)
++            result = owner.walletprocesspsbt(updated, finalize=False)
++            assert_equal(result["complete"], False)
++            signed_vectors[version] = result["psbt"]
++            self.vector("signed-" + label, result["psbt"])
++            if version == 2 and self.options.naza_python:
++                command = [self.options.naza_python, str(Path(self.options.project_root) / "psbt_advisory.py"), "verify",
++                           "--input", str(self.vector_dir / "signed-taproot-v2.base64.txt"), *self.intent_common,
++                           "--trusted-registry-digest", self.intent_report["trusted_registry_digest"]]
++                for field in ["certificate", "record", "registry", "context"]:
++                    command.extend(["--" + field, str(self.intent_advisory_dir / (field + ".json"))])
++                verified = json.loads(subprocess.run(command, check=True, capture_output=True, text=True, timeout=120).stdout)
++                assert_equal(verified["unsigned_intent_digest"], self.intent_report["unsigned_intent_digest"])
++                assert verified["container_sha256"] != self.intent_report["verification"]["container_sha256"]
++                (self.intent_advisory_dir / "signed-verification.json").write_text(json.dumps(verified, indent=2) + "\n")
++                self.results["intent_advisory"] = {"directory": str(self.intent_advisory_dir), "report": self.intent_report, "signed_verification": verified}
++                self.record("hybrid_advisory_survives_owner_signatures_without_authority")
++            combined = split.combinepsbt([funded["psbt"], result["psbt"]])
++            self.check_context(combined)
++            finalized = split.finalizepsbt(combined)
++            assert_equal(finalized["complete"], True)
++            assert_equal(split.decoderawtransaction(finalized["hex"])["split_domain"], self.domain)
++            assert_equal(split.testmempoolaccept([finalized["hex"]])[0]["allowed"], True)
++            txids.append(split.sendrawtransaction(finalized["hex"]))
++            raw_unsigned = tx_from_hex(finalized["hex"])
++            for txin in raw_unsigned.vin:
++                txin.scriptSig = b""
++            raw_unsigned.wit.vtxinwit = []
++            for target_version in [0, 2]:
++                converted = split.converttopsbt(raw_unsigned.serialize().hex(), psbt_version=target_version)
++                assert_equal(self.check_context(converted)["psbt_version"], target_version)
++            self.record("native_wallet_" + label + "_fund_sign_finalize")
++        self.record("raw_conversion_preserves_domain_v0_v2")
++
++        # Both signers receive the same unsigned statement, then their independently
++        # produced partial signatures are combined and actually accepted by the node.
++        for version, vout in [(0, 2), (2, 3)]:
++            funded = watch.walletcreatefundedpsbt(
++                [{"txid": fork_txid, "vout": vout}], {owner.getnewaddress(): 9},
++                options={"add_inputs": False, "fee_rate": 2, "changeAddress": change_address}, psbt_version=version)
++            a = signer_a.walletprocesspsbt(funded["psbt"], finalize=False)
++            b = signer_b.walletprocesspsbt(funded["psbt"], finalize=False)
++            assert_equal(a["complete"], False)
++            assert_equal(b["complete"], False)
++            assert_equal(split.finalizepsbt(a["psbt"])["complete"], False)
++            assert_equal(split.finalizepsbt(b["psbt"])["complete"], False)
++            combined = split.combinepsbt([a["psbt"], b["psbt"]])
++            self.check_context(combined)
++            finalized = split.finalizepsbt(combined)
++            assert_equal(finalized["complete"], True)
++            assert_equal(split.testmempoolaccept([finalized["hex"]])[0]["allowed"], True)
++            txids.append(split.sendrawtransaction(finalized["hex"]))
++            self.vector(f"multisig-v{version}-combined", combined)
++            self.record(f"two_wallet_multisig_v{version}_combine_finalize")
++
++        self.log.info("Exercise private-container context, metadata and final-script refusals")
++        for version, funded in funded_vectors.items():
++            original = unpack_private(funded)
++            for offset in [1, 5, 37]:
++                altered = copy.deepcopy(original)
++                context = bytearray(altered.g.map[CONTEXT_KEY])
++                context[offset] ^= 1
++                altered.g.map[CONTEXT_KEY] = bytes(context)
++                if version == 2 and offset == 37:
++                    for item in altered.i:
++                        item.map.pop(PSBT_IN_NON_WITNESS_UTXO, None)
++                # v0 embeds C as well; let the parser reject contradictory domains.
++                error = -22 if version == 0 and offset == 37 else -8
++                message = "domain differs" if error == -22 else "context differs"
++                value = pack_private(altered)
++                assert_raises_rpc_error(error, message, owner.walletprocesspsbt, value)
++                assert_raises_rpc_error(error, message, split.finalizepsbt, value)
++            altered = copy.deepcopy(original)
++            del altered.g.map[CONTEXT_KEY]
++            assert_raises_rpc_error(-22, "requires lab split context", split.decodepsbt, pack_private(altered))
++            stripped_magic = base64.b64encode(b"psbt\xff" + base64.b64decode(funded)[5:]).decode()
++            assert_raises_rpc_error(-22, "Standard PSBT cannot carry", split.decodepsbt, stripped_magic)
++            changed_anchor = copy.deepcopy(original)
++            context = bytearray(changed_anchor.g.map[CONTEXT_KEY])
++            context[5] ^= 1
++            changed_anchor.g.map[CONTEXT_KEY] = bytes(context)
++            assert_raises_rpc_error(-8, "not compatible", split.combinepsbt, [funded, pack_private(changed_anchor)])
++            mismatch = copy.deepcopy(original)
++            prior_raw = split.getrawtransaction(fork_txid, False, fork_block)
++            mismatch.i[0].map[PSBT_IN_NON_WITNESS_UTXO] = bytes.fromhex(prior_raw)
++            witness = bytearray(tx_from_hex(prior_raw).vout[0 if version == 0 else 1].serialize())
++            witness[0] ^= 1
++            mismatch.i[0].map[PSBT_IN_WITNESS_UTXO] = bytes(witness)
++            assert_raises_rpc_error(-22, "UTXO data", split.decodepsbt, pack_private(mismatch))
++        self.record("wrong_height_anchor_chain_and_mixed_context_rejected")
++        self.record("context_removal_and_magic_downgrade_rejected")
++        self.record("contradictory_utxo_metadata_rejected")
++
++        # Joining is available only for unsigned v0 containers with identical context.
++        first = split.createpsbt([{"txid": fork_txid, "vout": 0}], {owner.getnewaddress(): 1}, psbt_version=0)
++        second = split.createpsbt([{"txid": fork_txid, "vout": 1}], {owner.getnewaddress(): 1}, psbt_version=0)
++        joined = split.joinpsbts([first, second])
++        assert_equal(len(self.check_context(joined)["inputs"]), 2)
++        assert_raises_rpc_error(-8, "unsigned inputs", split.joinpsbts, [signed_vectors[0], second])
++        altered = unpack_private(second)
++        context = bytearray(altered.g.map[CONTEXT_KEY])
++        context[5] ^= 1
++        altered.g.map[CONTEXT_KEY] = bytes(context)
++        assert_raises_rpc_error(-8, "different lab split", split.joinpsbts, [first, pack_private(altered)])
++        self.vector("joined-unsigned-v0", joined)
++        self.record("unsigned_join_retains_context_and_refuses_signed_or_mixed")
++
++        fake_final = unpack_private(funded_vectors[0])
++        fake_final.i[0].map[PSBT_IN_FINAL_SCRIPTSIG] = b"\x51"
++        assert_equal(split.finalizepsbt(pack_private(fake_final))["complete"], False)
++        self.record("invalid_final_script_cannot_extract_complete_transaction")
++        assert_raises_rpc_error(-8, "automatic sending is unsupported", owner.sendtoaddress, change_address, 1)
++        assert_raises_rpc_error(-8, "fee bumping is unsupported", owner.psbtbumpfee, txids[0])
++        self.record("unsupported_automatic_wallet_paths_fail_explicitly")
++
++        if self.options.naza_python:
++            # Review a transaction, then anchor its certificate in a separate spend.
++            # The certificate does not commit to a transaction containing its own hash.
++            intent_certificate_hash = hashlib.sha256((self.intent_advisory_dir / "certificate.json").read_bytes()).digest()
++            intent_payload = b"NZAR" + intent_certificate_hash
++            funded = owner.walletcreatefundedpsbt(
++                [{"txid": fork_txid, "vout": 4}], [{owner.getnewaddress(): 9}, {"data": intent_payload.hex()}],
++                options={"add_inputs": False, "fee_rate": 2, "changeAddress": change_address}, psbt_version=2)
++            signed = owner.walletprocesspsbt(funded["psbt"])
++            assert_equal(signed["complete"], True)
++            extracted = split.finalizepsbt(signed["psbt"])
++            assert_equal(extracted["complete"], True)
++            assert_equal(split.testmempoolaccept([extracted["hex"]])[0]["allowed"], True)
++            self.intent_anchor_txid = split.sendrawtransaction(extracted["hex"])
++            txids.append(self.intent_anchor_txid)
++            self.vector("intent-advisory-anchor-v2", signed["psbt"])
++            self.results["intent_advisory"]["certificate_sha256"] = intent_certificate_hash.hex()
++            self.results["intent_advisory"]["anchor_txid"] = self.intent_anchor_txid
++            self.record("separate_psbt_commits_unsigned_intent_advisory_certificate")
++
++        last_block = self.generatetodescriptor(split, 1, self.base_wallet.get_descriptor(), sync_fun=self.no_op)[0]
++        for txid in txids:
++            assert_equal(split.getrawtransaction(txid, True, last_block)["confirmations"], 1)
++        self.results["psbt_transactions"] = txids
++        self.record("all_psbt_wallet_transactions_mined")
++
++        # Returning below activation makes the same private signing context ineligible.
++        split.invalidateblock(fork_block)
++        split.invalidateblock(self.anchor)
++        assert_equal(split.getblockcount(), HEIGHT - 2)
++        assert_raises_rpc_error(-8, "context differs", owner.walletprocesspsbt, funded_vectors[0])
++        assert_raises_rpc_error(-8, "context differs", split.finalizepsbt, signed_vectors[2])
++        split.reconsiderblock(self.anchor)
++        split.reconsiderblock(fork_block)
++        assert_equal(split.getbestblockhash(), last_block)
++        self.record("reorg_across_activation_rechecks_signing_context")
++        self.restart_node(1, extra_args=self.split_args + ["-reindex-chainstate"])
++        self.wait_until(lambda: self.nodes[1].getbestblockhash() == last_block)
++        for txid in txids:
++            assert_equal(self.nodes[1].getrawtransaction(txid, True, last_block)["confirmations"], 1)
++        self.record("psbt_spends_survive_reindex_and_restart")
++        self.record("independent_parser_matches_native_transaction_identities")
++
++        if self.naza_payload is not None:
++            proof = self.nodes[1].gettxoutproof([fork_txid], fork_block)
++            assert_equal(self.nodes[1].verifytxoutproof(proof), [fork_txid])
++            observed = self.nodes[1].getrawtransaction(fork_txid, True, fork_block)
++            expected_script = "6a24" + self.naza_payload.hex()
++            assert_equal(sum(out["value"] == 0 and out["scriptPubKey"]["hex"] == expected_script for out in observed["vout"]), 1)
++            receipt = {"schema": "bitcoin-innovation-lab/naza-private-psbt-anchor/v1", "chain_id": self.domain,
++                       "certificate_sha256": self.results["naza"]["certificate_sha256"], "txid": fork_txid,
++                       "blockhash": fork_block, "height": HEIGHT, "script_pubkey": expected_script,
++                       "txoutproof": proof, "active_chain_verified_after_reindex": True, "physical_claim_verified": False}
++            receipt_path = self.vector_dir / "naza-anchor-receipt.json"
++            receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
++            self.results["naza"]["anchor_receipt"] = str(receipt_path)
++            self.record("hybrid_advisory_anchor_via_native_psbt")
++            proof = self.nodes[1].gettxoutproof([self.intent_anchor_txid], last_block)
++            assert_equal(self.nodes[1].verifytxoutproof(proof), [self.intent_anchor_txid])
++            observed = self.nodes[1].getrawtransaction(self.intent_anchor_txid, True, last_block)
++            expected_script = "6a24" + intent_payload.hex()
++            assert_equal(sum(out["value"] == 0 and out["scriptPubKey"]["hex"] == expected_script for out in observed["vout"]), 1)
++            receipt = {"schema": "bitcoin-innovation-lab/naza-private-psbt-intent-anchor/v1", "chain_id": self.domain,
++                       "certificate_sha256": intent_certificate_hash.hex(), "unsigned_intent_digest": self.intent_report["unsigned_intent_digest"],
++                       "reviewed_transaction": txids[1], "anchor_transaction": self.intent_anchor_txid,
++                       "blockhash": last_block, "height": HEIGHT + 1, "script_pubkey": expected_script,
++                       "txoutproof": proof, "active_chain_verified_after_reindex": True, "spending_authority": False, "physical_claim_verified": False}
++            receipt_path = self.intent_advisory_dir / "anchor-receipt.json"
++            receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
++            self.results["intent_advisory"]["anchor_receipt"] = str(receipt_path)
++            self.record("intent_advisory_anchor_verified_after_reorg_reindex")
++
++        self.results["success"] = True
++        self.results["final_height"] = self.nodes[1].getblockcount()
++        self.results["final_tip"] = self.nodes[1].getbestblockhash()
++        self.results["limitations"] = ["Private regtest only", "Private lpsb dialect requires fork-aware software", "No hardware wallet or external pool integration", "All signer wallets run on one local node", "No universal replay guarantee for inherited signature-free paths"]
++        self.record("all_assertions_passed")
++
++
++if __name__ == "__main__":
++    LabSplitPSBTTest(__file__).main()

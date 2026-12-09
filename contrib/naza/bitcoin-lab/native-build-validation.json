@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "scope": "Pinned Bitcoin Core private-regtest transport patch and development binaries",
+  "source": {
+    "state": "patched",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "source": "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin"
+  },
+  "patch": {
+    "path": "patches/0001-private-regtest-transport.patch",
+    "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+  },
+  "environment": {
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "cmake": "cmake version 3.31.6",
+    "ldd": "ldd (Debian GLIBC 2.41-12+deb13u5) 2.41",
+    "python": "3.12.16",
+    "cxx_standard": 20,
+    "boost_version": "1.83.0",
+    "sqlite_build_version": "3.46.1",
+    "dependency_packages": [
+      {
+        "name": "libboost1.83-dev",
+        "version": "1.83.0-4.2",
+        "sha256": "1f11fc6fb2ffe9378a0f0ebc8f2fd9223fb958b4a40bb9381c67a8857d947ca3",
+        "url": "https://deb.debian.org/debian/pool/main/b/boost1.83/libboost1.83-dev_1.83.0-4.2_amd64.deb",
+        "bytes": 10588968
+      },
+      {
+        "name": "libsqlite3-0",
+        "version": "3.46.1-7+deb13u2",
+        "sha256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468",
+        "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-0_3.46.1-7+deb13u2_amd64.deb",
+        "bytes": 914584
+      },
+      {
+        "name": "libsqlite3-dev",
+        "version": "3.46.1-7+deb13u2",
+        "sha256": "56e1945d52292b506c1f0bcb77543fea289ccee857c478dcddded40226e1594d",
+        "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb",
+        "bytes": 1109400
+      }
+    ],
+    "dependency_prefix": "/workspace/scratch/3f81bcc178de/native-deps/usr"
+  },
+  "build": {
+    "exit_code": 0,
+    "parallel_jobs": 3,
+    "command": "python3 forkctl.py build --jobs 3",
+    "cmake_configure_arguments": [
+      "-DBUILD_GUI=OFF",
+      "-DENABLE_IPC=OFF",
+      "-DBUILD_TESTS=ON"
+    ],
+    "selected_cache_values": {
+      "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+      "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+      "CMAKE_CXX_FLAGS": "",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g",
+      "BUILD_GUI": "OFF",
+      "ENABLE_IPC": "OFF",
+      "ENABLE_WALLET": "ON",
+      "BUILD_TESTS": "ON",
+      "BUILD_DAEMON": "ON",
+      "BUILD_CLI": "ON",
+      "BUILD_UTIL": "ON",
+      "WITH_ZMQ": "OFF",
+      "WITH_USDT": "OFF"
+    }
+  },
+  "native_unit_suites": {
+    "exit_code": 0,
+    "parallel_jobs": 2,
+    "results": [
+      {
+        "name": "bip324_tests",
+        "status": "passed",
+        "duration_seconds": 1.14373
+      },
+      {
+        "name": "blockencodings_tests",
+        "status": "passed",
+        "duration_seconds": 0.335136
+      },
+      {
+        "name": "blockfilter_tests",
+        "status": "passed",
+        "duration_seconds": 0.113389
+      },
+      {
+        "name": "flatfile_tests",
+        "status": "passed",
+        "duration_seconds": 0.126804
+      },
+      {
+        "name": "net_tests",
+        "status": "passed",
+        "duration_seconds": 1.63008
+      },
+      {
+        "name": "serialize_tests",
+        "status": "passed",
+        "duration_seconds": 0.159322
+      }
+    ],
+    "total_wall_seconds": 2.23,
+    "full_upstream_suite_run": false
+  },
+  "functional_tests": {
+    "exit_code": 0,
+    "parallel_jobs": 2,
+    "results": [
+      {
+        "test": "feature_loadblock.py",
+        "status": "Passed",
+        "duration(seconds)": "1"
+      },
+      {
+        "test": "p2p_v2_transport.py",
+        "status": "Passed",
+        "duration(seconds)": "6"
+      },
+      {
+        "test": "tool_utils.py",
+        "status": "Passed",
+        "duration(seconds)": "3"
+      },
+      {
+        "test": "tool_utxo_to_sqlite.py",
+        "status": "Passed",
+        "duration(seconds)": "3"
+      },
+      {
+        "test": "ALL",
+        "status": "Passed",
+        "duration(seconds)": "8"
+      }
+    ],
+    "full_upstream_suite_run": false
+  },
+  "lab_controller_smoke": {
+    "pipeline_commands_completed": [
+      "start",
+      "status",
+      "demo",
+      "status",
+      "stop"
+    ],
+    "pipeline_result": "All five CLI subprocesses returned exit 0 and valid JSON before the immediate shutdown-status polling step raised a transient RPC error.",
+    "demo_assertions": "labctl.demo returned after confirming recipient amount=1 and confirmations>=1, with zero peers checked before mutations.",
+    "final_status": {
+      "ok": true,
+      "running": false,
+      "chain": "regtest",
+      "rpc_endpoint": "127.0.0.1:28443"
+    },
+    "limitation": "The first harness kept per-command receipts in memory and did not save them before its shutdown-poll exception. Exact transaction receipt was not preserved by that harness.",
+    "node_log_evidence": [
+      "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 02d974ac34fd42dd4c2ec835bf21a5be02ac47bb28d24f0636fb760f2d4cf81d new Confirmed (block=60b0bdd8a7f505d3b2e38e439847bfc0a7e833557bb594235c85514ba23290a1, height=101, index=0)",
+      "2026-12-09T06:21:42Z [innovation_lab] CommitTransaction:",
+      "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 new, update Inactive (abandoned=0)",
+      "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 no-change InMempool",
+      "2026-12-09T06:21:42Z [innovation_recipient] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 new InMempool",
+      "2026-12-09T06:21:42Z UpdateTip: new best=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a height=102 version=0x20000000 log2_work=7.686501 tx=104 date='2026-12-09T06:22:00Z' progress=1.000000 cache=0.3MiB(104txo)",
+      "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 15bfc6356b4fc445d38a24f4b19f8015a0fcf54df82bc9b4fc98309b48e91d79 new Confirmed (block=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a, height=102, index=0)",
+      "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 update Confirmed (block=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a, height=102, index=1)",
+      "2026-12-09T06:21:42Z [innovation_recipient] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 update Confirmed (block=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a, height=102, index=1)",
+      "2026-12-09T06:21:42Z Shutdown in progress..."
+    ],
+    "controller_modified": false
+  },
+  "chainparams_observed": {
+    "chain": "regtest",
+    "test_chain": true,
+    "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+    "subsidy_halving_interval": 150,
+    "pow": {
+      "limit": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "net": {
+      "default_port": 28444,
+      "magic": "b7c31de4",
+      "dns_seeds": [
+        "dummySeed.invalid."
+      ]
+    },
+    "addresses": {
+      "bech32_hrp": "bcrt"
+    }
+  },
+  "original_build_binaries": {
+    "bitcoind": {
+      "sha256": "7613a1b30449944352c2c82ffa577ee7e12c41a8ab95d2170f3557a720a47e50",
+      "bytes": 312046016,
+      "elf": {
+        "ldd_resolved_dependencies": [
+          "linux-vdso.so.1",
+          "libsqlite3.so.0 => /workspace/scratch/3f81bcc178de/native-deps/usr/lib/x86_64-linux-gnu/libsqlite3.so.0",
+          "libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6",
+          "libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6",
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "needed_libraries": [
+          "libsqlite3.so.0",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "runpath": [
+          "/workspace/scratch/3f81bcc178de/native-deps/usr/lib/x86_64-linux-gnu:"
+        ],
+        "rpath": [],
+        "required_symbol_versions": [
+          "CXXABI_1.3",
+          "CXXABI_1.3.11",
+          "CXXABI_1.3.13",
+          "CXXABI_1.3.15",
+          "CXXABI_1.3.2",
+          "CXXABI_1.3.3",
+          "CXXABI_1.3.5",
+          "CXXABI_1.3.8",
+          "CXXABI_1.3.9",
+          "GCC_3.0",
+          "GCC_7.0.0",
+          "GLIBCXX_3.4",
+          "GLIBCXX_3.4.11",
+          "GLIBCXX_3.4.14",
+          "GLIBCXX_3.4.15",
+          "GLIBCXX_3.4.17",
+          "GLIBCXX_3.4.18",
+          "GLIBCXX_3.4.19",
+          "GLIBCXX_3.4.20",
+          "GLIBCXX_3.4.21",
+          "GLIBCXX_3.4.22",
+          "GLIBCXX_3.4.26",
+          "GLIBCXX_3.4.29",
+          "GLIBCXX_3.4.30",
+          "GLIBCXX_3.4.31",
+          "GLIBCXX_3.4.32",
+          "GLIBCXX_3.4.5",
+          "GLIBCXX_3.4.9",
+          "GLIBC_2.10",
+          "GLIBC_2.14",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.2.5",
+          "GLIBC_2.25",
+          "GLIBC_2.27",
+          "GLIBC_2.29",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.4",
+          "GLIBC_2.9"
+        ]
+      }
+    },
+    "bitcoin-cli": {
+      "sha256": "71b141ca08bb2c29a047b4974a05ff8530b01e2a32723e200e53ae8c86a9becc",
+      "bytes": 24421408,
+      "elf": {
+        "ldd_resolved_dependencies": [
+          "linux-vdso.so.1",
+          "libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6",
+          "libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6",
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "needed_libraries": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "runpath": [],
+        "rpath": [],
+        "required_symbol_versions": [
+          "CXXABI_1.3",
+          "CXXABI_1.3.15",
+          "CXXABI_1.3.9",
+          "GCC_3.0",
+          "GLIBCXX_3.4",
+          "GLIBCXX_3.4.11",
+          "GLIBCXX_3.4.14",
+          "GLIBCXX_3.4.15",
+          "GLIBCXX_3.4.17",
+          "GLIBCXX_3.4.18",
+          "GLIBCXX_3.4.19",
+          "GLIBCXX_3.4.20",
+          "GLIBCXX_3.4.21",
+          "GLIBCXX_3.4.26",
+          "GLIBCXX_3.4.29",
+          "GLIBCXX_3.4.31",
+          "GLIBCXX_3.4.32",
+          "GLIBCXX_3.4.5",
+          "GLIBCXX_3.4.9",
+          "GLIBC_2.14",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.2.5",
+          "GLIBC_2.25",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.4"
+        ]
+      }
+    },
+    "bitcoin-util": {
+      "sha256": "45ac9cd44318cb4a72be75febcc78b708c12c3aa48381524d5045f0501853565",
+      "bytes": 43709240,
+      "elf": {
+        "ldd_resolved_dependencies": [
+          "linux-vdso.so.1",
+          "libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6",
+          "libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6",
+          "libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6",
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "needed_libraries": [
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "runpath": [],
+        "rpath": [],
+        "required_symbol_versions": [
+          "CXXABI_1.3",
+          "CXXABI_1.3.15",
+          "CXXABI_1.3.9",
+          "GCC_3.0",
+          "GLIBCXX_3.4",
+          "GLIBCXX_3.4.11",
+          "GLIBCXX_3.4.14",
+          "GLIBCXX_3.4.15",
+          "GLIBCXX_3.4.17",
+          "GLIBCXX_3.4.18",
+          "GLIBCXX_3.4.19",
+          "GLIBCXX_3.4.20",
+          "GLIBCXX_3.4.21",
+          "GLIBCXX_3.4.22",
+          "GLIBCXX_3.4.26",
+          "GLIBCXX_3.4.29",
+          "GLIBCXX_3.4.31",
+          "GLIBCXX_3.4.32",
+          "GLIBCXX_3.4.5",
+          "GLIBCXX_3.4.9",
+          "GLIBC_2.14",
+          "GLIBC_2.16",
+          "GLIBC_2.17",
+          "GLIBC_2.2.5",
+          "GLIBC_2.25",
+          "GLIBC_2.3",
+          "GLIBC_2.3.4",
+          "GLIBC_2.32",
+          "GLIBC_2.33",
+          "GLIBC_2.34",
+          "GLIBC_2.4"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "No public network was launched.",
+    "This is a development build, not a signed or reproducible release.",
+    "These results validate the transport patch and tested workflows; they do not establish a new consensus design or quantum security.",
+    "Generated upstream man pages and the generic upstream configuration example still mention the stock regtest P2P port; the project configuration and runtime parameters use the documented lab values."
+  ]
+}
