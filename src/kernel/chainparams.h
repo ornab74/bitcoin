@@ -155,6 +155,7 @@ public:
      */
     struct RegTestOptions {
         DeploymentOptions dep_opts{};
+        std::optional<Consensus::LabSplitParams> lab_split;
         bool fastprune{false};
         bool enforce_bip94{false};
     };

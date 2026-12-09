@@ -1,0 +1,85 @@
+{
+  "scope": "actual private regtest integration",
+  "checks": {
+    "real_transfer_confirmed": true,
+    "real_psbt_sign_send_mine_verify": true,
+    "different_record_rejected": "Record does not match the anchored commitment",
+    "wrong_context_rejected": "Unexpected chain, lab, or imported source context",
+    "inactive_block_rejected": "RPC verifytxoutproof failed (exit 5); inspect the local node log.",
+    "restored_active_chain_verified": true
+  },
+  "physical_claim_verified": false,
+  "success": true,
+  "startup": {
+    "running": true,
+    "chain": "regtest",
+    "already_running": false
+  },
+  "transfer": {
+    "chain": "regtest",
+    "initial_height": 0,
+    "final_height": 102,
+    "blocks_mined": 102,
+    "sender_wallet": "innovation_lab",
+    "recipient_wallet": "innovation_recipient",
+    "recipient_address": "bcrt1q4esgylrldwlx884jzd9x7fu44rhc2tcsj906gd",
+    "amount_btc": "1.00000000",
+    "txid": "863bcd1a5ccf0607859dc1e95040e4d9c4afddb80aab544b7a6b333efd6a0314",
+    "confirmations": 1,
+    "connections": 0
+  },
+  "anchor": {
+    "commitment_verified": true,
+    "active_chain_inclusion_verified": true,
+    "chain": "regtest",
+    "record_commitment": "5a73b945bc2bf45ef919224bdac5fb2918b60d0febfce322e05e722144656349",
+    "txid": "8cf6fc84decc7de22aec0633384f90972af17f6609e2dd4272a10a008541ef54",
+    "blockhash": "1b78ae20711a076a451631168c49a242c65913761f53a9d92c683daa8f7e006b",
+    "blockheight": 204,
+    "confirmations": 1,
+    "physical_claim_verified": false,
+    "branch_provenance": {
+      "null": "SIMULATED",
+      "physical": "SIMULATED",
+      "oracle": "ASSUMED-IMPOSSIBLE"
+    }
+  },
+  "restored_anchor": {
+    "commitment_verified": true,
+    "active_chain_inclusion_verified": true,
+    "chain": "regtest",
+    "record_commitment": "5a73b945bc2bf45ef919224bdac5fb2918b60d0febfce322e05e722144656349",
+    "txid": "8cf6fc84decc7de22aec0633384f90972af17f6609e2dd4272a10a008541ef54",
+    "blockhash": "1b78ae20711a076a451631168c49a242c65913761f53a9d92c683daa8f7e006b",
+    "blockheight": 204,
+    "confirmations": 1,
+    "physical_claim_verified": false,
+    "branch_provenance": {
+      "null": "SIMULATED",
+      "physical": "SIMULATED",
+      "oracle": "ASSUMED-IMPOSSIBLE"
+    }
+  },
+  "shutdown": {
+    "chain": "regtest",
+    "shutdown_requested": true
+  },
+  "stopped": true,
+  "final_transaction_active_chain_guard_verified": true,
+  "final_verification": {
+    "commitment_verified": true,
+    "active_chain_inclusion_verified": true,
+    "chain": "regtest",
+    "record_commitment": "5a73b945bc2bf45ef919224bdac5fb2918b60d0febfce322e05e722144656349",
+    "txid": "8cf6fc84decc7de22aec0633384f90972af17f6609e2dd4272a10a008541ef54",
+    "blockhash": "1b78ae20711a076a451631168c49a242c65913761f53a9d92c683daa8f7e006b",
+    "blockheight": 204,
+    "confirmations": 1,
+    "physical_claim_verified": false,
+    "branch_provenance": {
+      "null": "SIMULATED",
+      "oracle": "ASSUMED-IMPOSSIBLE",
+      "physical": "SIMULATED"
+    }
+  }
+}

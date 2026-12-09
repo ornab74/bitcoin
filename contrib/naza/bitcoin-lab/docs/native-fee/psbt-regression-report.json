@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "scope": "actual private regtest fork-aware PSBT v0/v2 workflows",
+  "checks": {
+    "historical_standard_psbt_v0_v2_preserved": true,
+    "active_height_and_anchor_signing_policy": true,
+    "inherited_legacy_psbt_signed_and_mined": true,
+    "baseline_rejects_private_container_magic": true,
+    "native_wallet_segwit-v0_fund_sign_finalize": true,
+    "hybrid_advisory_survives_owner_signatures_without_authority": true,
+    "native_wallet_taproot-v2_fund_sign_finalize": true,
+    "raw_conversion_preserves_domain_v0_v2": true,
+    "two_wallet_multisig_v0_combine_finalize": true,
+    "two_wallet_multisig_v2_combine_finalize": true,
+    "wrong_height_anchor_chain_and_mixed_context_rejected": true,
+    "context_removal_and_magic_downgrade_rejected": true,
+    "contradictory_utxo_metadata_rejected": true,
+    "unsigned_join_retains_context_and_refuses_signed_or_mixed": true,
+    "invalid_final_script_cannot_extract_complete_transaction": true,
+    "unsupported_automatic_wallet_paths_fail_explicitly": true,
+    "separate_psbt_commits_unsigned_intent_advisory_certificate": true,
+    "all_psbt_wallet_transactions_mined": true,
+    "reorg_across_activation_rechecks_signing_context": true,
+    "psbt_spends_survive_reindex_and_restart": true,
+    "independent_parser_matches_native_transaction_identities": true,
+    "hybrid_advisory_anchor_via_native_psbt": true,
+    "intent_advisory_anchor_verified_after_reorg_reindex": true,
+    "all_assertions_passed": true
+  },
+  "success": true,
+  "manifest": {
+    "schema": "bitcoin-innovation-lab/history-split-manifest/v1",
+    "network": "regtest",
+    "parent_genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+    "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+    "activation_height": 104,
+    "anchor_hash": "344fb76aa8f41462b6ef8f964e615ff6ccb06f25879ee600292500509c48ed60",
+    "nonce": "3131313131313131313131313131313131313131313131313131313131313131",
+    "rules": {
+      "version": 1,
+      "activation": "height-and-parent-anchor",
+      "transaction_wire_flag": 2,
+      "domain_in_base_serialization": true,
+      "signature_tag": "BitcoinInnovationLab/HistorySplit/Sig/v1",
+      "inherited_utxos": "unchanged",
+      "economics": "unchanged-parent-regtest",
+      "proof_of_work": "unchanged-parent-regtest",
+      "naza_authority": "advisory-only"
+    },
+    "chain_id": "bc432b126ca645c4447e1f3ce16d536e2c78bd487a6b8bf7eea9f82727beeb7a"
+  },
+  "naza": {
+    "public_bundle": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-naza",
+    "certificate_sha256": "7d369641afa6942aea18bdb7314489aeef55833a6ebe64e601f5c732b37acb6c",
+    "crypto_report": {
+      "accepted": {
+        "body_digest": "832a717fb0e959d4aaec837dc86a3aa9d4d79df7cb56a41d03342f82bbb34832",
+        "configured_key_pairs": 4,
+        "consensus_effect": "NONE",
+        "decision": "ACKNOWLEDGE",
+        "durable_local_replay_check": true,
+        "original_producer_authenticated": false,
+        "physical_claim_verified": false,
+        "provenance": "SIMULATED",
+        "record_digest": "ad06a70938e8da703f10c531a73830f7aa0e915628396224b37f262366e1d547",
+        "registry_digest": "f0f37573ebab5385379e862f11d03e516666c5b561e4ab464b14b36932acac7c",
+        "reviewer_key_quorum": 3,
+        "rollback_resistant_hardware": false,
+        "sequence_consumed": true,
+        "spending_authority": false,
+        "status": "ACCEPTED_ADVISORY",
+        "suite": "Ed25519+ML-DSA-65-BOTH/v1"
+      },
+      "backend": {
+        "ed25519_signature_bytes": 64,
+        "experimental_profile": true,
+        "fips_module_certification_claimed": false,
+        "mldsa65_signature_bytes": 3309,
+        "negative_checks": 3,
+        "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+        "round_trip": true,
+        "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+        "versions": {
+          "cffi": "2.1.1",
+          "cryptography": "51.0.1",
+          "pycparser": "3.12"
+        }
+      },
+      "checks": {
+        "authenticated_conflict_quarantined": "CONFLICTING",
+        "ed25519_tamper_rejected": "AUTHENTICATION_FAILED",
+        "expired_rejected": "OUTSIDE_INTERVAL",
+        "mldsa65_tamper_rejected": "AUTHENTICATION_FAILED",
+        "quarantine_persists": "CONFLICTED_SCOPE",
+        "replay_after_restart_rejected": "REPLAY",
+        "wrong_chain_rejected": "WRONG_CONTEXT"
+      },
+      "context_anchor_existence_verified_by_this_demo": false,
+      "independent_human_reviewers_demonstrated": false,
+      "original_naza_model_executed": false,
+      "physical_claim_verified": false,
+      "private_keys_saved": false,
+      "scope": "Synthetic NAZA export; real cryptographic review signatures",
+      "success": true,
+      "trusted_registry_digest": "f0f37573ebab5385379e862f11d03e516666c5b561e4ab464b14b36932acac7c",
+      "verification": {
+        "body_digest": "832a717fb0e959d4aaec837dc86a3aa9d4d79df7cb56a41d03342f82bbb34832",
+        "configured_key_pairs": 4,
+        "consensus_effect": "NONE",
+        "decision": "ACKNOWLEDGE",
+        "original_producer_authenticated": false,
+        "physical_claim_verified": false,
+        "provenance": "SIMULATED",
+        "record_digest": "ad06a70938e8da703f10c531a73830f7aa0e915628396224b37f262366e1d547",
+        "registry_digest": "f0f37573ebab5385379e862f11d03e516666c5b561e4ab464b14b36932acac7c",
+        "reviewer_key_quorum": 3,
+        "sequence_consumed": false,
+        "spending_authority": false,
+        "status": "AUTHENTICATED_ADVISORY",
+        "suite": "Ed25519+ML-DSA-65-BOTH/v1"
+      }
+    },
+    "source_provenance": "SIMULATED",
+    "physical_claim_verified": false,
+    "anchor_receipt": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/naza-anchor-receipt.json"
+  },
+  "activation": {
+    "height": 104,
+    "anchor": "344fb76aa8f41462b6ef8f964e615ff6ccb06f25879ee600292500509c48ed60",
+    "chain_id": "bc432b126ca645c4447e1f3ce16d536e2c78bd487a6b8bf7eea9f82727beeb7a"
+  },
+  "baseline_binary": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin/build/bin/bitcoind",
+  "vector_directory": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors",
+  "inherited_psbt_spend": {
+    "txid": "df13393b7d5d0ccf0726df01241436a8d2b578dc17e8a019d3e8549c2996d7a9",
+    "blockhash": "351327767156b1b4993b346e2d60907f0af975952510a68771195776c5691dee",
+    "height": 104
+  },
+  "vectors": [
+    {
+      "name": "inherited-legacy-v0",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/inherited-legacy-v0.lpsbt",
+      "bytes": 657,
+      "sha256": "88b49a7ff33bf4698553e7eace860be1dc27df3e96382c4305aa6cb4ce80a4a1"
+    },
+    {
+      "name": "funded-segwit-v0",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/funded-segwit-v0.lpsbt",
+      "bytes": 867,
+      "sha256": "52d8ae017b610856f5b0f487b5a0bac166a62c045ec1b67797b9ff1d78760d6a"
+    },
+    {
+      "name": "signed-segwit-v0",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/signed-segwit-v0.lpsbt",
+      "bytes": 974,
+      "sha256": "3b20b3f3fe7d52dfbd870caa2a993b165a33c8243dbf2ea53784642fa6b0fcf7"
+    },
+    {
+      "name": "funded-taproot-v2",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/funded-taproot-v2.lpsbt",
+      "bytes": 514,
+      "sha256": "031a1d126b4e9921914369ac7649113c5e1034fdaabc2800df4324af29b54053"
+    },
+    {
+      "name": "signed-taproot-v2",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/signed-taproot-v2.lpsbt",
+      "bytes": 581,
+      "sha256": "19011e92951e5afb9f2f9cabcf9e747b3a9612743be69069d7df811bfeea0c2a"
+    },
+    {
+      "name": "multisig-v0-combined",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/multisig-v0-combined.lpsbt",
+      "bytes": 1067,
+      "sha256": "07afdc5a14597a45c87ca9b281ce0bd3dd96ffcd70e2f6d41c203b299c2ee79f"
+    },
+    {
+      "name": "multisig-v2-combined",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/multisig-v2-combined.lpsbt",
+      "bytes": 1067,
+      "sha256": "f74b148a9d2e45e1d00f9f6597ab51d5d0b5b59c9fa0a5cd8186497e263d4c63"
+    },
+    {
+      "name": "joined-unsigned-v0",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/joined-unsigned-v0.lpsbt",
+      "bytes": 295,
+      "sha256": "12e107b8810111ceb7efabab09ff015a750165da4e0feccd2fae1b5b1f3c1cba"
+    },
+    {
+      "name": "intent-advisory-anchor-v2",
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/intent-advisory-anchor-v2.lpsbt",
+      "bytes": 970,
+      "sha256": "a41181dd69abb6d6b0158a962e83657381d05542f6f57dba64cf59145c4cda10"
+    }
+  ],
+  "intent_advisory": {
+    "directory": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/intent-advisory",
+    "report": {
+      "backend": {
+        "ed25519_signature_bytes": 64,
+        "experimental_profile": true,
+        "fips_module_certification_claimed": false,
+        "mldsa65_signature_bytes": 3309,
+        "negative_checks": 3,
+        "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+        "round_trip": true,
+        "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+        "versions": {
+          "cffi": "2.1.1",
+          "cryptography": "51.0.1",
+          "pycparser": "3.12"
+        }
+      },
+      "chain_state_verified_by_this_demo": false,
+      "consensus_authority": false,
+      "independent_human_reviewers_demonstrated": false,
+      "original_naza_model_executed": false,
+      "physical_claim_verified": false,
+      "private_keys_saved": false,
+      "review_subject_digest": "4d49d1ca6cea8678dc96998b8232ac26520a6b440357fef0454232c9f0490e16",
+      "schema": "bitcoin-innovation-lab/lpsbt-advisory-binding/v1",
+      "scope": "Synthetic NAZA payload; real hybrid signatures acknowledging a parsed unsigned intent",
+      "source_provenance": "SIMULATED",
+      "spending_authority": false,
+      "success": true,
+      "transaction_signed_by_this_demo": false,
+      "trusted_registry_digest": "f2742994a872522a877c04cb086c89d0b41b7e1932123911b60e6ad500a0e893",
+      "unsigned_intent_digest": "f77597a85bc73cd240d9307bf3257b04a2dee6cca18398f3f03966926bdbaef6",
+      "verification": {
+        "certificate_verification": {
+          "body_digest": "55c199234025a9cf010e9ad2673dff869290ed7d50c79003b7f90a623202c85c",
+          "configured_key_pairs": 4,
+          "consensus_effect": "NONE",
+          "decision": "ACKNOWLEDGE",
+          "original_producer_authenticated": false,
+          "physical_claim_verified": false,
+          "provenance": "SIMULATED",
+          "record_digest": "847757fd95472d2f1f68287de1b37bace81f557de5b27af8de93eb16fea9b7a9",
+          "registry_digest": "f2742994a872522a877c04cb086c89d0b41b7e1932123911b60e6ad500a0e893",
+          "reviewer_key_quorum": 3,
+          "sequence_consumed": false,
+          "spending_authority": false,
+          "status": "AUTHENTICATED_ADVISORY",
+          "suite": "Ed25519+ML-DSA-65-BOTH/v1"
+        },
+        "chain_state_verified": false,
+        "consensus_authority": false,
+        "container_sha256": "031a1d126b4e9921914369ac7649113c5e1034fdaabc2800df4324af29b54053",
+        "review_subject_digest": "4d49d1ca6cea8678dc96998b8232ac26520a6b440357fef0454232c9f0490e16",
+        "schema": "bitcoin-innovation-lab/lpsbt-advisory-binding/v1",
+        "sequence_consumed": false,
+        "spending_authority": false,
+        "status": "AUTHENTICATED_INTENT_ADVISORY",
+        "transaction_signatures_verified": false,
+        "unsigned_intent_digest": "f77597a85bc73cd240d9307bf3257b04a2dee6cca18398f3f03966926bdbaef6",
+        "unsigned_txid": "3bf4499a46294f8fe01916c96d7fef1052343fa0b06f0f97864d8ec0c1f5bba9"
+      }
+    },
+    "signed_verification": {
+      "certificate_verification": {
+        "body_digest": "55c199234025a9cf010e9ad2673dff869290ed7d50c79003b7f90a623202c85c",
+        "configured_key_pairs": 4,
+        "consensus_effect": "NONE",
+        "decision": "ACKNOWLEDGE",
+        "original_producer_authenticated": false,
+        "physical_claim_verified": false,
+        "provenance": "SIMULATED",
+        "record_digest": "847757fd95472d2f1f68287de1b37bace81f557de5b27af8de93eb16fea9b7a9",
+        "registry_digest": "f2742994a872522a877c04cb086c89d0b41b7e1932123911b60e6ad500a0e893",
+        "reviewer_key_quorum": 3,
+        "sequence_consumed": false,
+        "spending_authority": false,
+        "status": "AUTHENTICATED_ADVISORY",
+        "suite": "Ed25519+ML-DSA-65-BOTH/v1"
+      },
+      "chain_state_verified": false,
+      "consensus_authority": false,
+      "container_sha256": "19011e92951e5afb9f2f9cabcf9e747b3a9612743be69069d7df811bfeea0c2a",
+      "review_subject_digest": "50b5fb207d3980dd9617b43ac922d72f5d4a2f26f20e51884b82a451df2fd17c",
+      "schema": "bitcoin-innovation-lab/lpsbt-advisory-binding/v1",
+      "sequence_consumed": false,
+      "spending_authority": false,
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "transaction_signatures_verified": false,
+      "unsigned_intent_digest": "f77597a85bc73cd240d9307bf3257b04a2dee6cca18398f3f03966926bdbaef6",
+      "unsigned_txid": "3bf4499a46294f8fe01916c96d7fef1052343fa0b06f0f97864d8ec0c1f5bba9"
+    },
+    "certificate_sha256": "01dc7cba1cc1f090bc950c54f95ea532dcf2b7e493945060ef4e73d68349ccf9",
+    "anchor_txid": "69c57d1293abd30377d166f1624efb8cbf1f94afe7bb0dbd5893870968c540d0",
+    "anchor_receipt": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/psbt-regression-vectors/intent-advisory/anchor-receipt.json"
+  },
+  "psbt_transactions": [
+    "a45386be1cf12bf99a06b7b1149086141d8c9f0f04f6d83b9e9a9132ef709dba",
+    "3bf4499a46294f8fe01916c96d7fef1052343fa0b06f0f97864d8ec0c1f5bba9",
+    "acebfed909818256482b64ff2967fda2ba99e29758c72a9d88be0cdf57554009",
+    "206ebf6b1913aa0062d6b3fa09af6dcd6b0402e32cc2ff7544e46a3998c83978",
+    "69c57d1293abd30377d166f1624efb8cbf1f94afe7bb0dbd5893870968c540d0"
+  ],
+  "final_height": 105,
+  "final_tip": "06984c19f3187ae1a1fd4a822f5b44fcf07e1ce672c78d8b8c2829edacde8cd3",
+  "limitations": [
+    "Private regtest only",
+    "Private lpsb dialect requires fork-aware software",
+    "No hardware wallet or external pool integration",
+    "All signer wallets run on one local node",
+    "No universal replay guarantee for inherited signature-free paths"
+  ],
+  "cleanup": {
+    "all_owned_nodes_stopped": true
+  }
+}

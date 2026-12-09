@@ -31,6 +31,7 @@
 #include <pubkey.h>
 #include <random.h>
 #include <rpc/protocol.h>
+#include <rpc/labsplit_psbt.h>
 #include <rpc/rawtransaction_util.h>
 #include <rpc/request.h>
 #include <rpc/server.h>
@@ -162,6 +163,7 @@ PartiallySignedTransaction ProcessPSBT(const std::string& psbt_string, const std
 
     if (g_txindex) g_txindex->BlockUntilSyncedToCurrentChain();
     const NodeContext& node = EnsureAnyNodeContext(context);
+    CheckActiveLabSplitPSBT(psbtx, node);
 
     // If we can't find the corresponding full transaction for all of our inputs,
     // this will be used to find just the utxos for the segwit inputs for which
@@ -1102,6 +1104,15 @@ static RPCMethod decodepsbt()
                         {RPCResult::Type::BOOL, "outputs_modifiable", /* optional */ true, "Whether outputs can be modified"},
                         {RPCResult::Type::BOOL, "has_sighash_single", /* optional */ true, "Whether this PSBT has SIGHASH_SINGLE inputs"},
                         {RPCResult::Type::NUM, "psbt_version", /* optional */ true, "The PSBT version number. Not to be confused with the unsigned transaction version"},
+                        {RPCResult::Type::OBJ, "lab_split", /*optional=*/true, "Private lpsb signing context; inspection does not establish active-chain validity",
+                        {
+                            {RPCResult::Type::NUM, "version", "Private context format version"},
+                            {RPCResult::Type::NUM, "activation_height", "Configured activation height"},
+                            {RPCResult::Type::STR_HEX, "anchor_hash", "Required parent checkpoint"},
+                            {RPCResult::Type::STR_HEX, "chain_id", "Transaction signing domain"},
+                        }},
+                        {RPCResult::Type::STR_HEX, "unsigned_txid", /*optional=*/true, "Private container reconstructed unsigned transaction ID"},
+                        {RPCResult::Type::STR_HEX, "psbt_unique_id", /*optional=*/true, "Private container unique ID under its PSBT version"},
                         {RPCResult::Type::ARR, "proprietary", "The global proprietary map",
                         {
                             {RPCResult::Type::OBJ, "", "",
@@ -1134,6 +1145,16 @@ static RPCMethod decodepsbt()
     PartiallySignedTransaction psbtx = *psbt_res;
 
     UniValue result(UniValue::VOBJ);
+    if (psbtx.m_lab_split) {
+        UniValue split(UniValue::VOBJ);
+        split.pushKV("version", psbtx.m_lab_split->version);
+        split.pushKV("activation_height", static_cast<uint64_t>(psbtx.m_lab_split->activation_height));
+        split.pushKV("anchor_hash", psbtx.m_lab_split->anchor.GetHex());
+        split.pushKV("chain_id", psbtx.m_lab_split->chain_id.GetHex());
+        result.pushKV("lab_split", std::move(split));
+        result.pushKV("unsigned_txid", CHECK_NONFATAL(psbtx.GetUnsignedTx())->GetHash().GetHex());
+        result.pushKV("psbt_unique_id", CHECK_NONFATAL(psbtx.GetUniqueID())->GetHex());
+    }
 
     if (psbtx.GetVersion() < 2) {
         // Add the decoded tx
@@ -1699,6 +1720,7 @@ static RPCMethod finalizepsbt()
     }
     PartiallySignedTransaction psbtx = *psbt_res;
 
+    CheckActiveLabSplitPSBT(psbtx, EnsureAnyNodeContext(request.context));
     bool extract = request.params[1].isNull() || (!request.params[1].isNull() && request.params[1].get_bool());
 
     CMutableTransaction mtx;
@@ -1760,7 +1782,9 @@ static RPCMethod createpsbt()
     if (psbt_version != 2 && psbt_version != 0) {
         throw JSONRPCError(RPC_INVALID_PARAMETER, "The PSBT version can only be 2 or 0");
     }
-    PartiallySignedTransaction psbtx(rawTx, psbt_version);
+    const auto lab_context = ActiveLabSplitPSBTContext(EnsureAnyNodeContext(request.context));
+    if (lab_context) rawTx.split_domain = lab_context->chain_id;
+    PartiallySignedTransaction psbtx(rawTx, psbt_version, lab_context);
 
     // Serialize the PSBT
     DataStream ssTx{};
@@ -1829,7 +1853,8 @@ static RPCMethod converttopsbt()
     if (psbt_version != 2 && psbt_version != 0) {
         throw JSONRPCError(RPC_INVALID_PARAMETER, "The PSBT version can only be 2 or 0");
     }
-    PartiallySignedTransaction psbtx(tx, psbt_version);
+    const auto lab_context = ActiveLabSplitPSBTContext(EnsureAnyNodeContext(request.context));
+    PartiallySignedTransaction psbtx(tx, psbt_version, lab_context);
 
     // Serialize the PSBT
     DataStream ssTx{};
@@ -1927,6 +1952,14 @@ static RPCMethod joinpsbts()
         if (psbtx.GetVersion() != 0) {
             throw JSONRPCError(RPC_INVALID_PARAMETER, "joinpsbts only operates on version 0 PSBTs");
         }
+        if (psbtx.m_lab_split != psbtxs.front().m_lab_split) throw JSONRPCError(RPC_INVALID_PARAMETER, "Cannot join different lab split PSBT contexts");
+        if (psbtx.m_lab_split) {
+            for (const auto& input : psbtx.inputs) {
+                if (!input.partial_sigs.empty() || PSBTInputSigned(input) || !input.m_tap_key_sig.empty() || !input.m_tap_script_sigs.empty() || !input.m_musig2_pubnonces.empty() || !input.m_musig2_partial_sigs.empty()) {
+                    throw JSONRPCError(RPC_INVALID_PARAMETER, "Private PSBT join requires unsigned inputs without MuSig2 nonce state");
+                }
+            }
+        }
         // Choose the highest version number
         if (psbtx.tx_version > best_version) {
             best_version = psbtx.tx_version;
@@ -1942,7 +1975,8 @@ static RPCMethod joinpsbts()
     CMutableTransaction tx;
     tx.version = best_version;
     tx.nLockTime = best_locktime;
-    PartiallySignedTransaction merged_psbt(tx, psbtxs.at(0).GetVersion());
+    if (psbtxs.front().m_lab_split) tx.split_domain = psbtxs.front().m_lab_split->chain_id;
+    PartiallySignedTransaction merged_psbt(tx, psbtxs.at(0).GetVersion(), psbtxs.front().m_lab_split);
 
     // Merge
     for (auto& psbt : psbtxs) {

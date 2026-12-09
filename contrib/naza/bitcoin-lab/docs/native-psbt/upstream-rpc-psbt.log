@@ -1,0 +1,55 @@
+2026-12-09T09:25:06.570366Z TestFramework (INFO): PRNG seed is: 2093580244475540466
+2026-12-09T09:25:06.621590Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/rpc-psbt-compat
+2026-12-09T09:25:07.725830Z TestFramework (INFO): Test for invalid maximum transaction weights
+2026-12-09T09:25:07.732853Z TestFramework (INFO): Test that a funded PSBT is always faithful to max_tx_weight option
+2026-12-09T09:25:09.180940Z TestFramework (INFO): Test walletcreatefundedpsbt fee rate of 10000 sat/vB and 0.1 BTC/kvB produces a total fee at or slightly below -maxtxfee (~0.05290000)
+2026-12-09T09:25:09.183792Z TestFramework (INFO): Test min fee rate checks with walletcreatefundedpsbt are bypassed, e.g. a fee_rate under 1 sat/vB is allowed
+2026-12-09T09:25:09.186964Z TestFramework (INFO): Test min fee rate checks with walletcreatefundedpsbt are bypassed and that funding non-standard 'zero-fee' transactions is valid
+2026-12-09T09:25:09.198227Z TestFramework (INFO): Test invalid fee rate settings
+2026-12-09T09:25:09.208469Z TestFramework (INFO): - raises RPC error if both feeRate and fee_rate are passed
+2026-12-09T09:25:09.208918Z TestFramework (INFO): - raises RPC error if both feeRate and estimate_mode passed
+2026-12-09T09:25:09.209343Z TestFramework (INFO): - raises RPC error if both feeRate and conf_target are passed
+2026-12-09T09:25:09.209729Z TestFramework (INFO): - raises RPC error if both fee_rate and conf_target are passed
+2026-12-09T09:25:09.210126Z TestFramework (INFO): - raises RPC error if both fee_rate and estimate_mode are passed
+2026-12-09T09:25:09.210621Z TestFramework (INFO): - raises RPC error with invalid estimate_mode settings
+2026-12-09T09:25:09.214177Z TestFramework (INFO): - raises RPC error with invalid conf_target settings
+2026-12-09T09:25:09.221048Z TestFramework (INFO): Test walletcreatefundedpsbt with too-high fee rate produces total fee well above -maxtxfee and raises RPC error
+2026-12-09T09:25:09.226129Z TestFramework (INFO): Test various PSBT operations
+2026-12-09T09:25:13.478800Z TestFramework (INFO): Test that unknown values are just passed through
+2026-12-09T09:25:13.641119Z TestFramework (INFO): Check that non-witness UTXOs are removed for segwit v1+ inputs
+2026-12-09T09:25:15.961762Z TestFramework (INFO): Check that PSBT is correctly marked as incomplete after invalid modification
+2026-12-09T09:25:18.030440Z TestFramework (INFO): Crafting PSBT using an unconfirmed input
+2026-12-09T09:25:18.037032Z TestFramework (INFO): Fail to craft a new PSBT that sends more funds with add_inputs = False
+2026-12-09T09:25:18.039454Z TestFramework (INFO): Fail to craft a new PSBT with minconf above highest one
+2026-12-09T09:25:18.040816Z TestFramework (INFO): Fail to broadcast a new PSBT with maxconf 0 due to BIP125 rules to verify it actually chose unconfirmed outputs
+2026-12-09T09:25:18.045516Z TestFramework (INFO): Craft a replacement adding inputs with highest confs possible
+2026-12-09T09:25:21.168968Z TestFramework (INFO): PSBT spending unspendable outputs should have error message and Creator as next
+2026-12-09T09:25:21.169503Z TestFramework (INFO): PSBT with invalid values should have error message and Creator as next
+2026-12-09T09:25:21.169931Z TestFramework (INFO): PSBT with signed, but not finalized, inputs should have Finalizer as next
+2026-12-09T09:25:21.174075Z TestFramework (INFO): Test that we can fund psbts with external inputs specified
+2026-12-09T09:25:21.300589Z TestFramework (INFO): Test signing inputs that the wallet has keys for but is not watching the scripts
+2026-12-09T09:25:22.429330Z TestFramework (INFO): Test that walletprocesspsbt both updates and signs a non-updated psbt containing Taproot inputs
+2026-12-09T09:25:23.481595Z TestFramework (INFO): Test walletprocesspsbt raises if an invalid sighashtype is passed
+2026-12-09T09:25:23.482608Z TestFramework (INFO): Test decoding PSBT with per-input preimage types
+2026-12-09T09:25:23.483933Z TestFramework (INFO): Test decoding PSBT with MuSig2 per-input and per-output types
+2026-12-09T09:25:23.507124Z TestFramework (INFO): Test that combining PSBTs preserves proprietary fields
+2026-12-09T09:25:23.509015Z TestFramework (INFO): Test that combining PSBTs with conflicting origins for the same xpub keeps a single record
+2026-12-09T09:25:23.511296Z TestFramework (INFO): Test that combining PSBTs with conflicting leaf scripts for the same control block keeps a single record
+2026-12-09T09:25:23.575708Z TestFramework (INFO): Test that combining PSBTs with different transactions fails
+2026-12-09T09:25:23.578704Z TestFramework (INFO): Test that PSBT inputs are being checked via script execution
+2026-12-09T09:25:23.579867Z TestFramework (INFO): Test we don't crash when making a 0-value funded transaction at 0 fee without forcing an input selection
+2026-12-09T09:25:23.582955Z TestFramework (INFO): Test descriptorprocesspsbt updates and signs a psbt with descriptors
+2026-12-09T09:25:27.244954Z TestFramework (INFO): Test descriptorprocesspsbt updates PSBT outputs
+2026-12-09T09:25:27.259678Z TestFramework (INFO): Test descriptorprocesspsbt raises if an invalid sighashtype is passed
+2026-12-09T09:25:27.260395Z TestFramework (INFO): Test sighash type mismatches
+2026-12-09T09:25:30.425244Z TestFramework (INFO): Test adding of sighash type field
+2026-12-09T09:25:30.490006Z TestFramework (INFO): Test that decodepsbt rejects invalid trailing bytes in the sighash type field
+2026-12-09T09:25:30.491157Z TestFramework (INFO): Test that combining PSBTs preserves the sighash type field regardless of order
+2026-12-09T09:25:30.542035Z TestFramework (INFO): Testing PSBT Base64 parameter handling with '=' padding characters
+2026-12-09T09:25:30.572562Z TestFramework (INFO): PSBT parameter handling test completed successfully
+2026-12-09T09:25:30.572719Z TestFramework (INFO): Test that PSBTs roundtrip when RPC does nothing
+2026-12-09T09:25:30.672856Z TestFramework (INFO): Test descriptorprocesspsbt with invalid signature in signed PSBT
+2026-12-09T09:25:30.734988Z TestFramework (INFO): Test MuSig2 aggregate derivation from untrusted PSBT fields
+2026-12-09T09:25:30.793984Z TestFramework (INFO): Stopping nodes
+2026-12-09T09:25:30.998934Z TestFramework (WARNING): Not cleaning up dir /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/rpc-psbt-compat
+2026-12-09T09:25:30.998988Z TestFramework (INFO): Tests successful

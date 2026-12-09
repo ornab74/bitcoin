@@ -1,0 +1,8 @@
+Private recovery proposal review: RECOVERY_PROPOSAL_REVIEWED
+Policy digest: 3d755ad3f50ad4fb5cf9ac2bfb5afe5f02ca0b0d49f370b21adb38d93ee2044a
+Requested branch: recovery
+Recovery delay: 6 blocks from funding confirmation
+Unsigned intent: 1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5
+Conditional absolute fee: 1000 sats
+Executed branch, maturity, owner authorization and current chain state are not established.
+NAZA evidence supplies no spending authority.

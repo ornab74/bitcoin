@@ -1,0 +1,68 @@
+{
+  "schema": "bitcoin-innovation-lab/fee-examples-command-validation/v1",
+  "success": true,
+  "live_chain_queried": false,
+  "owner_authorization_supplied": false,
+  "examples": [
+    {
+      "command": [
+        "python3",
+        "fee_review.py",
+        "--original",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/fee-wallet/taproot-v2-original-funded.lpsbt",
+        "--encoding",
+        "binary",
+        "--manifest",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/fee-wallet/manifest.json",
+        "--expected-manifest-digest",
+        "72821cd36ad6d3baa6ddbc370581782e1f579893e72f9fac929e3a0ccb1935d5",
+        "--expected-original-intent-digest",
+        "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+        "--original-change-index",
+        "1",
+        "--max-additional-fee-sats",
+        "100000",
+        "--max-total-fee-sats",
+        "200000",
+        "--human",
+        "--replacement",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/fee-wallet/taproot-v2-replacement-unsigned.lpsbt"
+      ],
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "FEE_REPLACEMENT_REVIEWED",
+      "log": "taproot-v2-replacement-unsigned-command.log",
+      "log_sha256": "f29bcb8f555948f037c1ac6e98719b810c4eb98c2ae2144f3037f2b5ecb047eb"
+    },
+    {
+      "command": [
+        "python3",
+        "fee_review.py",
+        "--original",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/fee-wallet/taproot-v2-original-funded.lpsbt",
+        "--encoding",
+        "binary",
+        "--manifest",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/fee-wallet/manifest.json",
+        "--expected-manifest-digest",
+        "72821cd36ad6d3baa6ddbc370581782e1f579893e72f9fac929e3a0ccb1935d5",
+        "--expected-original-intent-digest",
+        "2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326",
+        "--original-change-index",
+        "1",
+        "--max-additional-fee-sats",
+        "100000",
+        "--max-total-fee-sats",
+        "200000",
+        "--human",
+        "--replacement",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/fee-wallet/taproot-v2-native-proposal.lpsbt"
+      ],
+      "expected_exit_code": 2,
+      "exit_code": 2,
+      "status": "INCOMPLETE_FEE_EVIDENCE",
+      "log": "taproot-v2-native-proposal-command.log",
+      "log_sha256": "6032e11d2c9822a7616a9c57a63d1238f562436623f467db8ad909924ed6f872"
+    }
+  ]
+}

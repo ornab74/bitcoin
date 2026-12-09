@@ -1,0 +1,30 @@
+{
+  "source": "ornab74/naza",
+  "ref": "65914e1a5f950f8a6b43811bfd54c792ce8c4cd1",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    },
+    {
+      "path": "README.md",
+      "blob": "99ecbab60689b1c458a4c866bf3a3d5bda0ee34c"
+    },
+    {
+      "path": "main.py",
+      "blob": "7f906ace983ae0ee63aa15cc8a587b3ee52f3b2e"
+    },
+    {
+      "path": "requirements.txt",
+      "blob": "1221eecb8670768d6dd6576916757784e1c568dd"
+    },
+    {
+      "path": "bingo_simulator.py",
+      "blob": "f9bac5acad340c4f03c000e5b50caf773adfdfd8"
+    },
+    {
+      "path": "BINGO_LAB.md",
+      "blob": "7c7483a784bc79365f49f388b29050325a2d2d13"
+    }
+  ]
+}

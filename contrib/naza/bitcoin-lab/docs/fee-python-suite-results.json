@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 20.932,
+    "log": "python-tests.log",
+    "summary": [
+      "----------------------------------------------------------------------",
+      "Ran 193 tests in 20.767s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "security_tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.602,
+    "log": "crypto-tests.log",
+    "summary": [
+      "----------------------------------------------------------------------",
+      "Ran 30 tests in 0.458s",
+      "",
+      "OK"
+    ]
+  }
+]

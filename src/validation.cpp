@@ -14,6 +14,7 @@
 #include <consensus/amount.h>
 #include <consensus/consensus.h>
 #include <consensus/merkle.h>
+#include <consensus/labsplit.h>
 #include <consensus/tx_check.h>
 #include <consensus/tx_verify.h>
 #include <consensus/validation.h>
@@ -352,6 +353,9 @@ void Chainstate::MaybeUpdateMempoolForReorg(
         AssertLockHeld(m_mempool->cs);
         AssertLockHeld(::cs_main);
         const CTransaction& tx = it->GetTx();
+
+        if (!LabSplitDomainValid(tx, m_chainman.GetConsensus(), m_chain.Height() + 1) ||
+            !LabSplitAncestorValid(m_chainman.GetConsensus(), m_chain.Tip())) return true;
 
         // The transaction must be final.
         if (!CheckFinalTxAtTip(*Assert(m_chain.Tip()), tx)) return true;
@@ -794,6 +798,14 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
 
     if (!CheckTransaction(tx, state)) {
         return false; // state filled in by CheckTransaction
+    }
+
+    const auto& split_params = m_active_chainstate.m_chainman.GetConsensus();
+    if (!LabSplitDomainValid(tx, split_params, m_active_chainstate.m_chain.Height() + 1)) {
+        return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-labsplit-domain");
+    }
+    if (!LabSplitAncestorValid(split_params, m_active_chainstate.m_chain.Tip())) {
+        return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-labsplit-anchor");
     }
 
     // Coinbase is only valid in a block, not as a loose transaction
@@ -2327,6 +2339,16 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state, 
         return false;
     }
 
+    // Re-enforce split rules during connection, including -reindex-chainstate.
+    if (!LabSplitAncestorValid(params.GetConsensus(), pindex->pprev)) {
+        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-anchor");
+    }
+    for (const auto& tx : block.vtx) {
+        if (!LabSplitDomainValid(*tx, params.GetConsensus(), pindex->nHeight)) {
+            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-domain");
+        }
+    }
+
     // verify that the view's current state corresponds to the previous block
     uint256 hashPrevBlock = pindex->pprev == nullptr ? uint256() : pindex->pprev->GetBlockHash();
     assert(hashPrevBlock == view.GetBestBlock());
@@ -3084,6 +3106,13 @@ bool Chainstate::ConnectTip(
     }
     // Update m_chain & related variables.
     m_chain.SetTip(*pindexNew);
+    if (m_mempool && m_chainman.GetConsensus().lab_split) {
+        // Activation can change next-block eligibility even without a reorg.
+        m_mempool->removeForReorg(m_chain, [&](CTxMemPool::txiter it) {
+            return !LabSplitDomainValid(it->GetTx(), m_chainman.GetConsensus(), m_chain.Height() + 1) ||
+                   !LabSplitAncestorValid(m_chainman.GetConsensus(), m_chain.Tip());
+        });
+    }
     m_chainman.UpdateIBDStatus();
     // Not fired while IBD is active. removeForBlock() above still runs.
     if (m_mempool && m_chainman.m_options.signals && !m_chainman.IsInitialBlockDownload()) {
@@ -4087,6 +4116,9 @@ arith_uint256 CalculateClaimedHeadersWork(std::span<const CBlockHeader> headers)
  */
 static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidationState& state, const ChainstateManager& chainman, const CBlockIndex* pindexPrev) EXCLUSIVE_LOCKS_REQUIRED(::cs_main)
 {
+    if (!LabSplitAncestorValid(chainman.GetConsensus(), pindexPrev)) {
+        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-anchor");
+    }
     AssertLockHeld(::cs_main);
     assert(pindexPrev != nullptr);
     const int nHeight = pindexPrev->nHeight + 1;
@@ -4137,6 +4169,14 @@ static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidatio
 static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& state, const ChainstateManager& chainman, const CBlockIndex* pindexPrev)
 {
     const int nHeight = pindexPrev == nullptr ? 0 : pindexPrev->nHeight + 1;
+    if (!LabSplitAncestorValid(chainman.GetConsensus(), pindexPrev)) {
+        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-anchor");
+    }
+    for (const auto& tx : block.vtx) {
+        if (!LabSplitDomainValid(*tx, chainman.GetConsensus(), nHeight)) {
+            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-domain");
+        }
+    }
 
     // Enforce BIP113 (Median Time Past).
     bool enforce_locktime_median_time_past{false};

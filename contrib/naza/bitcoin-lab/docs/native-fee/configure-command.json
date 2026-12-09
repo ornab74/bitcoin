@@ -1,0 +1,19 @@
+[
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+  "-S",
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee",
+  "-B",
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+  "-DBUILD_GUI=OFF",
+  "-DENABLE_IPC=OFF",
+  "-DBUILD_TESTS=ON",
+  "-DBUILD_DAEMON=ON",
+  "-DBUILD_CLI=ON",
+  "-DENABLE_WALLET=ON",
+  "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+  "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -g0",
+  "-DCMAKE_PREFIX_PATH=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr",
+  "-DBoost_DIR=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0",
+  "-DSQLite3_INCLUDE_DIR=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/include",
+  "-DSQLite3_LIBRARY=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu/libsqlite3.so"
+]

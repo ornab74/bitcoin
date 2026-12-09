@@ -27,7 +27,7 @@ NET_MAGIC_BYTES = {
     b"\x0a\x03\xcf\x40": "Signet",
     b"\x0b\x11\x09\x07": "Testnet3",
     b"\x1c\x16\x3f\x28": "Testnet4",
-    b"\xfa\xbf\xb5\xda": "Regtest",
+    b"\xb7\xc3\x1d\xe4": "Regtest",
 }
 
 

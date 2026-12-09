@@ -18,9 +18,12 @@
 
 using common::PSBTError;
 
-PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version) : m_version(version)
+PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version, std::optional<LabSplitPSBTContext> lab_split) : m_version(version), m_lab_split(std::move(lab_split))
 {
     assert(m_version == 0 || m_version == 2);
+    if ((m_lab_split && !m_lab_split->IsValid()) || tx.split_domain != (m_lab_split ? m_lab_split->chain_id : uint256{})) {
+        throw std::ios_base::failure("Lab split transaction requires matching PSBT context");
+    }
 
     tx_version = tx.version;
     fallback_locktime = tx.nLockTime;
@@ -36,6 +39,18 @@ PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction
 
 bool PartiallySignedTransaction::Merge(const PartiallySignedTransaction& psbt)
 {
+    // Context must agree before merging even when different manifests reuse C.
+    if (m_lab_split != psbt.m_lab_split || !CheckLabSplitConsistency() || !psbt.CheckLabSplitConsistency()) return false;
+    if (m_lab_split) {
+        if (inputs.size() != psbt.inputs.size()) return false;
+        for (size_t i = 0; i < inputs.size(); ++i) {
+            const auto& a = inputs[i];
+            const auto& b = psbt.inputs[i];
+            if (!a.witness_utxo.IsNull() && !b.witness_utxo.IsNull() && a.witness_utxo != b.witness_utxo) return false;
+            if (a.non_witness_utxo && !b.witness_utxo.IsNull() && a.non_witness_utxo->vout[a.prev_out] != b.witness_utxo) return false;
+            if (b.non_witness_utxo && !a.witness_utxo.IsNull() && b.non_witness_utxo->vout[b.prev_out] != a.witness_utxo) return false;
+        }
+    }
     // Prohibited to merge two PSBTs over different transactions
     std::optional<Txid> this_id = GetUniqueID();
     std::optional<Txid> psbt_id = psbt.GetUniqueID();
@@ -119,7 +134,9 @@ std::optional<uint32_t> PartiallySignedTransaction::ComputeTimeLock() const
 
 std::optional<CMutableTransaction> PartiallySignedTransaction::GetUnsignedTx() const
 {
+    if (!CheckLabSplitConsistency()) return std::nullopt;
     CMutableTransaction mtx;
+    if (m_lab_split) mtx.split_domain = m_lab_split->chain_id;
     mtx.version = tx_version;
     std::optional<uint32_t> locktime = ComputeTimeLock();
     if (!locktime) {
@@ -141,6 +158,25 @@ std::optional<CMutableTransaction> PartiallySignedTransaction::GetUnsignedTx() c
         mtx.vout.push_back(txout);
     }
     return mtx;
+}
+
+bool PartiallySignedTransaction::CheckLabSplitConsistency() const
+{
+    if (m_lab_split && !m_lab_split->IsValid()) return false;
+    for (const auto& entry : m_proprietary) {
+        if (entry.identifier == LAB_PSBT_IDENTIFIER || entry.key == LAB_PSBT_CONTEXT_KEY) return false;
+    }
+    if (unknown.contains(LAB_PSBT_CONTEXT_KEY)) return false;
+    for (const PSBTInput& input : inputs) {
+        if (!input.non_witness_utxo) continue;
+        const CTransaction& previous = *input.non_witness_utxo;
+        if (!previous.split_domain.IsNull() && (!m_lab_split || previous.split_domain != m_lab_split->chain_id)) return false;
+        if (m_lab_split) {
+            if (previous.GetHash() != input.prev_txid || input.prev_out >= previous.vout.size()) return false;
+            if (!input.witness_utxo.IsNull() && input.witness_utxo != previous.vout[input.prev_out]) return false;
+        }
+    }
+    return true;
 }
 
 std::optional<Txid> PartiallySignedTransaction::GetUniqueID() const
@@ -810,6 +846,11 @@ bool FinalizePSBT(PartiallySignedTransaction& psbtx)
         PSBTInput& input = psbtx.inputs.at(i);
         const auto sign_result = SignPSBTInput(DUMMY_SIGNING_PROVIDER, psbtx, i, &txdata, {.sighash_type = input.sighash_type, .finalize = true}, /*out_sigdata=*/nullptr);
         complete &= sign_result.has_value();
+    }
+
+    // A supplied final field is not evidence of a valid fork signature.
+    if (psbtx.m_lab_split) {
+        for (unsigned int i = 0; i < psbtx.inputs.size(); ++i) complete &= PSBTInputSignedAndVerified(psbtx, i, &txdata);
     }
 
     return complete;

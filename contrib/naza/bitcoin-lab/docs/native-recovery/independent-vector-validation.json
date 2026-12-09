@@ -1,0 +1,855 @@
+{
+  "schema": "bitcoin-innovation-lab/recovery-independent-revalidation/v1",
+  "success": true,
+  "source_report": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated-report.json",
+  "source_report_sha256": "8fc507c6747fdc516cb5ad5bc5d85ae801626a8ff8376f1fbb6abb5d3ab93dd6",
+  "vector_directory": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated-report-vectors",
+  "recorded_verification_height": 112,
+  "manifest_digest": "67fe4609eb9b1f740e0a14e80baddd02688b4bf7f15a8dd1fe361dae4d362b80",
+  "policy_digest": "3d755ad3f50ad4fb5cf9ac2bfb5afe5f02ca0b0d49f370b21adb38d93ee2044a",
+  "verification_method_sha256": "053860aeecb09d781f5b3be750e72be84ba0db59575cb19954f6a93a6ff8f353",
+  "source_module_sha256": {
+    "psbt_review.py": "197e1d655cea92b0318a02fe815c6f46c2874a545c04a332aeb6c4a2e2e26c3f",
+    "recovery_policy.py": "7b779d88ffc57fa8c616e5d53c962318b6e413ab534a20b63cf1eb1a0f9dc3f9",
+    "psbt_advisory.py": "110d9e9ba18f3d4551b799f1ba24434f5abfd7053a3f97a7ac890f32b0cba05a",
+    "naza_attest.py": "fbaf23bd5f0020c473910180ff87c766375dfc6bc21a2950d3422d9803b0f018"
+  },
+  "source_modules_unchanged": true,
+  "summary": {
+    "containers": 19,
+    "private_v0": 6,
+    "private_v2": 13,
+    "complete_recovery_reviews": 6,
+    "unsigned_signed_pairs": 6,
+    "two_key_partial_groups": 3,
+    "raw_sweep_witness_shapes": 6,
+    "actual_hybrid_bindings": 2,
+    "public_files": 83
+  },
+  "containers": [
+    {
+      "name": "owner-v0-unsigned",
+      "bytes": 984,
+      "sha256": "25c6e9a6c3fe16072d39904ba0611014aa8ee9d9cd56178cbd838730971d5a50",
+      "psbt_version": 0,
+      "unsigned_intent_digest": "53c349d2d37119209722ec713e6ded8ff96db9580e54142453a2ba732d898ec4",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "owner-v0-signed",
+      "bytes": 1091,
+      "sha256": "5be84273dcd376943f79a0c9d358d54cd9ce90cd30d4c634d0066e2f7eea2bcc",
+      "psbt_version": 0,
+      "unsigned_intent_digest": "53c349d2d37119209722ec713e6ded8ff96db9580e54142453a2ba732d898ec4",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "owner-v2-unsigned",
+      "bytes": 979,
+      "sha256": "cce079f4263bf962ba6dc3c369e04a76e150456d7865428948b08b6333af6056",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "4821cdecd81e446e7631062adf36b082e8d75b38c976689f73700a8b9afb39ed",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "owner-v2-signed",
+      "bytes": 1086,
+      "sha256": "82eee8b93c03af82b8d6f6f5661b71cbf6bdc455d616b2ed7afb6cc9a658def3",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "4821cdecd81e446e7631062adf36b082e8d75b38c976689f73700a8b9afb39ed",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v0-unsigned",
+      "bytes": 984,
+      "sha256": "4cea145824fe2985efab940a71789e7304b2c23aa2fc4a575a5ebd72e6039508",
+      "psbt_version": 0,
+      "unsigned_intent_digest": "3c9cebc2b966e8a5ccab0882c0135051975cd67cbfd4ae7417b2a03aeffa9e16",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v0-partial-a",
+      "bytes": 1091,
+      "sha256": "3674f407d794cfb211fb6961a89528346278d360a6553ad2021beb75d0cb4d8b",
+      "psbt_version": 0,
+      "unsigned_intent_digest": "3c9cebc2b966e8a5ccab0882c0135051975cd67cbfd4ae7417b2a03aeffa9e16",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v0-partial-b",
+      "bytes": 1091,
+      "sha256": "9a6276ea01ab7714c76cda2ba874436ebc5a2a0fd2a4615d1a6d268799d3f2a1",
+      "psbt_version": 0,
+      "unsigned_intent_digest": "3c9cebc2b966e8a5ccab0882c0135051975cd67cbfd4ae7417b2a03aeffa9e16",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v0-signed",
+      "bytes": 1198,
+      "sha256": "db18949902e7fe7cf922f84505cda9b673e853040cc8df308d5fe1e4c5d342ba",
+      "psbt_version": 0,
+      "unsigned_intent_digest": "3c9cebc2b966e8a5ccab0882c0135051975cd67cbfd4ae7417b2a03aeffa9e16",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v2-unsigned",
+      "bytes": 979,
+      "sha256": "d1d3f38206aebeec37e36a237007c9c9bd7bc8a849c6b8a0a300aa8c77878a4a",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v2-partial-a",
+      "bytes": 1086,
+      "sha256": "9e48bcc15895150d92370020855e929e1e92c68de7b00ccd65e05307b2104933",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v2-partial-b",
+      "bytes": 1086,
+      "sha256": "5ff482870510d3b59286f513494beb5f6f7612720b5f927d396dfbf6411dd2ab",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-v2-signed",
+      "bytes": 1193,
+      "sha256": "298b405d41ec563af9af623546493c00cb4cde09160a1531087beceb5108e849",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "mature-owner-alternative-v2-unsigned",
+      "bytes": 979,
+      "sha256": "4248718abdbb13531c21ecee3107dbd84c51c0173129f148892e4e243b484105",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "9943bce52b3c1a6e0881fedf2a26036b0a163d9c96db83089e524a4356d94956",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "mature-owner-alternative-v2-signed",
+      "bytes": 1086,
+      "sha256": "d1f7bd76c0bc1dde5c6640e7c38994bf371f4a371f231268f8ab0f4ab7e9793a",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "9943bce52b3c1a6e0881fedf2a26036b0a163d9c96db83089e524a4356d94956",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "reorg-recovery-v2-unsigned",
+      "bytes": 979,
+      "sha256": "70d6edaff196909722f4b40452df657093fd3b1dd2549a8229ec43a5077d4c9c",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "93697f5a0ed590a80b70de3c2a3df1c67613c132630e68397f9983bb5286cadb",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "reorg-recovery-v2-partial-a",
+      "bytes": 1086,
+      "sha256": "219938921c9a67f2939521328c541bff75122445a72b8e5bbba9365d4b48808c",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "93697f5a0ed590a80b70de3c2a3df1c67613c132630e68397f9983bb5286cadb",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "reorg-recovery-v2-partial-b",
+      "bytes": 1086,
+      "sha256": "369986448f4ab701acc2d13d537dffdda8075b31b88e727f73a38842fe99ca0f",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "93697f5a0ed590a80b70de3c2a3df1c67613c132630e68397f9983bb5286cadb",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "reorg-recovery-v2-signed",
+      "bytes": 1193,
+      "sha256": "ff927fbeee77d1f66913be413b9b5658fcdffd0d834d5666eebbd012620cb184",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "93697f5a0ed590a80b70de3c2a3df1c67613c132630e68397f9983bb5286cadb",
+      "exact_binary_base64_and_fresh_review_match": true
+    },
+    {
+      "name": "recovery-advisory-anchor-v2",
+      "bytes": 928,
+      "sha256": "35ab87af0e0f2b4bf23a2ae941a40b18a0ddfdec50e70c73f86f10cfba81c037",
+      "psbt_version": 2,
+      "unsigned_intent_digest": "716aeb109265fc0d3316a15269063656184aa0a30e1c2eca2d924557e0ea06f1",
+      "exact_binary_base64_and_fresh_review_match": true
+    }
+  ],
+  "recovery_reviews": [
+    {
+      "label": "owner-v0",
+      "requested_branch": "owner",
+      "subject_digest": "89d8ec2820a3d9a249775824e431c6ec3c98abd0f1c574013f6f150d028772f4",
+      "unsigned_intent_digest": "53c349d2d37119209722ec713e6ded8ff96db9580e54142453a2ba732d898ec4",
+      "conditional_fee_sats": 1000,
+      "fresh_complete_review_matches": true
+    },
+    {
+      "label": "owner-v2",
+      "requested_branch": "owner",
+      "subject_digest": "6c108f28d49bf4e1bf71fd12879aa5c7d392dcad0e32be9552929ebf892301a1",
+      "unsigned_intent_digest": "4821cdecd81e446e7631062adf36b082e8d75b38c976689f73700a8b9afb39ed",
+      "conditional_fee_sats": 1000,
+      "fresh_complete_review_matches": true
+    },
+    {
+      "label": "recovery-v0",
+      "requested_branch": "recovery",
+      "subject_digest": "00cd926b6d4cc7340c5189beefd0dc9109e2e15f53374fe4d9f0989e8be9ddb7",
+      "unsigned_intent_digest": "3c9cebc2b966e8a5ccab0882c0135051975cd67cbfd4ae7417b2a03aeffa9e16",
+      "conditional_fee_sats": 1000,
+      "fresh_complete_review_matches": true
+    },
+    {
+      "label": "recovery-v2",
+      "requested_branch": "recovery",
+      "subject_digest": "66d33b41ff21cd4b7285b75b471ff22143d26c0472798c7528265053d97c760b",
+      "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+      "conditional_fee_sats": 1000,
+      "fresh_complete_review_matches": true
+    },
+    {
+      "label": "mature-owner-alternative-v2",
+      "requested_branch": "owner",
+      "subject_digest": "28e6b8faaf64fdd5a66719499bf9da406b3d41c546d129ff9e64ef1ad9e8466d",
+      "unsigned_intent_digest": "9943bce52b3c1a6e0881fedf2a26036b0a163d9c96db83089e524a4356d94956",
+      "conditional_fee_sats": 1000,
+      "fresh_complete_review_matches": true
+    },
+    {
+      "label": "reorg-recovery-v2",
+      "requested_branch": "recovery",
+      "subject_digest": "01975a058b6d8c6ecd43a841b94233cfd74b18c6700700c6660d5e8320f3b454",
+      "unsigned_intent_digest": "93697f5a0ed590a80b70de3c2a3df1c67613c132630e68397f9983bb5286cadb",
+      "conditional_fee_sats": 1000,
+      "fresh_complete_review_matches": true
+    }
+  ],
+  "unsigned_signed_pairs": [
+    {
+      "label": "owner-v0",
+      "unsigned_and_signed_intent_match": true,
+      "exact_container_subjects_differ": true,
+      "partial_signature_entries": 1
+    },
+    {
+      "label": "owner-v2",
+      "unsigned_and_signed_intent_match": true,
+      "exact_container_subjects_differ": true,
+      "partial_signature_entries": 1
+    },
+    {
+      "label": "recovery-v0",
+      "unsigned_and_signed_intent_match": true,
+      "exact_container_subjects_differ": true,
+      "partial_signature_entries": 2
+    },
+    {
+      "label": "recovery-v2",
+      "unsigned_and_signed_intent_match": true,
+      "exact_container_subjects_differ": true,
+      "partial_signature_entries": 2
+    },
+    {
+      "label": "mature-owner-alternative-v2",
+      "unsigned_and_signed_intent_match": true,
+      "exact_container_subjects_differ": true,
+      "partial_signature_entries": 1
+    },
+    {
+      "label": "reorg-recovery-v2",
+      "unsigned_and_signed_intent_match": true,
+      "exact_container_subjects_differ": true,
+      "partial_signature_entries": 2
+    }
+  ],
+  "partial_signature_metadata_groups": [
+    {
+      "label": "recovery-v0",
+      "two_distinct_policy_key_entries": true,
+      "partial_signatures_exactly_preserved_in_combination": true,
+      "signature_validity_reverified": false
+    },
+    {
+      "label": "recovery-v2",
+      "two_distinct_policy_key_entries": true,
+      "partial_signatures_exactly_preserved_in_combination": true,
+      "signature_validity_reverified": false
+    },
+    {
+      "label": "reorg-recovery-v2",
+      "two_distinct_policy_key_entries": true,
+      "partial_signatures_exactly_preserved_in_combination": true,
+      "signature_validity_reverified": false
+    }
+  ],
+  "raw_sweep_transactions": [
+    {
+      "label": "owner-v0",
+      "txid": "e4ba418b9cd198635dab18763603b4038e8c3432ad941d3e50ae1053fd11431b",
+      "final_witness_selector_hex": "01",
+      "witness_items": 3,
+      "script_and_signature_bytes_match_public_container": true,
+      "same_unsigned_base_bytes": true,
+      "owner_signatures_and_script_execution_reverified": false
+    },
+    {
+      "label": "owner-v2",
+      "txid": "c3a19b651b6f917d59e02230f07c3e7af59822054fcfeb69493df3da0e7581e5",
+      "final_witness_selector_hex": "01",
+      "witness_items": 3,
+      "script_and_signature_bytes_match_public_container": true,
+      "same_unsigned_base_bytes": true,
+      "owner_signatures_and_script_execution_reverified": false
+    },
+    {
+      "label": "recovery-v0",
+      "txid": "d75a2fffc533be211243059a7dec48ce9cae727e9ce3414977041cc27a998867",
+      "final_witness_selector_hex": "",
+      "witness_items": 5,
+      "script_and_signature_bytes_match_public_container": true,
+      "same_unsigned_base_bytes": true,
+      "owner_signatures_and_script_execution_reverified": false
+    },
+    {
+      "label": "recovery-v2",
+      "txid": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4",
+      "final_witness_selector_hex": "",
+      "witness_items": 5,
+      "script_and_signature_bytes_match_public_container": true,
+      "same_unsigned_base_bytes": true,
+      "owner_signatures_and_script_execution_reverified": false
+    },
+    {
+      "label": "mature-owner-alternative-v2",
+      "txid": "55942eb29fb9a12a975f19bfa12d04ad975d2b4193663711a66224d53c90185d",
+      "final_witness_selector_hex": "01",
+      "witness_items": 3,
+      "script_and_signature_bytes_match_public_container": true,
+      "same_unsigned_base_bytes": true,
+      "owner_signatures_and_script_execution_reverified": false
+    },
+    {
+      "label": "reorg-recovery-v2",
+      "txid": "5ac1e1c4e8c29120244d219a054386d8673cbeebb560fdd1041fde74fee58612",
+      "final_witness_selector_hex": "",
+      "witness_items": 5,
+      "script_and_signature_bytes_match_public_container": true,
+      "same_unsigned_base_bytes": true,
+      "owner_signatures_and_script_execution_reverified": false
+    }
+  ],
+  "hybrid_bindings": [
+    {
+      "stage": "unsigned",
+      "result": {
+        "schema": "bitcoin-innovation-lab/lpsbt-advisory-binding/v1",
+        "status": "AUTHENTICATED_INTENT_ADVISORY",
+        "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+        "review_subject_digest": "90586f0de5b0a613f0226264119dac551dd785a76d29ee2a6e935800545a4f86",
+        "container_sha256": "d1d3f38206aebeec37e36a237007c9c9bd7bc8a849c6b8a0a300aa8c77878a4a",
+        "unsigned_txid": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4",
+        "certificate_verification": {
+          "status": "AUTHENTICATED_ADVISORY",
+          "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+          "reviewer_key_quorum": 3,
+          "configured_key_pairs": 4,
+          "body_digest": "f1cddbdbc275640dc867733efb7f179fe0f40bc16675d902bd6e8a4ffda0c213",
+          "registry_digest": "9c279cd9a48c3c89ac811c4206916598aa39c1274023d4aad6ee723619b9ba8c",
+          "record_digest": "e863fd35d4bc5e0c9fa8d3434b4c2cc4a209a952379586bcded4265e82bd955f",
+          "decision": "ACKNOWLEDGE",
+          "provenance": "SIMULATED",
+          "original_producer_authenticated": false,
+          "physical_claim_verified": false,
+          "consensus_effect": "NONE",
+          "spending_authority": false,
+          "sequence_consumed": false
+        },
+        "transaction_signatures_verified": false,
+        "chain_state_verified": false,
+        "spending_authority": false,
+        "consensus_authority": false,
+        "sequence_consumed": false
+      }
+    },
+    {
+      "stage": "signed",
+      "result": {
+        "schema": "bitcoin-innovation-lab/lpsbt-advisory-binding/v1",
+        "status": "AUTHENTICATED_INTENT_ADVISORY",
+        "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+        "review_subject_digest": "06a9d27a7af4e428cf6107af7312b6d791f9630293a984101cc44efba8384bde",
+        "container_sha256": "298b405d41ec563af9af623546493c00cb4cde09160a1531087beceb5108e849",
+        "unsigned_txid": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4",
+        "certificate_verification": {
+          "status": "AUTHENTICATED_ADVISORY",
+          "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+          "reviewer_key_quorum": 3,
+          "configured_key_pairs": 4,
+          "body_digest": "f1cddbdbc275640dc867733efb7f179fe0f40bc16675d902bd6e8a4ffda0c213",
+          "registry_digest": "9c279cd9a48c3c89ac811c4206916598aa39c1274023d4aad6ee723619b9ba8c",
+          "record_digest": "e863fd35d4bc5e0c9fa8d3434b4c2cc4a209a952379586bcded4265e82bd955f",
+          "decision": "ACKNOWLEDGE",
+          "provenance": "SIMULATED",
+          "original_producer_authenticated": false,
+          "physical_claim_verified": false,
+          "consensus_effect": "NONE",
+          "spending_authority": false,
+          "sequence_consumed": false
+        },
+        "transaction_signatures_verified": false,
+        "chain_state_verified": false,
+        "spending_authority": false,
+        "consensus_authority": false,
+        "sequence_consumed": false
+      }
+    }
+  ],
+  "certificate_commitment": {
+    "certificate_exact_file_sha256": "c6f5ea618213627006c48dad16a95a2fca66482fc6cf4ba143fee9c5f1a249a0",
+    "anchor_txid": "c9b27fb9e390067c05cd066c762ad4c2f2fea43aeef6a7a72e4626100d5b498a",
+    "blockhash": "1c38c7ff72919a52fef055aaa1f6a1bf0c65bd9de3cae42fe8f6d77a408c8ecf",
+    "exact_zero_value_NZAR_output": true,
+    "proof_header_hash_matches": true,
+    "full_merkle_proof_reverified": false,
+    "current_chain_membership_queried": false
+  },
+  "public_files": [
+    {
+      "relative_path": "funding.rawtx.hex",
+      "bytes": 807,
+      "sha256": "deaddea5824b35dfe3ecb41fb3b614263054deb1836397ad846688c2ad498ce3"
+    },
+    {
+      "relative_path": "manifest.json",
+      "bytes": 907,
+      "sha256": "87265f78cfa4490cae88e28babf8b1e2631338a12c3b5bb4d124e61116dc39c1"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-recovery-review.json",
+      "bytes": 7237,
+      "sha256": "2a5635355b552ace2356dfced608ac801cc70087445fa3fca24f919fe9da4539"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-signed.base64.txt",
+      "bytes": 1449,
+      "sha256": "5561edc4f1ce5cb9c5661a9d9a32bb8a6de3402df1869c98236dc5d4cebe42f8"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-signed.lpsbt",
+      "bytes": 1086,
+      "sha256": "d1f7bd76c0bc1dde5c6640e7c38994bf371f4a371f231268f8ab0f4ab7e9793a"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-signed.review.json",
+      "bytes": 5055,
+      "sha256": "d1101edc30d3a7129357890f80805a551a7231c9cab694f01e3a0d35cd8a92c7"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-unsigned.base64.txt",
+      "bytes": 1309,
+      "sha256": "5dfafa07f11d54d15c5b518e728debf6fb30c9f78cfc6a886116acfaf7b2431c"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-unsigned.lpsbt",
+      "bytes": 979,
+      "sha256": "4248718abdbb13531c21ecee3107dbd84c51c0173129f148892e4e243b484105"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2-unsigned.review.json",
+      "bytes": 4780,
+      "sha256": "871b62a10cf1d50503905c240af3951edf8a4ea819819fc28e4adf7792cb5c61"
+    },
+    {
+      "relative_path": "mature-owner-alternative-v2.rawtx.hex",
+      "bytes": 677,
+      "sha256": "10206f4318e54e1c22db30d3a171ad1fe916693fa46ba6b831ce81078191382e"
+    },
+    {
+      "relative_path": "owner-v0-recovery-review.json",
+      "bytes": 7237,
+      "sha256": "93917c0bcf8b4c495a995811c0aba5e22ba0a079ac3664878222c9488da7b2a2"
+    },
+    {
+      "relative_path": "owner-v0-signed.base64.txt",
+      "bytes": 1457,
+      "sha256": "c424f6d820a751d7c64e1cf631f1693b6e6104c7ce02322fb2371db91fbbc76e"
+    },
+    {
+      "relative_path": "owner-v0-signed.lpsbt",
+      "bytes": 1091,
+      "sha256": "5be84273dcd376943f79a0c9d358d54cd9ce90cd30d4c634d0066e2f7eea2bcc"
+    },
+    {
+      "relative_path": "owner-v0-signed.review.json",
+      "bytes": 5058,
+      "sha256": "8a487a0bcd8ac4e635315b0bd0a79d2c69e8b4889014e1aecd998a4d97699517"
+    },
+    {
+      "relative_path": "owner-v0-unsigned.base64.txt",
+      "bytes": 1313,
+      "sha256": "f208a0de0f39e69aefc81b1d6aedfbdb50040dc4ba9c49b33a829a6cf0eddc2f"
+    },
+    {
+      "relative_path": "owner-v0-unsigned.lpsbt",
+      "bytes": 984,
+      "sha256": "25c6e9a6c3fe16072d39904ba0611014aa8ee9d9cd56178cbd838730971d5a50"
+    },
+    {
+      "relative_path": "owner-v0-unsigned.review.json",
+      "bytes": 4783,
+      "sha256": "a06334169540b6e28ff18fa90ba77499715bbb35b26fd2c58c4176fb115f9885"
+    },
+    {
+      "relative_path": "owner-v0.rawtx.hex",
+      "bytes": 677,
+      "sha256": "e187ab0754cb0df33436ff0c25bdf5ee5d266caa0a917363121a82fa5f371215"
+    },
+    {
+      "relative_path": "owner-v2-recovery-review.json",
+      "bytes": 7237,
+      "sha256": "c8d0c4d28c7907bba87c9314efb48897280fcbd67c20bcd29b17d06fab0fc1c5"
+    },
+    {
+      "relative_path": "owner-v2-signed.base64.txt",
+      "bytes": 1449,
+      "sha256": "b203544a39142c3931c5b5b276248f4e936e32829c3f9c05d7444b4d881c3a75"
+    },
+    {
+      "relative_path": "owner-v2-signed.lpsbt",
+      "bytes": 1086,
+      "sha256": "82eee8b93c03af82b8d6f6f5661b71cbf6bdc455d616b2ed7afb6cc9a658def3"
+    },
+    {
+      "relative_path": "owner-v2-signed.review.json",
+      "bytes": 5055,
+      "sha256": "48f4e6520a2952f68f219b63c47ffce4ab51b8ceb640b69c569d9fb594534e03"
+    },
+    {
+      "relative_path": "owner-v2-unsigned.base64.txt",
+      "bytes": 1309,
+      "sha256": "4a0de69093cc301fb06cbb67f71e31ab9bdd7603c6506d0c861fdbc3e2fb27d3"
+    },
+    {
+      "relative_path": "owner-v2-unsigned.lpsbt",
+      "bytes": 979,
+      "sha256": "cce079f4263bf962ba6dc3c369e04a76e150456d7865428948b08b6333af6056"
+    },
+    {
+      "relative_path": "owner-v2-unsigned.review.json",
+      "bytes": 4780,
+      "sha256": "e7856f5467be0d812471e02ad56f6f55595bcaba0f73a5a0d311b8a377a5dd11"
+    },
+    {
+      "relative_path": "owner-v2.rawtx.hex",
+      "bytes": 677,
+      "sha256": "f6c1623cd4ad3da9509b1cf700453bde5342dbbfbcaa0b29fb8301c7df4e63a7"
+    },
+    {
+      "relative_path": "policy.json",
+      "bytes": 1251,
+      "sha256": "991ec8ef9a78ff507913a0cb3ad95285cb0b907ae3046be40ca85c620a764a79"
+    },
+    {
+      "relative_path": "recovery-advisory-anchor-v2.base64.txt",
+      "bytes": 1241,
+      "sha256": "361dd57e6523ad09a8a73970c2af9e891db5bb958460bff4479115fc90f12300"
+    },
+    {
+      "relative_path": "recovery-advisory-anchor-v2.lpsbt",
+      "bytes": 928,
+      "sha256": "35ab87af0e0f2b4bf23a2ae941a40b18a0ddfdec50e70c73f86f10cfba81c037"
+    },
+    {
+      "relative_path": "recovery-advisory-anchor-v2.review.json",
+      "bytes": 4602,
+      "sha256": "eb8653262761e59c9bfb22ece2dbbf008ab2e4022e3553c0ce40db7a9e715c5f"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/anchor-receipt.json",
+      "bytes": 1146,
+      "sha256": "25a074269bf5dedadd8c651fffa864716763f5add95f2f19d4ae0fa7663327dc"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/binding.json",
+      "bytes": 1203,
+      "sha256": "350f1c64954ea5c315d2fe4293be17925443f3c9cf5ed7635dab860f7504c63a"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/certificate.json",
+      "bytes": 21550,
+      "sha256": "c6f5ea618213627006c48dad16a95a2fca66482fc6cf4ba143fee9c5f1a249a0"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/context.json",
+      "bytes": 416,
+      "sha256": "8a9478c10de7e8a74ed9cf1c34c778c46b60c23b24e9b0519a88006e633405d0"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/manifest.json",
+      "bytes": 813,
+      "sha256": "ffe7f06c8f2a516b97077dbb2399296769fc02e4927714eb2be720fbf0d72c1b"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/record.json",
+      "bytes": 1837,
+      "sha256": "4312d369b05f2901c3879b704f5a3706c888f7c72bfc3bcba948fe07afc7f592"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/registry.json",
+      "bytes": 16755,
+      "sha256": "cf19c4121e4f457246075c8bd501b4d56acc45b81875cfc6e2446aa70225849f"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/report.json",
+      "bytes": 2305,
+      "sha256": "7f957eea7e583a7c5c3bf9ca0db6bf506f03d4a702b97e73dbccd5f9288c6746"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/review.json",
+      "bytes": 3914,
+      "sha256": "a9bc104a0f8dca310f1385b21ff18c5962954e3660207afca98a4db0c2051fc5"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/signed-verification.json",
+      "bytes": 1339,
+      "sha256": "ff32703a65562ba8b31772bfc2d66da36621325312b121ec5e67ff984bebb649"
+    },
+    {
+      "relative_path": "recovery-intent-advisory/unsigned-verification.json",
+      "bytes": 1339,
+      "sha256": "4751d4e84d4a14130b0b19aeb2d64b728b7ff337105f4bfa9f7029a53278b7bb"
+    },
+    {
+      "relative_path": "recovery-v0-partial-a.base64.txt",
+      "bytes": 1457,
+      "sha256": "4865f94c24636deeab2d7a2c7dbfd015960558192e992c11ab2522e00195e09f"
+    },
+    {
+      "relative_path": "recovery-v0-partial-a.lpsbt",
+      "bytes": 1091,
+      "sha256": "3674f407d794cfb211fb6961a89528346278d360a6553ad2021beb75d0cb4d8b"
+    },
+    {
+      "relative_path": "recovery-v0-partial-a.review.json",
+      "bytes": 5049,
+      "sha256": "f31c5a575052b941174c98e0118ec42e09e78642ea0f5a1f446761cdc5d0335f"
+    },
+    {
+      "relative_path": "recovery-v0-partial-b.base64.txt",
+      "bytes": 1457,
+      "sha256": "b4da472196b6af2387e3e2b269b46a3c9e6034a663e325c9ac4e3d8d9d5b9061"
+    },
+    {
+      "relative_path": "recovery-v0-partial-b.lpsbt",
+      "bytes": 1091,
+      "sha256": "9a6276ea01ab7714c76cda2ba874436ebc5a2a0fd2a4615d1a6d268799d3f2a1"
+    },
+    {
+      "relative_path": "recovery-v0-partial-b.review.json",
+      "bytes": 5049,
+      "sha256": "ed574dbae07438987c85a3cd39fda69ef2097c4b851aee2da7fa7f92ac00dcf7"
+    },
+    {
+      "relative_path": "recovery-v0-recovery-review.json",
+      "bytes": 7233,
+      "sha256": "3f64e1fbbf39cb45087cb7e6dd1ff15d3a395d55cf70f02bd5f108c45757c2b3"
+    },
+    {
+      "relative_path": "recovery-v0-signed.base64.txt",
+      "bytes": 1601,
+      "sha256": "56a99ad1d5c7c7277e548c43b21eed7996673d7bdf743c9a5a0b877ac8767414"
+    },
+    {
+      "relative_path": "recovery-v0-signed.lpsbt",
+      "bytes": 1198,
+      "sha256": "db18949902e7fe7cf922f84505cda9b673e853040cc8df308d5fe1e4c5d342ba"
+    },
+    {
+      "relative_path": "recovery-v0-signed.review.json",
+      "bytes": 5323,
+      "sha256": "7cb4cf6b2a4eb94ee2a64c3ab63c3953dfd66cf9b459ebeddea6f2f6f6a714ee"
+    },
+    {
+      "relative_path": "recovery-v0-unsigned.base64.txt",
+      "bytes": 1313,
+      "sha256": "204944d16fb7be6271597d866635900a9cfd319bdce686143ca717b08e7b4650"
+    },
+    {
+      "relative_path": "recovery-v0-unsigned.lpsbt",
+      "bytes": 984,
+      "sha256": "4cea145824fe2985efab940a71789e7304b2c23aa2fc4a575a5ebd72e6039508"
+    },
+    {
+      "relative_path": "recovery-v0-unsigned.review.json",
+      "bytes": 4774,
+      "sha256": "8b5f312b26a2577020983513987732db4b69f52adc0231aa7c0be80e086bfb80"
+    },
+    {
+      "relative_path": "recovery-v0.rawtx.hex",
+      "bytes": 821,
+      "sha256": "697cc5ab15d452fc85ad49aba67ec92ed14d5fc18ec61917261fc1a67e7a1058"
+    },
+    {
+      "relative_path": "recovery-v2-partial-a.base64.txt",
+      "bytes": 1449,
+      "sha256": "41f47dea1621f31c41b28ea3a8f1f6529e29999958b330785518cb321b3cc606"
+    },
+    {
+      "relative_path": "recovery-v2-partial-a.lpsbt",
+      "bytes": 1086,
+      "sha256": "9e48bcc15895150d92370020855e929e1e92c68de7b00ccd65e05307b2104933"
+    },
+    {
+      "relative_path": "recovery-v2-partial-a.review.json",
+      "bytes": 5046,
+      "sha256": "82636b1e734a3426bf56dfe0f09584738a7b07378925890c59e593e98d1278d6"
+    },
+    {
+      "relative_path": "recovery-v2-partial-b.base64.txt",
+      "bytes": 1449,
+      "sha256": "11dd986b299488dd12d20427275a6e01a973b78cc201d643a7b448fa860f5830"
+    },
+    {
+      "relative_path": "recovery-v2-partial-b.lpsbt",
+      "bytes": 1086,
+      "sha256": "5ff482870510d3b59286f513494beb5f6f7612720b5f927d396dfbf6411dd2ab"
+    },
+    {
+      "relative_path": "recovery-v2-partial-b.review.json",
+      "bytes": 5046,
+      "sha256": "2610ac146f8b4f96208034da692fc9aaf12505b260ef71f3d0d3a61fc8d76919"
+    },
+    {
+      "relative_path": "recovery-v2-recovery-review.json",
+      "bytes": 7233,
+      "sha256": "c35c9f130ea68e49bbf599e338028d1d13e9d57b7d418a56f1fbd71dd3cf3571"
+    },
+    {
+      "relative_path": "recovery-v2-signed.base64.txt",
+      "bytes": 1593,
+      "sha256": "1ee3f5a6f9c046bd97ba81722585a16c4d46aaed47dd35796791525f6d5c58ec"
+    },
+    {
+      "relative_path": "recovery-v2-signed.lpsbt",
+      "bytes": 1193,
+      "sha256": "298b405d41ec563af9af623546493c00cb4cde09160a1531087beceb5108e849"
+    },
+    {
+      "relative_path": "recovery-v2-signed.review.json",
+      "bytes": 5320,
+      "sha256": "e6cc583bf1c8cc278f6a78e39730b0ef47968447fab6ef6b75e44a4dd99d399a"
+    },
+    {
+      "relative_path": "recovery-v2-unsigned.base64.txt",
+      "bytes": 1309,
+      "sha256": "6c67f57d7a6d94b81f6a3787ea14644f6fd0027a1ee4f635fb0ad2cead6a5fa5"
+    },
+    {
+      "relative_path": "recovery-v2-unsigned.lpsbt",
+      "bytes": 979,
+      "sha256": "d1d3f38206aebeec37e36a237007c9c9bd7bc8a849c6b8a0a300aa8c77878a4a"
+    },
+    {
+      "relative_path": "recovery-v2-unsigned.review.json",
+      "bytes": 4771,
+      "sha256": "3efcd486492e25c95505ca368b4a720e1487d1960f63745c69de564257a8f399"
+    },
+    {
+      "relative_path": "recovery-v2.rawtx.hex",
+      "bytes": 821,
+      "sha256": "b784f74376b7a8e2d60c30b9cb19978f20e651cbf6c7edd1612403050b4cc385"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-partial-a.base64.txt",
+      "bytes": 1449,
+      "sha256": "dff8af9991c658d9d1820698e740e5da2eed3785450545a364434cbd0cb2c779"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-partial-a.lpsbt",
+      "bytes": 1086,
+      "sha256": "219938921c9a67f2939521328c541bff75122445a72b8e5bbba9365d4b48808c"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-partial-a.review.json",
+      "bytes": 5046,
+      "sha256": "b47879b315920625141513a184ae4cd8cf35aaf18898234c2ddb1ab5fffa0dbc"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-partial-b.base64.txt",
+      "bytes": 1449,
+      "sha256": "6d6a44e5e79493b58b364875954c2dcfc4d17ccbfbd764b0159c08871cbe4199"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-partial-b.lpsbt",
+      "bytes": 1086,
+      "sha256": "369986448f4ab701acc2d13d537dffdda8075b31b88e727f73a38842fe99ca0f"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-partial-b.review.json",
+      "bytes": 5046,
+      "sha256": "3d84196f9951e489c229d75776d134863a9a18c5762940ffb89243028106212e"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-recovery-review.json",
+      "bytes": 7233,
+      "sha256": "dddf66e7831e93551c2d79a12537cf2b45fb01acec6a243490c9afe7303b1449"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-signed.base64.txt",
+      "bytes": 1593,
+      "sha256": "ffa3fc733835e0ebe686bb8ba503a7955dee133714356f05f106b257fc0c0149"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-signed.lpsbt",
+      "bytes": 1193,
+      "sha256": "ff927fbeee77d1f66913be413b9b5658fcdffd0d834d5666eebbd012620cb184"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-signed.review.json",
+      "bytes": 5320,
+      "sha256": "277a476e534b7cdb12aa9bd26635543bb56eb88c2604a41b83df70d6aa848fc0"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-unsigned.base64.txt",
+      "bytes": 1309,
+      "sha256": "37f1728292a1753a4f2bce9034808febb4b0118f9699b816e24e463ed4aeb95a"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-unsigned.lpsbt",
+      "bytes": 979,
+      "sha256": "70d6edaff196909722f4b40452df657093fd3b1dd2549a8229ec43a5077d4c9c"
+    },
+    {
+      "relative_path": "reorg-recovery-v2-unsigned.review.json",
+      "bytes": 4771,
+      "sha256": "42b9632112f21dd6ad6105d5748e69452aa196222b4135cda4b810c7873545ea"
+    },
+    {
+      "relative_path": "reorg-recovery-v2.rawtx.hex",
+      "bytes": 821,
+      "sha256": "8be53f397d7aaf9d316d6d38ff6418c48cbb061c9118a181f1ac5e858eeccc42"
+    }
+  ],
+  "public_copy_verification": {
+    "directory": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/recovery-wallet",
+    "matched_original_vector_files": 83,
+    "matched_activation_advisory_files": 6,
+    "all_indexed_files": 89,
+    "index_sha256": "e904430ec5aa6396cb56a958be5557d8c4d53ff84e13f8ba87c0fc286e546061",
+    "all_original_public_bytes_match": true
+  },
+  "limits": [
+    "Replays the explicit selections recorded by the local native run; does not establish their external trust origin",
+    "No node RPC, chain replay, live maturity, unspent query or full Merkle verification",
+    "Raw witness shapes and signature bytes were checked; owner ECDSA signatures and scripts were not executed again",
+    "Hybrid advisory signatures were actually verified using recorded trusted registry/context and height",
+    "NAZA source is SIMULATED; the original model was not executed",
+    "No spending, consensus or broadcast authority is conferred"
+  ]
+}

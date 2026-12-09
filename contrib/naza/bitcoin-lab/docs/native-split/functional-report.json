@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "scope": "actual isolated regtest history split",
+  "checks": {
+    "historical_prefix_and_inherited_utxo": true,
+    "preactivation_tagged_transaction_rejected": true,
+    "activation_clears_old_mempool": true,
+    "postactivation_untagged_rejected": true,
+    "bitcoin_signature_domain_injection_rejected": true,
+    "external_template_refused": true,
+    "original_bitcoin_parser_rejects_fork_envelope": true,
+    "fork_signature_stripping_rejected": true,
+    "native_fork_coinbase_and_inherited_spend": true,
+    "native_raw_wallet_segwit_v0": true,
+    "native_raw_wallet_taproot_keypath": true,
+    "psbt_domain_conversion_refused": true,
+    "wrong_ancestor_branch_rejected": true,
+    "wrong_anchor_configuration_cannot_activate": true,
+    "reorg_across_activation_revalidates_mempool": true,
+    "reindex_chainstate_preserves_valid_split": true,
+    "startup_tuple_changes_and_partial_config_rejected": true,
+    "all_assertions_passed": true
+  },
+  "success": true,
+  "manifest": {
+    "schema": "bitcoin-innovation-lab/history-split-manifest/v1",
+    "network": "regtest",
+    "parent_genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+    "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+    "activation_height": 104,
+    "anchor_hash": "71bc2f47a7af473fd075664c7418fbf09dace0e533a4c142907f696d57348567",
+    "nonce": "3131313131313131313131313131313131313131313131313131313131313131",
+    "rules": {
+      "version": 1,
+      "activation": "height-and-parent-anchor",
+      "transaction_wire_flag": 2,
+      "domain_in_base_serialization": true,
+      "signature_tag": "BitcoinInnovationLab/HistorySplit/Sig/v1",
+      "inherited_utxos": "unchanged",
+      "economics": "unchanged-parent-regtest",
+      "proof_of_work": "unchanged-parent-regtest",
+      "naza_authority": "advisory-only"
+    },
+    "chain_id": "653c9ce89f746520d169a223114b41a8607c0444e57d001c110f1878c0e26fca"
+  },
+  "activation": {
+    "height": 104,
+    "anchor": "71bc2f47a7af473fd075664c7418fbf09dace0e533a4c142907f696d57348567",
+    "chain_id": "653c9ce89f746520d169a223114b41a8607c0444e57d001c110f1878c0e26fca"
+  },
+  "baseline_binary": "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build/bin/bitcoind",
+  "shared_prefix": {
+    "height": 102,
+    "hash": "7d55977efd0e7c95343e843b95104a3d14673e44c8d23f6922eb072e415e7f24"
+  },
+  "inherited_utxo": {
+    "txid": "e45af49c1a8f5a53d79b31027bf8e43b1e88f583921ab3440fd568ef9225264d",
+    "vout": 0,
+    "value_btc": "50.00000000",
+    "script": "210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac"
+  },
+  "first_fork_block": "4bc366fb636929499fa308ed8537ccc87c9030be30a95294d56d481ccc328504",
+  "inherited_coin_spend": "28b3ee80be68d8ba0b055228ac56a371171dc7b8f4c2b19cfdf79506ac3cf215",
+  "wallet_spends": [
+    "e6c5f3b18240371653d1b0ca85e94c66eddbb7ff8213a122f8895d18aa9305eb",
+    "06476666def989534579972532e2ba0e8dba7f5113dacdfc49b984b1e162d971"
+  ],
+  "final_block_before_reorg": "1b7f6a92e33440dea5689d0459be8ca5019b2e0fb96d7b82bb182d422dbc419f",
+  "rejected_competing_parent": "01e36dc00770bbf81de78fda9b8f8045a35e1c865a3e6bc3439f72aae8b2cf12",
+  "final_height": 105,
+  "final_tip": "1b7f6a92e33440dea5689d0459be8ca5019b2e0fb96d7b82bb182d422dbc419f",
+  "limitations": [
+    "Private regtest only; no Bitcoin mainnet history imported",
+    "No external pool/IPC or domain PSBT support",
+    "No universal semantic replay guarantee for inherited signature-free scripts"
+  ],
+  "cleanup": {
+    "all_owned_nodes_stopped": true
+  }
+}

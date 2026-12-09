@@ -1,0 +1,58 @@
+{
+  "schema": "bitcoin-innovation-lab/packaged-psbt-examples/v1",
+  "success": true,
+  "purpose": "Execute the two documented inspection commands against the byte-exact public packaged copies",
+  "current_live_chain_queried": false,
+  "verification_height": 105,
+  "height_is_recorded_demo_height": true,
+  "results": [
+    {
+      "command": [
+        "python3",
+        "psbt_review.py",
+        "--input",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/funded-taproot-v2.lpsbt",
+        "--encoding",
+        "binary",
+        "--manifest",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/manifest.json",
+        "--expected-manifest-digest",
+        "34fe6968dce1d2cdb7d072a4db5577cf4fcb9d733e038ddb2d99726f802aa7de",
+        "--human"
+      ],
+      "exit_code": 0,
+      "output_log": "example-inspection.log",
+      "output_sha256": "c7a47181b0fefc9cb5879408d55b8f1253dfa046cb6ac915d62edf14676dc6a2"
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python",
+        "psbt_advisory.py",
+        "verify",
+        "--input",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/signed-taproot-v2.lpsbt",
+        "--encoding",
+        "binary",
+        "--manifest",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/manifest.json",
+        "--expected-manifest-digest",
+        "34fe6968dce1d2cdb7d072a4db5577cf4fcb9d733e038ddb2d99726f802aa7de",
+        "--certificate",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/intent-advisory/certificate.json",
+        "--record",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/intent-advisory/record.json",
+        "--registry",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/intent-advisory/registry.json",
+        "--context",
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/examples/psbt-wallet/intent-advisory/context.json",
+        "--trusted-registry-digest",
+        "6ac9e22164a8bc41e9fe885bedce9b133479b2d6a01e7fab74ab7993783c016c",
+        "--height",
+        "105"
+      ],
+      "exit_code": 0,
+      "output_log": "example-binding-verification.log",
+      "output_sha256": "bfff004b9e2c78190010b1762daf4bb86a6baa9f0b20c42677aa36205c348557"
+    }
+  ]
+}

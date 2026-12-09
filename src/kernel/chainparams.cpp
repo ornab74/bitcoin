@@ -589,6 +589,7 @@ class CRegTestParams : public CChainParams
 public:
     explicit CRegTestParams(const RegTestOptions& opts)
     {
+        consensus.lab_split = opts.lab_split;
         m_chain_type = ChainType::REGTEST;
         consensus.signet_blocks = false;
         consensus.signet_challenge.clear();
@@ -617,11 +618,12 @@ public:
         consensus.nMinimumChainWork = uint256{};
         consensus.defaultAssumeValid = uint256{};
 
-        pchMessageStart[0] = 0xfa;
-        pchMessageStart[1] = 0xbf;
-        pchMessageStart[2] = 0xb5;
-        pchMessageStart[3] = 0xda;
-        nDefaultPort = 18444;
+        // Private Innovation Lab baseline and split modes share this transport identity.
+        pchMessageStart[0] = 0xb7;
+        pchMessageStart[1] = 0xc3;
+        pchMessageStart[2] = 0x1d;
+        pchMessageStart[3] = 0xe4;
+        nDefaultPort = 28444;
         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
         m_assumed_blockchain_size = 0;
         m_assumed_chain_state_size = 0;

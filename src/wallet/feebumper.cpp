@@ -179,9 +179,37 @@ Result CreateRateBumpTransaction(CWallet& wallet, const Txid& txid, const CCoinC
     const CWalletTx& wtx = it->second;
     const CTransactionRef& tx = wtx.GetTx();
 
+    // A fee bump may never erase or introduce a chain domain. Private callers
+    // supply C from an independently configured, currently eligible context.
+    if (tx->split_domain != new_coin_control.m_split_domain) {
+        errors.emplace_back(Untranslated("Original transaction domain differs from the requested fee replacement context"));
+        return Result::INVALID_PARAMETER;
+    }
+    const bool lab_split = !tx->split_domain.IsNull();
+    if (lab_split) {
+        if (!coin_control.m_feerate || !original_change_index) {
+            errors.emplace_back(Untranslated("Lab split fee replacement requires explicit fee_rate and original_change_index"));
+            return Result::INVALID_PARAMETER;
+        }
+        if (!outputs.empty() || coin_control.HasSelected() || coin_control.m_signal_bip125_rbf == false) {
+            errors.emplace_back(Untranslated("Lab split fee replacement forbids output overrides, extra preset inputs and sequence changes"));
+            return Result::INVALID_PARAMETER;
+        }
+        if (!wallet.chain().isInMempool(txid)) {
+            errors.emplace_back(Untranslated("Original lab split transaction is not in the mempool"));
+            return Result::WALLET_ERROR;
+        }
+        new_coin_control.m_version = tx->version;
+        new_coin_control.m_locktime = tx->nLockTime;
+    }
+
     // Make sure that original_change_index is valid
     if (original_change_index.has_value() && original_change_index.value() >= tx->vout.size()) {
         errors.emplace_back(Untranslated("Change position is out of range"));
+        return Result::INVALID_PARAMETER;
+    }
+    if (lab_split && !wallet.IsMine(tx->vout[*original_change_index])) {
+        errors.emplace_back(Untranslated("Designated lab split change output does not belong to this wallet"));
         return Result::INVALID_PARAMETER;
     }
 
@@ -201,6 +229,7 @@ Result CreateRateBumpTransaction(CWallet& wallet, const Txid& txid, const CCoinC
             return Result::MISC_ERROR;
         }
         PreselectedInput& preset_txin = new_coin_control.Select(txin.prevout);
+        if (lab_split) preset_txin.SetSequence(txin.nSequence);
         if (!wallet.IsMine(txin.prevout)) {
             preset_txin.SetTxOut(coin.out);
         }
@@ -274,7 +303,7 @@ Result CreateRateBumpTransaction(CWallet& wallet, const Txid& txid, const CCoinC
 
         // Add change as recipient with SFFO flag enabled, so fees are deduced from it.
         // If the output differs from the original tx output (because the user customized it) a new change output will be created.
-        recipients.emplace_back(CRecipient{new_coin_control.destChange, new_outputs_value, /*fSubtractFeeFromAmount=*/true});
+        recipients.emplace_back(CRecipient{new_coin_control.destChange, lab_split ? input_value : new_outputs_value, /*fSubtractFeeFromAmount=*/true});
         new_coin_control.destChange = CNoDestination();
     }
 
@@ -308,18 +337,54 @@ Result CreateRateBumpTransaction(CWallet& wallet, const Txid& txid, const CCoinC
     for (const auto& inputs : tx->vin) {
         new_coin_control.Select(COutPoint(inputs.prevout));
     }
-    new_coin_control.m_allow_other_inputs = true;
+    new_coin_control.m_allow_other_inputs = !lab_split;
 
     // We cannot source new unconfirmed inputs(bip125 rule 2)
     new_coin_control.m_min_depth = 1;
 
-    auto res = CreateTransaction(wallet, recipients, /*change_pos=*/std::nullopt, new_coin_control, false);
+    auto res = CreateTransaction(wallet, recipients, lab_split ? original_change_index : std::nullopt, new_coin_control, false);
     if (!res) {
-        errors.emplace_back(Untranslated("Unable to create transaction.") + Untranslated(" ") + util::ErrorString(res));
+        errors.emplace_back(Untranslated(lab_split ? "Unable to create lab split fee replacement from the designated change without adding inputs." : "Unable to create transaction.") + Untranslated(" ") + util::ErrorString(res));
         return Result::WALLET_ERROR;
     }
 
     const auto& txr = *res;
+    if (lab_split) {
+        const auto& replacement = *txr.tx;
+        bool same_intent = replacement.split_domain == tx->split_domain
+                           && replacement.version == tx->version
+                           && replacement.nLockTime == tx->nLockTime
+                           && replacement.vin.size() == tx->vin.size()
+                           && txr.fee > old_fee;
+        for (size_t i = 0; same_intent && i < tx->vin.size(); ++i) {
+            same_intent = replacement.vin[i].prevout == tx->vin[i].prevout
+                          && replacement.vin[i].nSequence == tx->vin[i].nSequence
+                          && replacement.vin[i].scriptSig.empty()
+                          && replacement.vin[i].scriptWitness.IsNull();
+        }
+        const size_t change = *original_change_index;
+        if (replacement.vout.size() == tx->vout.size()) {
+            for (size_t i = 0; same_intent && i < tx->vout.size(); ++i) {
+                same_intent = i == change
+                    ? replacement.vout[i].scriptPubKey == tx->vout[i].scriptPubKey && replacement.vout[i].nValue < tx->vout[i].nValue
+                    : replacement.vout[i] == tx->vout[i];
+            }
+        } else if (replacement.vout.size() + 1 == tx->vout.size()) {
+            for (size_t i = 0; same_intent && i < tx->vout.size(); ++i) {
+                if (i != change) same_intent = replacement.vout[i < change ? i : i - 1] == tx->vout[i];
+            }
+        } else {
+            same_intent = false;
+        }
+        if (!same_intent) {
+            errors.emplace_back(Untranslated("Lab split fee replacement would change data outside the designated change output"));
+            return Result::WALLET_ERROR;
+        }
+        if (!wallet.chain().isInMempool(txid)) {
+            errors.emplace_back(Untranslated("Original lab split transaction is no longer in the mempool"));
+            return Result::WALLET_ERROR;
+        }
+    }
     // Write back new fee if successful
     new_fee = txr.fee;
 

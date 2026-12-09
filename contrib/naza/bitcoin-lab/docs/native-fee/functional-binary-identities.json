@@ -1,0 +1,17 @@
+[
+  {
+    "name": "bitcoind",
+    "bytes": 19121448,
+    "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a"
+  },
+  {
+    "name": "bitcoin-cli",
+    "bytes": 1406000,
+    "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+  },
+  {
+    "name": "bitcoin-util",
+    "bytes": 5913368,
+    "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c"
+  }
+]

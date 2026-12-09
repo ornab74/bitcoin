@@ -641,6 +641,7 @@ def LegacySignatureMsg(script, txTo, inIdx, hashtype):
     if inIdx >= len(txTo.vin):
         return (None, "inIdx %d out of range (%d)" % (inIdx, len(txTo.vin)))
     txtmp = CTransaction(txTo)
+    txtmp.split_domain = 0  # The upstream legacy preimage excludes the envelope.
 
     for txin in txtmp.vin:
         txin.scriptSig = b''
@@ -678,7 +679,13 @@ def LegacySignatureMsg(script, txTo, inIdx, hashtype):
 
     return (s, None)
 
-def LegacySignatureHash(*args, **kwargs):
+def LabSplitSignatureHash(tx, version, base_hash):
+    if not tx.split_domain:
+        return base_hash
+    return TaggedHash("BitcoinInnovationLab/HistorySplit/Sig/v1", tx.split_domain.to_bytes(32, "little") + bytes([version]) + base_hash)
+
+
+def LegacySignatureHash(script, txTo, inIdx, hashtype):
     """Consensus-correct SignatureHash
 
     Returns (hash, err) to precisely match the consensus-critical behavior of
@@ -686,11 +693,8 @@ def LegacySignatureHash(*args, **kwargs):
     """
 
     HASH_ONE = b'\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
-    msg, err = LegacySignatureMsg(*args, **kwargs)
-    if msg is None:
-        return (HASH_ONE, err)
-    else:
-        return (hash256(msg), err)
+    msg, err = LegacySignatureMsg(script, txTo, inIdx, hashtype)
+    return (LabSplitSignatureHash(txTo, 0, HASH_ONE if msg is None else hash256(msg)), err)
 
 def sign_input_legacy(tx, input_index, input_scriptpubkey, privkey, sighash_type=SIGHASH_ALL):
     """Add legacy ECDSA signature for a given transaction input. Note that the signature
@@ -754,8 +758,8 @@ def SegwitV0SignatureMsg(script, txTo, inIdx, hashtype, amount):
     ss += hashtype.to_bytes(4, "little")
     return ss
 
-def SegwitV0SignatureHash(*args, **kwargs):
-    return hash256(SegwitV0SignatureMsg(*args, **kwargs))
+def SegwitV0SignatureHash(script, txTo, inIdx, hashtype, amount):
+    return LabSplitSignatureHash(txTo, 1, hash256(SegwitV0SignatureMsg(script, txTo, inIdx, hashtype, amount)))
 
 class TestFrameworkScript(unittest.TestCase):
     def test_bn2vch(self):
@@ -857,8 +861,9 @@ def TaprootSignatureMsg(txTo, spent_utxos, hash_type, input_index=0, *, scriptpa
     assert_equal(len(ss), 175 - (in_type == SIGHASH_ANYONECANPAY) * 49 - (out_type != SIGHASH_ALL and out_type != SIGHASH_SINGLE) * 32 + (annex is not None) * 32 + scriptpath * 37)
     return ss
 
-def TaprootSignatureHash(*args, **kwargs):
-    return TaggedHash("TapSighash", TaprootSignatureMsg(*args, **kwargs))
+def TaprootSignatureHash(txTo, spent_utxos, hash_type, input_index=0, **kwargs):
+    base = TaggedHash("TapSighash", TaprootSignatureMsg(txTo, spent_utxos, hash_type, input_index, **kwargs))
+    return LabSplitSignatureHash(txTo, 3 if kwargs.get("scriptpath", False) else 2, base)
 
 def taproot_tree_helper(scripts):
     if len(scripts) == 0:

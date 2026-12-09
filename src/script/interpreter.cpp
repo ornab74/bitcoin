@@ -1490,6 +1490,13 @@ static bool HandleMissingData(MissingDataBehavior mdb)
 }
 
 template<typename T>
+static uint256 LabSplitSignatureHash(const T& tx, SigVersion sigversion, const uint256& base_hash)
+{
+    if (tx.split_domain.IsNull()) return base_hash;
+    return (TaggedHash("BitcoinInnovationLab/HistorySplit/Sig/v1") << tx.split_domain << static_cast<uint8_t>(sigversion) << base_hash).GetSHA256();
+}
+
+template<typename T>
 bool SignatureHashSchnorr(uint256& hash_out, ScriptExecutionData& execdata, const T& tx_to, uint32_t in_pos, uint8_t hash_type, SigVersion sigversion, const PrecomputedTransactionData& cache, MissingDataBehavior mdb)
 {
     uint8_t ext_flag, key_version;
@@ -1575,7 +1582,7 @@ bool SignatureHashSchnorr(uint256& hash_out, ScriptExecutionData& execdata, cons
         ss << execdata.m_codeseparator_pos;
     }
 
-    hash_out = ss.GetSHA256();
+    hash_out = LabSplitSignatureHash(tx_to, sigversion, ss.GetSHA256());
     return true;
 }
 
@@ -1616,7 +1623,7 @@ uint256 SignatureHash(const CScript& scriptCode, const T& txTo, unsigned int nIn
         if ((nHashType & 0x1f) == SIGHASH_SINGLE) {
             if (nIn >= txTo.vout.size()) {
                 //  nOut out of range
-                return uint256::ONE;
+                return LabSplitSignatureHash(txTo, sigversion, uint256::ONE);
             }
         }
     }
@@ -1627,7 +1634,7 @@ uint256 SignatureHash(const CScript& scriptCode, const T& txTo, unsigned int nIn
     if (sighash_cache && sighash_cache->Load(nHashType, scriptCode, ss)) {
         // Add sighash type and hash.
         ss << nHashType;
-        return ss.GetHash();
+        return LabSplitSignatureHash(txTo, sigversion, ss.GetHash());
     }
 
     if (sigversion == SigVersion::WITNESS_V0) {
@@ -1683,7 +1690,7 @@ uint256 SignatureHash(const CScript& scriptCode, const T& txTo, unsigned int nIn
 
     // Add sighash type and hash.
     ss << nHashType;
-    return ss.GetHash();
+    return LabSplitSignatureHash(txTo, sigversion, ss.GetHash());
 }
 
 template <class T>

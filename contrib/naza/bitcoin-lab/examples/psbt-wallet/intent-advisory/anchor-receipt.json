@@ -1,0 +1,15 @@
+{
+  "schema": "bitcoin-innovation-lab/naza-private-psbt-intent-anchor/v1",
+  "chain_id": "f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd",
+  "certificate_sha256": "63656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6",
+  "unsigned_intent_digest": "de915850700b8cc0e489765e7f38113a145fdc292d43fd60cf1061aaae30f6b6",
+  "reviewed_transaction": "61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea",
+  "anchor_transaction": "63c8606736ef4dc9d7842bb629e1fff46130018e5fbe4d55baa96e9805aa0f6c",
+  "blockhash": "5e04ca809a76e75d6f7957b6225045d01b5f8c6300a4da27545b59cc38b00a0d",
+  "height": 105,
+  "script_pubkey": "6a244e5a415263656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6",
+  "txoutproof": "000000206cf6b3eb15cf99814ca75a8d27b572da0685aa2f1e2453e63e5bebd3506ba33203b1816def11b61635b33fe1fe1705df3a9f978236be74824a5d7c505c21b4fd6a1e196bffff7f20000000000600000003929cc35ef6cd3f6b5644a8fde6c247d2e0de3aaa6e02d1bb320b98768f3f5863574871c0ae4c1d92e378f7fa9c96fab93fb36778aa3b7a65bc2ca8ae42c993ed6c0faa05986ea9ba554dbe5f8e013061f4ffe129b62b84d7c94def366760c863012d",
+  "active_chain_verified_after_reindex": true,
+  "spending_authority": false,
+  "physical_claim_verified": false
+}

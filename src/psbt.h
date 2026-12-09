@@ -31,6 +31,21 @@ using common::PSBTError;
 
 // Magic bytes
 inline constexpr uint8_t PSBT_MAGIC_BYTES[5] = {'p', 's', 'b', 't', 0xff};
+// Private regtest signing container; deliberately rejected by ordinary PSBT tools.
+inline constexpr uint8_t LAB_PSBT_MAGIC_BYTES[5] = {'l', 'p', 's', 'b', 0xff};
+inline const std::vector<unsigned char> LAB_PSBT_IDENTIFIER{'B','i','t','c','o','i','n','I','n','n','o','v','a','t','i','o','n','L','a','b'};
+inline const std::vector<unsigned char> LAB_PSBT_CONTEXT_KEY{0xfc, 20, 'B','i','t','c','o','i','n','I','n','n','o','v','a','t','i','o','n','L','a','b', 1};
+
+struct LabSplitPSBTContext {
+    uint8_t version{1};
+    uint32_t activation_height{0};
+    uint256 anchor;
+    uint256 chain_id;
+
+    bool IsValid() const { return version == 1 && activation_height >= 1 && activation_height <= 2147483646U && !anchor.IsNull() && !chain_id.IsNull(); }
+    bool operator==(const LabSplitPSBTContext&) const = default;
+    SERIALIZE_METHODS(LabSplitPSBTContext, obj) { READWRITE(obj.version, obj.activation_height, obj.anchor, obj.chain_id); }
+};
 
 // Global types
 inline constexpr uint8_t PSBT_GLOBAL_UNSIGNED_TX = 0x00;
@@ -1250,6 +1265,9 @@ public:
     std::map<std::vector<unsigned char>, std::vector<unsigned char>> unknown;
     std::set<PSBTProprietary> m_proprietary;
 
+    // Required for private lpsb containers; never an optional advisory field.
+    std::optional<LabSplitPSBTContext> m_lab_split;
+
     uint32_t tx_version;
     std::optional<uint32_t> fallback_locktime;
 
@@ -1266,13 +1284,16 @@ public:
     std::optional<uint32_t> ComputeTimeLock() const;
     std::optional<CMutableTransaction> GetUnsignedTx() const;
     std::optional<Txid> GetUniqueID() const;
-    explicit PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version = 2);
+    bool CheckLabSplitConsistency() const;
+    explicit PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version = 2, std::optional<LabSplitPSBTContext> lab_split = std::nullopt);
 
     template <typename Stream>
     inline void Serialize(Stream& s) const {
 
-        // magic bytes
-        s << PSBT_MAGIC_BYTES;
+        if (!CheckLabSplitConsistency()) throw std::ios_base::failure("Invalid lab split PSBT context or UTXO data");
+        // magic bytes: a private container cannot be emitted as standard PSBT.
+        if (m_lab_split) s << LAB_PSBT_MAGIC_BYTES;
+        else s << PSBT_MAGIC_BYTES;
 
         if (GetVersion() < 2) {
             // unsigned tx flag
@@ -1320,6 +1341,11 @@ public:
             SerializeToVector(s, *m_version);
         }
 
+        if (m_lab_split) {
+            s << LAB_PSBT_CONTEXT_KEY;
+            SerializeToVector(s, *m_lab_split);
+        }
+
         // Write proprietary things
         for (const auto& entry : m_proprietary) {
             s << entry.key;
@@ -1351,7 +1377,8 @@ public:
         // Read the magic bytes
         uint8_t magic[5];
         s >> magic;
-        if (!std::equal(magic, magic + 5, PSBT_MAGIC_BYTES)) {
+        const bool private_format = std::equal(magic, magic + 5, LAB_PSBT_MAGIC_BYTES);
+        if (!private_format && !std::equal(magic, magic + 5, PSBT_MAGIC_BYTES)) {
             throw std::ios_base::failure("Invalid PSBT magic bytes");
         }
 
@@ -1398,7 +1425,27 @@ public:
                     ExpectedKeySize("Global Unsigned TX", key, 1);
                     // Set the stream to serialize with non-witness since this should always be non-witness
                     tx.emplace();
-                    UnserializeFromVector(s, TX_NO_WITNESS(*tx));
+                    std::vector<unsigned char> raw_unsigned;
+                    s >> raw_unsigned;
+                    bool decoded = false;
+                    if (private_format) {
+                        SpanReader domain_reader{raw_unsigned};
+                        domain_reader >> TX_NO_WITNESS(*tx);
+                        if (!domain_reader.empty() || tx->split_domain.IsNull()) throw std::ios_base::failure("Private PSBT requires an exact domain unsigned transaction");
+                        decoded = true;
+                    } else {
+                        try {
+                            SpanReader domain_reader{raw_unsigned};
+                            domain_reader >> TX_NO_WITNESS(*tx);
+                            decoded = domain_reader.empty();
+                        } catch (const std::ios_base::failure&) {}
+                        if (decoded && !tx->split_domain.IsNull()) throw std::ios_base::failure("Standard PSBT cannot carry a lab split domain");
+                    }
+                    if (!decoded) {
+                        SpanReader legacy_reader{raw_unsigned};
+                        legacy_reader >> TX_LEGACY_NO_WITNESS(*tx);
+                        if (!legacy_reader.empty()) throw std::ios_base::failure("Unexpected unsigned transaction trailing data");
+                    }
                     // Make sure that all scriptSigs and scriptWitnesses are empty
                     for (const CTxIn& txin : tx->vin) {
                         if (!txin.scriptSig.empty() || !txin.scriptWitness.IsNull()) {
@@ -1494,7 +1541,17 @@ public:
                     this_prop.key = key;
 
                     s >> this_prop.value;
-                    m_proprietary.insert(this_prop);
+                    if (this_prop.identifier == LAB_PSBT_IDENTIFIER) {
+                        if (!private_format) throw std::ios_base::failure("Standard PSBT cannot carry lab split context");
+                        if (key != LAB_PSBT_CONTEXT_KEY || this_prop.subtype != 1 || !skey.empty() || m_lab_split) throw std::ios_base::failure("Invalid lab split PSBT context key");
+                        if (this_prop.value.size() != 69) throw std::ios_base::failure("Invalid lab split PSBT context length");
+                        SpanReader value_reader{this_prop.value};
+                        m_lab_split.emplace();
+                        value_reader >> *m_lab_split;
+                        if (!value_reader.empty() || !m_lab_split->IsValid()) throw std::ios_base::failure("Invalid lab split PSBT context");
+                    } else {
+                        m_proprietary.insert(this_prop);
+                    }
                     break;
                 }
                 // Unknown stuff
@@ -1510,6 +1567,9 @@ public:
         if (!found_sep) {
             throw std::ios_base::failure("Separator is missing at the end of the global map");
         }
+
+        if (private_format != m_lab_split.has_value()) throw std::ios_base::failure("Private PSBT requires lab split context");
+        if (tx && tx->split_domain != (m_lab_split ? m_lab_split->chain_id : uint256{})) throw std::ios_base::failure("PSBT unsigned transaction domain differs from context");
 
         const uint32_t psbt_ver = GetVersion();
 
@@ -1611,6 +1671,7 @@ public:
         if (outputs.size() != output_count) {
             throw std::ios_base::failure("Outputs provided does not match the number of outputs in transaction.");
         }
+        if (!CheckLabSplitConsistency()) throw std::ios_base::failure("Invalid lab split PSBT context or UTXO data");
     }
 
     template <typename Stream>

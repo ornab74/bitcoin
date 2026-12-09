@@ -1,0 +1,31 @@
+{
+  "pipeline_commands_completed": [
+    "start",
+    "status",
+    "demo",
+    "status",
+    "stop"
+  ],
+  "pipeline_result": "All five CLI subprocesses returned exit 0 and valid JSON before the immediate shutdown-status polling step raised a transient RPC error.",
+  "demo_assertions": "labctl.demo returned after confirming recipient amount=1 and confirmations>=1, with zero peers checked before mutations.",
+  "final_status": {
+    "ok": true,
+    "running": false,
+    "chain": "regtest",
+    "rpc_endpoint": "127.0.0.1:28443"
+  },
+  "limitation": "The first harness kept per-command receipts in memory and did not save them before its shutdown-poll exception. Exact transaction receipt was not preserved by that harness.",
+  "node_log_evidence": [
+    "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 02d974ac34fd42dd4c2ec835bf21a5be02ac47bb28d24f0636fb760f2d4cf81d new Confirmed (block=60b0bdd8a7f505d3b2e38e439847bfc0a7e833557bb594235c85514ba23290a1, height=101, index=0)",
+    "2026-12-09T06:21:42Z [innovation_lab] CommitTransaction:",
+    "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 new, update Inactive (abandoned=0)",
+    "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 no-change InMempool",
+    "2026-12-09T06:21:42Z [innovation_recipient] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 new InMempool",
+    "2026-12-09T06:21:42Z UpdateTip: new best=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a height=102 version=0x20000000 log2_work=7.686501 tx=104 date='2026-12-09T06:22:00Z' progress=1.000000 cache=0.3MiB(104txo)",
+    "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 15bfc6356b4fc445d38a24f4b19f8015a0fcf54df82bc9b4fc98309b48e91d79 new Confirmed (block=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a, height=102, index=0)",
+    "2026-12-09T06:21:42Z [innovation_lab] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 update Confirmed (block=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a, height=102, index=1)",
+    "2026-12-09T06:21:42Z [innovation_recipient] AddToWallet 2c5a77629c8d8ac5ad8a626c62d9f24ebaa11e79810babe4e31c9fa94a5c0483 update Confirmed (block=070c971fcbca438a6f9fd26ba0c4e1141114657a79d21b240fc7c12a1b4c011a, height=102, index=1)",
+    "2026-12-09T06:21:42Z Shutdown in progress..."
+  ],
+  "controller_modified": false
+}

@@ -11,6 +11,7 @@
 #include <consensus/amount.h>
 #include <consensus/consensus.h>
 #include <consensus/merkle.h>
+#include <consensus/labsplit.h>
 #include <consensus/params.h>
 #include <consensus/tx_verify.h>
 #include <consensus/validation.h>
@@ -172,6 +173,9 @@ std::unique_ptr<CBlockTemplate> BlockAssembler::CreateNewBlock()
 
     // Create coinbase transaction.
     CMutableTransaction coinbaseTx;
+    if (LabSplitActive(chainparams.GetConsensus(), nHeight)) {
+        coinbaseTx.split_domain = chainparams.GetConsensus().lab_split->chain_id;
+    }
 
     // Construct coinbase transaction struct in parallel
     CoinbaseTx& coinbase_tx{pblocktemplate->m_coinbase_tx};

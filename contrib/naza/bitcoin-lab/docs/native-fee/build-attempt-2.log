@@ -1,0 +1,42 @@
+[  0%] Generating bitcoin-build-info.h
+[  1%] Built target univalue
+[  3%] Built target bitcoin_consensus
+[  4%] Built target secp256k1_precomputed
+[  5%] Built target crc32c
+[  9%] Built target bitcoin_crypto
+[ 12%] Built target minisketch
+[ 18%] Built target leveldb
+[ 18%] Built target bitcoin_ipc
+[ 18%] Built target bitcoin_cli
+[ 28%] Built target unitester
+[ 28%] Built target object
+[ 29%] Built target noverify_tests
+[ 29%] Built target tests
+[ 29%] Built target exhaustive_tests
+[ 29%] Built target secp256k1
+[ 32%] Built target test_util
+[ 32%] Built target generate_build_info
+[ 33%] Built target bitcoin_clientversion
+[ 39%] Built target bitcoin_util
+[ 44%] Built target bitcoin_wallet
+[ 52%] Built target bitcoin_common
+[ 52%] Built target bitcoin
+[ 53%] Built target bitcoin-wallet
+[ 53%] Built target bitcoin-cli
+[ 54%] Built target bitcoin-tx
+[ 54%] Built target bitcoin-util
+[ 71%] Built target bitcoin_node
+[ 72%] Built target bitcoind
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/psbt_wallet_tests.cpp.o
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/ismine_tests.cpp.o
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/feebumper_tests.cpp.o
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/scriptpubkeyman_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/spend_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_crypto_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_rpc_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_transaction_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/walletdb_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/walletload_tests.cpp.o
+[ 75%] Linking CXX executable ../../bin/test_bitcoin
+[100%] Built target test_bitcoin

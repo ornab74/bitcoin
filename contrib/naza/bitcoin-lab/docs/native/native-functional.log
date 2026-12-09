@@ -1,0 +1,19 @@
+Temporary test directory at /workspace/scratch/3f81bcc178de/native-test-tmp/test_runner_₿_🏃_20261209_012338
+Test results will be written to /workspace/scratch/3f81bcc178de/native-functional-results.csv
+1/4 - feature_loadblock.py passed, Duration: 1 s
+2/4 - tool_utils.py passed, Duration: 3 s
+3/4 - tool_utxo_to_sqlite.py passed, Duration: 3 s
+4/4 - p2p_v2_transport.py passed, Duration: 6 s
+Remaining jobs: [p2p_v2_transport.py, tool_utxo_to_sqlite.py]
+Remaining jobs: [p2p_v2_transport.py]
+
+TEST                   | STATUS    | DURATION
+
+feature_loadblock.py   | ✓ Passed  | 1 s
+p2p_v2_transport.py    | ✓ Passed  | 6 s
+tool_utils.py          | ✓ Passed  | 3 s
+tool_utxo_to_sqlite.py | ✓ Passed  | 3 s
+
+ALL                    | ✓ Passed  | 13 s (accumulated) 
+Runtime: 8 s
+

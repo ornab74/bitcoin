@@ -1,0 +1,59 @@
+{
+  "schema": "bitcoin-innovation-lab/recovery-source-lock/v1",
+  "native_stage": "fee",
+  "native_parent": {
+    "path": "fee.lock.json",
+    "sha256": "529004096313141fa9a9bee505c26e5dcfef545472e268a81a8cd97ffc6ace1f"
+  },
+  "native_patch_added": false,
+  "files": [
+    {
+      "path": "feectl.py",
+      "sha256": "f9d16aeeaebe37d4595893ca09d2babad9b4dd539f1355a52022c351ddded661"
+    },
+    {
+      "path": "forkctl.py",
+      "sha256": "9011301ad095584bc9a44a6d4e96a757c3fd85a67c2a3590620e6b5afd3b35e1"
+    },
+    {
+      "path": "integration/feature_labsplit_recovery.py",
+      "sha256": "b9c59eb2e19e1356528b669a757fd67b23039ed42513aafe957f4c1ee848ab66"
+    },
+    {
+      "path": "naza_adapter.py",
+      "sha256": "102d849877db2fa4065db33b020d1dd34d05700d16cba3abb2d7db860924f5b5"
+    },
+    {
+      "path": "naza_attest.py",
+      "sha256": "fbaf23bd5f0020c473910180ff87c766375dfc6bc21a2950d3422d9803b0f018"
+    },
+    {
+      "path": "psbt_advisory.py",
+      "sha256": "110d9e9ba18f3d4551b799f1ba24434f5abfd7053a3f97a7ac890f32b0cba05a"
+    },
+    {
+      "path": "psbt_review.py",
+      "sha256": "197e1d655cea92b0318a02fe815c6f46c2874a545c04a332aeb6c4a2e2e26c3f"
+    },
+    {
+      "path": "psbtctl.py",
+      "sha256": "2b82fc87d56425afdfba71d85c27c705d72ea271994bef19d37c24612d89d1ff"
+    },
+    {
+      "path": "recovery_policy.py",
+      "sha256": "7b779d88ffc57fa8c616e5d53c962318b6e413ab534a20b63cf1eb1a0f9dc3f9"
+    },
+    {
+      "path": "recoveryctl.py",
+      "sha256": "e5ef952080e5721de1305560076d7724637bdc0f584ba436f35f0efb48c0f399"
+    },
+    {
+      "path": "split_manifest.py",
+      "sha256": "a46f09ea8060bc05289aae5a551e31fc30e69f312efb16def2b96b1f2367b6f6"
+    },
+    {
+      "path": "splitctl.py",
+      "sha256": "d5bdaa6126fa08be0c0b46abccce7f42595d4be9c3c6b8857a12e58e7e902284"
+    }
+  ]
+}

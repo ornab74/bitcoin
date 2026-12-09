@@ -7,8 +7,8 @@
     "limit": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
   },
   "net": {
-    "default_port": 18444,
-    "magic": "fabfb5da",
+    "default_port": 28444,
+    "magic": "b7c31de4",
     "dns_seeds": [
       "dummySeed.invalid."
     ]

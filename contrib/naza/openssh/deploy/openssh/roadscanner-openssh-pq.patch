@@ -1,0 +1,1639 @@
+diff --git a/README.md b/README.md
+index c7c0805..fc8938d 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,22 @@
+-# Portable OpenSSH
++# Roadscanner PQ OpenSSH — development fork
++
++This downstream fork starts from Portable OpenSSH 10.6p2 and changes the
++compiled client/server defaults to hybrid post-quantum key exchange and
++AES-256-GCM. It includes an explicit direct-connection policy helper, focused
++verification, and a staged deployment guide. It does not introduce a new
++cryptographic primitive or establish that any deployed server is secure.
++
++Start with [the downstream guide](contrib/roadscanner-pq/README.md),
++[validation results](contrib/roadscanner-pq/VALIDATION.md), and
++[upstream provenance](contrib/roadscanner-pq/UPSTREAM.json).
++
++The proposed [encrypted job booklet layer](contrib/roadscanner-pq/booklets-design.md)
++is a separate design document and is not implemented in this revision.
++
++## Upstream Portable OpenSSH documentation
++
++The original project documentation follows. Upstream badges describe their
++respective projects/workflows and are not independent verification of this fork.
+ 
+ [![C/C++ CI](../../actions/workflows/c-cpp.yml/badge.svg)](../../actions/workflows/c-cpp.yml)
+ [![VM CI](../../actions/workflows/vm.yml/badge.svg)](../../actions/workflows/vm.yml)
+diff --git a/contrib/roadscanner-pq/.gitignore b/contrib/roadscanner-pq/.gitignore
+new file mode 100644
+index 0000000..7a60b85
+--- /dev/null
++++ b/contrib/roadscanner-pq/.gitignore
+@@ -0,0 +1,2 @@
++__pycache__/
++*.pyc
+diff --git a/contrib/roadscanner-pq/LICENCE b/contrib/roadscanner-pq/LICENCE
+new file mode 100644
+index 0000000..6eb2a6f
+--- /dev/null
++++ b/contrib/roadscanner-pq/LICENCE
+@@ -0,0 +1,17 @@
++The newly authored Roadscanner PQ helper, its tests and documentation are
++provided under the ISC license below. Existing OpenSSH source retains the
++licenses in the top-level LICENCE and individual files.
++
++Copyright (c) 2026 Roadscanner PQ contributors
++
++Permission to use, copy, modify, and/or distribute this software for any
++purpose with or without fee is hereby granted, provided that the above
++copyright notice and this permission notice appear in all copies.
++
++THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
++WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
++MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
++ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
++WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
++ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
++OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+diff --git a/contrib/roadscanner-pq/README.md b/contrib/roadscanner-pq/README.md
+new file mode 100644
+index 0000000..4f455f3
+--- /dev/null
++++ b/contrib/roadscanner-pq/README.md
+@@ -0,0 +1,240 @@
++# Roadscanner PQ OpenSSH — development fork
++
++This is a downstream policy fork of Portable OpenSSH **10.6p2**, based on
++upstream commit `d449e662b6b8b8cb20e852d8084c269af1c5e8f1` and release tag
++`V_10_6_P2`. The first development revision is `0.1.0-dev`.
++
++The fork narrows the compiled client/server defaults to hybrid post-quantum
++key exchange and AES-256-GCM. It also includes a direct-connection helper that
++enforces these requirements explicitly and checks a fresh connection. Upstream
++cryptographic implementations, key formats, privilege separation and protocol
++framing remain the basis of the transport. This is a development integration,
++not a newly invented cipher, independent security audit or certification.
++
++## What is implemented
++
++| Component | Behavior |
++| --- | --- |
++| Compiled KEX defaults | `mlkem768x25519-sha256`, then the two upstream SNTRUP761/X25519 spellings; no classical-only default |
++| Compiled bulk cipher defaults | `aes256-gcm@openssh.com` only |
++| Python helper | Selects the supported subset of the three approved KEX names and fails if none is available |
++| Server identity | Requires an explicitly supplied known-hosts file and strict verification; does not enroll keys automatically |
++| Fresh connections | Disables connection multiplexing, so an old session cannot satisfy the new policy |
++| Ancillary channels | Disables compression, agent/X11 forwarding, inherited port forwards and local commands |
++| User authentication | Uses an explicit identity and public-key authentication; a matching key in the local agent can be used without forwarding the agent |
++| Stronger authentication mode | `--require-pq-signatures` restricts host/user signatures to `ssh-mldsa44-ed25519`; the server must require public-key authentication |
++| Diagnostics | `info` is local-only; `check` requests only `true` remotely and emits a bounded, sanitized summary |
++
++**Compiled defaults can still be overridden by OpenSSH configuration.** The
++helper supplies explicit allowlists on the command line. The server rollout
++must also inspect effective settings; merely installing a forked binary does
++not establish the deployed policy. `ssh -Q` reports implementation support,
++not the selected algorithms or default policy.
++
++## Build without replacing the operating system's SSH
++
++Read upstream `INSTALL` and retain the licenses in `LICENCE` and individual
++source files. Use a supported toolchain, OpenSSL and zlib development packages.
++The release source includes `configure`; a development checkout may require
++`autoreconf` as described in the upstream portable documentation.
++
++Build in an isolated directory, choosing a dedicated absolute prefix:
++
++```bash
++mkdir build-qrs
++cd build-qrs
++../configure --prefix="$PWD/stage" --sysconfdir="$PWD/stage/etc"
++make -j2
++./ssh -V
++./ssh -F /dev/null -G example.invalid
++```
++
++These commands compile locally and inspect configuration. They do not install
++the binaries or start a daemon. The example prefix is for development only;
++production builds must select platform-appropriate authentication, sandboxing,
++PAM and packaging options. Retain supported distribution security updates until
++a reviewed downstream maintenance/release process replaces them.
++
++The helper uses the `ssh` executable on `PATH`. To test the fork, put the
++absolute **build directory** first on `PATH` for that invocation. Keep the
++helper and executable in operator-controlled directories. For example, from
++the source root after the build above:
++
++```bash
++PATH="$PWD/build-qrs:$PATH" python3 contrib/roadscanner-pq/pq_ssh.py info
++```
++
++See `VALIDATION.md` for checks actually performed on this revision. Do not
++interpret the build or unit tests as a production deployment test.
++
++## Enroll identity before connecting
++
++Create a dedicated known-hosts file containing the intended server's public
++host key, obtained or independently verified through a trusted administrative
++channel. For a nonstandard port use the usual `[host]:port` known-hosts form.
++Use the exact hostname/IP that will be passed to the helper. `ssh-keyscan`
++output alone does not authenticate a key. A changed host key is an investigation
++or controlled rotation event; the helper deliberately does not accept it.
++
++Keep the client private key local. Do not paste it into a chat, log, model
++prompt or source repository. The helper checks file existence, then delegates
++key handling to OpenSSH. Its `--identity` option can identify a key available
++through the local agent; it does not forward that agent to the server.
++
++The first helper version supports a **direct terminal OpenSSH connection**.
++It uses an empty SSH configuration file and explicit options, so it does not
++inherit aliases, `ProxyJump`, `ProxyCommand`, `Match exec`, environment sending,
++or `RemoteCommand` from user/system configuration. It is not a transparent
++replacement for VS Code, SCP/SFTP or an existing bastion/MFA workflow. Do not
++disable an organization's MFA or bastion requirements to use this helper;
++adapt and review the policy for those paths separately.
++
++## Check and connect
++
++First inspect local capabilities without contacting a server:
++
++```bash
++python3 contrib/roadscanner-pq/pq_ssh.py info
++```
++
++Replace the uppercase placeholders below with your own server and account.
++The known-hosts and identity files must already exist and be nonempty.
++
++```bash
++python3 contrib/roadscanner-pq/pq_ssh.py check \
++  --host YOUR_DROPLET_HOST \
++  --user YOUR_ADMIN_USER \
++  --identity ~/.ssh/id_ed25519 \
++  --known-hosts ~/.ssh/roadscanner_known_hosts
++```
++
++`check` makes one new authenticated connection, requests the remote command
++`true`, and returns nonzero unless the intended transport and authentication
++are confirmed. It does not upload application data or change server settings.
++Normal SSH authentication/account logs may be written by the server.
++
++The diagnostic uses batch authentication. For a passphrase-protected key,
++unlock the selected key in your **local** agent first, using your normal
++key-management procedure. An authentication failure is distinct from a lack
++of PQ support; it must not trigger a weaker fallback.
++
++Open an interactive session with the same policy:
++
++```bash
++python3 contrib/roadscanner-pq/pq_ssh.py connect \
++  --host YOUR_DROPLET_HOST \
++  --user YOUR_ADMIN_USER \
++  --identity ~/.ssh/id_ed25519 \
++  --known-hosts ~/.ssh/roadscanner_known_hosts
++```
++
++Use a selected fork build by prefixing either invocation with
++`PATH="/absolute/path/to/build-qrs:$PATH"`. The helper uses capability detection
++instead of trusting the version string. It can also enforce PQ KEX on a
++compatible stock OpenSSH installation.
++
++### Require PQ authentication as well
++
++Post-quantum KEX and post-quantum signatures have different jobs. OpenSSH 10.6
++enabled the hybrid signature name `ssh-mldsa44-ed25519`; portable 10.6p2 also
++fixed acceptance of that algorithm for CA signatures. Earlier experimental
++keys using the vendor-suffixed name require migration under upstream guidance.
++
++Provision and independently verify the corresponding **host key** and
++**authorized user key** first. Then use `--require-pq-signatures` on both the
++`check` and `connect` commands with the corresponding identity file. The
++helper refuses unsupported local signatures and permits no classical
++signature fallback in this mode. The server must enforce actual public-key
++authentication; passwordless/unauthenticated accounts are not an acceptable
++deployment. The `check` result explicitly requires public-key authentication.
++
++Interactive `connect` delegates authentication to native OpenSSH, including
++the protocol's initial `none` probe. Consequently the server must reject
++unauthenticated logins and require public-key authentication; the algorithm
++allowlist alone is not proof that a user signature was requested. Use `check`
++to verify the actual public-key-authenticated connection before rollout.
++
++The base mode deliberately does not claim PQ authentication when it uses an
++Ed25519/RSA host or user key. It provides required hybrid PQ key exchange and
++AES-256-GCM with the existing verified identity policy.
++
++## Stage a server policy safely
++
++The included `sshd-pq.conf.example` is a template. It is **not installed** by
++this project and is not a complete replacement for a distribution's
++configuration. Preserve the machine's authentication, user restrictions,
++logging and sandboxing controls.
++
++1. Inventory every administrative client, automation job, bastion and recovery
++   path. Record the deployed binary versions and supported names. Use currently
++   supported vendor packages where possible.
++2. Establish a trusted recovery path and keep the current administrator
++   session open while testing. DigitalOcean's Droplet Console itself uses SSH;
++   its separate Recovery Console uses VNC. Test recovery and console
++   compatibility rather than assuming the browser console supports PQ.
++3. Stage the example using the actual daemon configuration's include mechanism.
++   OpenSSH generally uses the first value obtained, so do not assume that a
++   later file named `99-...` overrides an earlier setting. KEX and cipher
++   controls must be in global context, not an arbitrary `Match` block.
++4. Validate the actual server binary and effective configuration:
++
++   ```bash
++   sudo /usr/sbin/sshd -V
++   sudo /usr/sbin/sshd -t
++   sudo /usr/sbin/sshd -T
++   ```
++
++   Adjust the binary/configuration path when using a staged fork. Where
++   authentication `Match` rules apply, also use `-T -C` with the real connection
++   parameters. Inspect KEX, ciphers, authentication and key paths. `-t` and `-T`
++   are validation modes; neither starts a server.
++5. Reload the **correct distribution service** only after validation succeeds
++   and recovery is available. Verify a second fresh connection with `check`
++   before ending the original session. If verification fails, restore the
++   staged configuration through the retained session and validate again.
++6. Roll out server-wide rejection of classical-only clients after all required
++   clients pass. The helper can enforce PQ for an individual connection before
++   that wider server change.
++
++The strongest signature mode additionally requires host/user-key enrollment,
++revocation and recovery. A configuration string cannot create those keys.
++
++## Security boundaries
++
++- SSH already encrypts ordinary sessions. A classical-only KEX creates a
++  recorded-traffic/future-quantum-decryption concern; its presence alone does
++  not diagnose the cause of an observed disclosure.
++- A process that decrypts or executes data can access its plaintext. This fork
++  does not hide that plaintext from a compromised client, guest operating
++  system, application process or cloud execution environment.
++- Changing a Droplet's SSH does not change cloud-panel/API, database, browser,
++  model-provider, Cloudflare Tunnel or backup connections.
++- Diagnostic text is informative. Native OpenSSH enforcement and verified
++  server identity establish the transport policy; a log is not remote
++  attestation. A passing check does not certify an endpoint as uncompromised.
++- Neither a larger ML-KEM parameter number, palette mapping, repeated
++  encryption, nor generated noise is evidence of stronger overall security.
++
++## Roadscanner integration evidence
++
++The source review used Roadscanner commit
++`92d474a3e756c12afb09f8ccd282bdc96717b6b5`. Its `cloudflare/security.mjs`
++already implements report encryption with ML-KEM-768, AES-256-GCM and
++ML-DSA-87. Its Cloudflare Tunnel installer also requests PQ QUIC. These are
++separate from administrative SSH; the inspected repository had no SSH
++algorithm-enforcement policy. This is source evidence, not an observation of
++the deployed Droplet.
++
++The proposed application-layer extension is specified separately in
++`booklets-design.md`. It is not enabled in this transport fork.
++
++## Primary references
++
++- [Portable OpenSSH upstream and build guidance](https://www.openssh.org/portable.html)
++- [OpenSSH 10.6 release](https://www.openssh.org/txt/release-10.6)
++- [OpenSSH 10.6p2 release](https://www.openssh.org/txt/release-10.6p2)
++- [Post-quantum key exchange overview](https://www.openssh.org/pq.html) — the signature FAQ is older than the 10.6 release notes.
++- [Client configuration](https://man.openbsd.org/ssh_config)
++- [Daemon configuration](https://man.openbsd.org/sshd_config)
++- [Daemon validation flags](https://man.openbsd.org/sshd)
++- [DigitalOcean console boundaries](https://docs.digitalocean.com/products/droplets/how-to/connect-with-console/)
+diff --git a/contrib/roadscanner-pq/UPSTREAM.json b/contrib/roadscanner-pq/UPSTREAM.json
+new file mode 100644
+index 0000000..6cc6114
+--- /dev/null
++++ b/contrib/roadscanner-pq/UPSTREAM.json
+@@ -0,0 +1,19 @@
++{
++  "project": "Roadscanner PQ OpenSSH",
++  "downstream_version": "0.1.0-dev",
++  "upstream_repository": "https://github.com/openssh/openssh-portable.git",
++  "upstream_release": "10.6p2",
++  "downstream_banner": "OpenSSH_10.6p2-qrs0.1",
++  "upstream_tag": "V_10_6_P2",
++  "upstream_tag_object": "e9c0339ed598bd96aa814be2c776b6c3c2357ab4",
++  "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
++  "source_review_date": "2026-12-08",
++  "upstream_tag_verification": "GitHub API reported verified=true, reason=valid; no claim of independent out-of-band signer enrollment",
++  "cryptographic_primitive_changes": false,
++  "changes": [
++    "Narrow compiled KEX and cipher defaults",
++    "Add explicit direct-connection policy helper and checks",
++    "Document controlled deployment and an unimplemented booklet design"
++  ],
++  "deployment_status": "not_deployed"
++}
+diff --git a/contrib/roadscanner-pq/VALIDATION.md b/contrib/roadscanner-pq/VALIDATION.md
+new file mode 100644
+index 0000000..760256a
+--- /dev/null
++++ b/contrib/roadscanner-pq/VALIDATION.md
+@@ -0,0 +1,89 @@
++# Validation record — 0.1.0-dev
++
++Checked on **December 8, 2026 (America/New_York)**. The actual build and tests
++ran in an isolated Linux workspace. No DigitalOcean host was accessed or
++changed, no system SSH installation was replaced, and no production keys or
++payloads were used.
++
++## Source and build
++
++- Upstream: Portable OpenSSH `V_10_6_P2`, commit
++  `d449e662b6b8b8cb20e852d8084c269af1c5e8f1`.
++- Downstream banner: `OpenSSH_10.6p2-qrs0.1`.
++- Linked OpenSSL: `OpenSSL 3.5.10 1 Dec 2026`.
++- Complete `make -j2` build: **passed**.
++- Upstream cryptographic primitives, protocol framing, key formats,
++  authentication code and random-number generation: **not modified**.
++- Source changes to compiled behavior: KEX/cipher default lists and the
++  downstream version suffix. Helper/scripts/docs are additive.
++
++The build used the release's generated configure script and a dedicated
++workspace prefix. It was not installed. The platform's default configure
++choices are development evidence, not a reviewed production packaging profile.
++
++## Results
++
++| Check | Result | What it establishes |
++| --- | --- | --- |
++| Compiled client defaults | Passed | Empty-config client offers only the three approved hybrid KEX names and AES-256-GCM |
++| Compiled server defaults | Passed | Empty-config server has the same transport defaults |
++| Compiled capability queries | Passed | Required KEX/cipher names exist in the build |
++| Upstream in-memory KEX/rekey suite | **332 tests passed** | Upstream exchange/rekey regression compatibility in this build |
++| Focused helper tests | **19 tests passed** | Capability gates, option construction, input validation, diagnostic handling, timeout/output bounds and native config parsing |
++| Loopback base connection | Passed | Actual fresh ML-KEM-768/X25519 exchange and AES-256-GCM in both directions |
++| Loopback PQ signature mode | Passed | Actual hybrid PQ host/user authentication with explicitly provisioned test keys and server/client policies |
++| Loopback wrong host pin | Rejected as required | Connection fails before user authentication |
++| Loopback classical-only peer | Rejected as required | Connection fails with no matching KEX; no classical fallback |
++| Whitespace/diff validation | Passed | Patch contains no whitespace errors |
++
++The upstream in-memory suite exercised legacy algorithms as well as current
++ones; implementation support still exists even though the default lists are
++narrowed. Legacy DH cases printed missing-installed-moduli warnings and used
++the upstream fixed-modulus fallback. This did not indicate a production
++connection or change to the required PQ policy.
++
++The four loopback cases used only `127.0.0.1`, an unprivileged account, private
++temporary credentials, and a temporary server restricted to `/bin/true` with
++forwarding disabled. Server processes and test credential directories were
++removed after the tests. They did not contact the public internet.
++
++## Reproduce the focused checks
++
++From the source root after compiling:
++
++```bash
++python3 regress/verify-pq-defaults.py --build-dir .
++python3 -m unittest discover -s contrib/roadscanner-pq -p test_pq_ssh.py -v
++python3 contrib/roadscanner-pq/test_loopback.py --build-dir .
++```
++
++For an out-of-tree build, replace `--build-dir .` with its path. The offline
++helper tests use `ssh` on `PATH`; prefix `PATH` with the build directory to
++test its configuration parser. The loopback regression selects the specified
++build automatically and requires an unprivileged Unix account with a usable
++login shell.
++
++The upstream in-memory suite can be built and run separately:
++
++```bash
++make regress/unittests/kex/test_kex
++regress/unittests/kex/test_kex
++```
++
++Consult the release's regression build rules if an out-of-tree layout needs
++an adjusted target path. No test command installs a daemon.
++
++## Not established by these checks
++
++- The actual client's or Droplet's installed version, effective policy or
++  negotiated connection.
++- The cause, scope or resolution of a data-disclosure incident.
++- Security of endpoint memory, cloud control-plane access, applications,
++  external model APIs, logs, backups or operators.
++- Production readiness across every upstream platform/build option.
++- Independent cryptographic review or security certification.
++- Operation of the proposed encrypted booklet layer, which remains a design.
++
++Production rollout requires the operator's target configuration, verified host
++identity, key enrollment, recovery plan and a fresh connection check on that
++actual path. See `README.md` for the staged procedure.
+diff --git a/contrib/roadscanner-pq/booklets-design.md b/contrib/roadscanner-pq/booklets-design.md
+new file mode 100644
+index 0000000..3034189
+--- /dev/null
++++ b/contrib/roadscanner-pq/booklets-design.md
+@@ -0,0 +1,138 @@
++# Encrypted job booklets — proposed application layer
++
++**Status: design requirements, not implemented or cryptographically reviewed.**
++The OpenSSH fork supplies transport policy. This document records the separate
++application protection needed if jobs must remain confidential and authorized
++through queues, storage, relays, backups or delayed execution.
++
++## Objective and boundary
++
++A booklet is an immutable, authenticated job bundle addressed to one execution
++service. A service accepts typed, allowlisted operations after validating the
++entire authorization unit. A language model may propose a job plan, but a
++deterministic policy engine owns acceptance. The design does not provide an
++arbitrary shell-command channel or an autonomous model-controlled executor.
++
++Encrypt before the first intermediary that should not see the data. Only the
++intended recipient should hold the corresponding decryption authority. If
++the DigitalOcean VM is that recipient and performs the operation, plaintext
++necessarily exists there. Protecting against the execution environment itself
++would require a different computation/trust model, not an extra encoding step.
++
++## Separation of responsibilities
++
++| Responsibility | Owner | Required invariant |
++| --- | --- | --- |
++| Network transport | Reviewed OpenSSH | Required negotiated PQ KEX, peer authentication and AEAD |
++| Recipient enrollment | Operator-controlled trust registry | Keys are bound to the intended service and epoch |
++| Object encryption | Maintained envelope/streaming implementation selected after review | One defined wire format and unique key/nonce pairs |
++| Producer authentication | Separate signing authority | A valid ciphertext alone cannot authorize a job |
++| Authorization | Deterministic policy service | Intended recipient, scope, expiry and operation are allowed |
++| Assembly | Bounded staging service | Complete authenticated bundle before execution |
++| Replay/idempotency | Durable transactional ledger | A consumed operation cannot run again after recovery |
++| Execution | Restricted service identity | Allowlisted typed operations with explicit resource limits |
++| Audit | Separate log service/key | Decisions and identifiers without sensitive plaintext |
++
++## Format requirements
++
++Prefer an existing maintained encrypted-object or streaming-AEAD format that
++can satisfy these requirements. Selecting that implementation and its exact
++KEM/KDF/signature composition remains an explicit design decision. No new
++handshake, combiner or security level is claimed by this document.
++
++The authenticated manifest must bind a protocol/version, opaque booklet ID,
++producer identity, recipient identity/key epoch, operation type, authorized
++scope, creation/expiry policy, policy version, exact content length, chunk
++count/order and a commitment to the complete contents. Encoding must be
++canonical and unambiguous, with bounded field lengths and rejection of
++unknown critical fields. Sensitive fields belong inside encrypted content;
++AEAD associated data is authenticated but remains visible.
++
++Each record must be inseparable from its manifest/booklet, recipient, record
++type, sequence/index and key context. The receiver must reject missing,
++appended, duplicate, cross-booklet or reordered records according to the
++defined format. No chunk may cause an action before the complete job's
++cryptographic and authorization checks have succeeded.
++
++## AES-GCM lifecycle requirements
++
++Use a maintained implementation with full-length authentication tags and
++documented record/key usage limits. Allocate independent key contexts and
++ensure that a key/nonce pair is never repeated, including across crashes,
++parallel workers, retries, VM snapshots and cloned machines. A counter reset
++is not safe merely because a process restarted. Retransmit immutable
++ciphertext verbatim; changed content needs a fresh encryption allocation.
++
++These are protocol obligations rather than an instruction to add arbitrary
++randomness. AEAD alone does not provide replay prevention or access control.
++Those limits, and rollback/nonce considerations, are documented in
++[RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html).
++
++## Authorization and recovery
++
++Public recipient encryption keys normally allow anyone to produce a
++ciphertext for that recipient. Require independently authenticated producers
++and check their actual permission for the target operation. Keep transport,
++envelope, producer-signing and audit keys separate, with documented rotation,
++revocation, backup and incident-recovery behavior.
++
++Persist job acceptance/consumption and coordinate it with side effects.
++Explicitly define retry behavior when a worker crashes before, during or
++after execution. Expiry does not prevent replays inside the allowed interval.
++Avoid a promise of exactly-once execution across arbitrary external systems;
++use operation-specific idempotency or transactional boundaries that can be
++tested.
++
++Static recipient-key envelope encryption does not automatically provide
++forward secrecy after that private key is stolen. Use an established,
++authenticated ephemeral-session design when that property is required. Do
++not confuse recoverable encrypted archives with ephemeral session secrecy.
++[RFC 9180, section 9.7](https://www.rfc-editor.org/rfc/rfc9180.html#section-9.7)
++illustrates the static-recipient limitation; HPKE's name alone does not mean
++post-quantum cryptography.
++
++## LLMs, palette labels and physical randomness
++
++| Idea | Useful role | Security claim that is not made |
++| --- | --- | --- |
++| LLM | Explain redacted policy failures, draft typed job plans and tests | Key entropy, signature verification, nonce allocation, decryption or final authorization |
++| Color palette | Visual display of authenticated classification/policy IDs | Extra secret key bits or stronger AES/KEM security |
++| Padding/grouping | Evaluated size buckets or bounded traffic shaping for a defined observer model | Hiding timing/volume automatically or increasing cipher key strength |
++| Quantum random source | A separately validated local entropy input with health tests and defined failure behavior | A guarantee from the word quantum alone |
++| Decoherence hardware | A separate research interface after hardware and measurable claims are specified | A replacement for the KEM/AEAD, remote erasure or an ability to hide plaintext from its executing host |
++
++Model output and simulated quantum noise are not treated as secret entropy.
++Use the platform's established cryptographic randomness interfaces. A proposed
++physical entropy source must be evaluated under an appropriate model and
++validation process, including conditioning and health testing; see
++[NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final).
++
++The inspected Roadscanner Python code publishes its palette metadata in the
++envelope, and `ColorSync.sample()` assigns `entropy_norm` a constant `1.0`.
++Those fields are not a measured min-entropy estimate. The existing Worker
++derives KEM/signing key pairs from one retained report root; that is a
++different custody boundary from an independent producer and recipient.
++These source observations motivate explicit keys and policy boundaries in a
++future booklet layer; they do not identify a deployed disclosure mechanism.
++
++## Required acceptance work before implementation is activated
++
++1. Select a maintained implementation and document its exact algorithm suite,
++   interoperable format, threat model and key ownership.
++2. Demonstrate rejection of altered content/context, wrong recipients and
++   unauthorized/revoked producers before any execution.
++3. Exercise missing/reordered/duplicate/appended/cross-booklet records and
++   truncated bundles against the selected format's intended semantics.
++4. Test retries, restarts and cloned state for nonce allocation safety and
++   replay/idempotency behavior.
++5. Bound incomplete bundles, record sizes, total work, memory and storage.
++6. Confirm that models, telemetry, temporary files and audit records receive
++   only their explicitly permitted nonsecret data.
++7. Review the integrated protocol and perform an independent security review
++   before treating the booklet channel as a production control.
++
++ML-KEM establishes shared secrets and ML-DSA authenticates signed messages;
++neither by itself specifies this application workflow. Parameter names such
++as ML-KEM-1024 are not interchangeable SSH algorithm identifiers. See
++[FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) and
++[FIPS 204](https://csrc.nist.gov/pubs/fips/204/final).
+diff --git a/contrib/roadscanner-pq/pq_ssh.py b/contrib/roadscanner-pq/pq_ssh.py
+new file mode 100644
+index 0000000..76d4eb8
+--- /dev/null
++++ b/contrib/roadscanner-pq/pq_ssh.py
+@@ -0,0 +1,337 @@
++#!/usr/bin/env python3
++"""Require supported hybrid PQ key exchange for a direct OpenSSH connection.
++
++This is a policy wrapper, not a cryptographic implementation. See
++contrib/roadscanner-pq/README.md for host-key enrollment, server rollout and limits.
++"""
++
++import argparse
++import ipaddress
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import subprocess
++import sys
++import threading
++
++
++PQ_KEX = (
++    "mlkem768x25519-sha256",
++    "sntrup761x25519-sha512",
++    "sntrup761x25519-sha512@openssh.com",
++)
++CIPHER = "aes256-gcm@openssh.com"
++PQ_SIGNATURE = "ssh-mldsa44-ed25519"
++MAX_CHECK_STDERR = 128 * 1024
++MAX_REPORTED_HANDSHAKES = 8
++
++
++class PolicyError(Exception):
++    """A required capability, input or verification is unavailable."""
++
++
++def ssh_binary():
++    binary = shutil.which("ssh")
++    if not binary:
++        raise PolicyError("OpenSSH ssh was not found on PATH.")
++    return str(Path(binary).resolve())
++
++
++def query(binary, kind):
++    result = subprocess.run(
++        [binary, "-Q", kind], capture_output=True, text=True,
++        errors="replace", timeout=10, check=False,
++    )
++    if result.returncode:
++        raise PolicyError("The local SSH client cannot report " + kind + ".")
++    return set(result.stdout.splitlines())
++
++
++def capabilities(binary):
++    kex = query(binary, "kex")
++    ciphers = query(binary, "cipher")
++    host_signatures = query(binary, "HostKeyAlgorithms")
++    user_signatures = query(binary, "PubkeyAcceptedAlgorithms")
++    return {
++        "hybrid_pq_kex": [name for name in PQ_KEX if name in kex],
++        "aes256_gcm": CIPHER in ciphers,
++        "hybrid_pq_host_signatures": PQ_SIGNATURE in host_signatures,
++        "hybrid_pq_user_signatures": PQ_SIGNATURE in user_signatures,
++        "host_signature_algorithms": sorted(host_signatures),
++    }
++
++
++def select_policy(caps, require_pq_signatures=False):
++    # Preserve our preference order and never copy arbitrary query output into
++    # an SSH option. An empty intersection must never mean "use defaults".
++    kex = [name for name in PQ_KEX if name in caps["hybrid_pq_kex"]]
++    if not kex:
++        raise PolicyError("No approved hybrid PQ key exchange is supported locally.")
++    if not caps["aes256_gcm"]:
++        raise PolicyError("The local SSH client does not support AES-256-GCM.")
++    if require_pq_signatures and not (
++        caps["hybrid_pq_host_signatures"] and caps["hybrid_pq_user_signatures"]
++    ):
++        raise PolicyError("Hybrid PQ host and user signatures are unavailable locally.")
++    return kex
++
++
++def host_value(value):
++    try:
++        ipaddress.ip_address(value)
++        # Scoped IPv6 identifiers can become option/token syntax; use an
++        # ordinary IP address or DNS hostname for this direct-connection tool.
++        if "%" not in value:
++            return value
++    except ValueError:
++        pass
++    if (
++        len(value) <= 253
++        and re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9.])?", value)
++        and all(label and len(label) <= 63 for label in value.rstrip(".").split("."))
++    ):
++        return value
++    raise argparse.ArgumentTypeError("Use a plain IP address or DNS hostname, without a username or options.")
++
++
++def user_value(value):
++    if re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}", value):
++        return value
++    raise argparse.ArgumentTypeError("Use a simple SSH account name, without shell characters.")
++
++
++def port_value(value):
++    try:
++        number = int(value)
++        if 1 <= number <= 65535:
++            return number
++    except ValueError:
++        pass
++    raise argparse.ArgumentTypeError("Port must be between 1 and 65535.")
++
++
++def existing_path(value):
++    path = Path(value).expanduser().resolve()
++    # OpenSSH expands percent/dollar tokens and parses quoted option values.
++    # Refuse these path spellings rather than silently enrolling another file.
++    text = path.as_posix()
++    if any(char in text for char in ('"', "\\", "%", "$")) or any(
++        ord(char) < 32 or ord(char) == 127 for char in text
++    ):
++        raise PolicyError("Credential paths cannot contain quotes, backslashes, tokens or control characters.")
++    if not path.is_file() or path.stat().st_size == 0:
++        raise PolicyError("An existing, nonempty identity file and verified known-hosts file are required.")
++    return text
++
++
++def build_command(binary, args, caps):
++    kex = select_policy(caps, args.require_pq_signatures)
++    host = host_value(args.host)
++    user = user_value(args.user)
++    port = port_value(str(args.port))
++    identity = existing_path(args.identity)
++    known_hosts = existing_path(args.known_hosts)
++    options = [
++        "KexAlgorithms=" + ",".join(kex),
++        "Ciphers=" + CIPHER,
++        "StrictHostKeyChecking=yes",
++        'UserKnownHostsFile="' + known_hosts + '"',
++        "GlobalKnownHostsFile=none",
++        "VerifyHostKeyDNS=no",
++        "UpdateHostKeys=no",
++        "ControlMaster=no",
++        "ControlPersist=no",
++        "ForwardAgent=no",
++        "ForwardX11=no",
++        "ClearAllForwardings=yes",
++        "PermitLocalCommand=no",
++        "Compression=no",
++        "IdentitiesOnly=yes",
++        "PreferredAuthentications=publickey",
++        "PasswordAuthentication=no",
++        "KbdInteractiveAuthentication=no",
++        "GSSAPIAuthentication=no",
++        "HostbasedAuthentication=no",
++        "ConnectTimeout=15",
++        "ConnectionAttempts=1",
++    ]
++    if args.require_pq_signatures:
++        options += [
++            "HostKeyAlgorithms=" + PQ_SIGNATURE,
++            "PubkeyAcceptedAlgorithms=" + PQ_SIGNATURE,
++        ]
++    # -F suppresses both user and system configuration: no inherited proxy,
++    # Match exec, RemoteCommand, SendEnv or weaker aliases. -S none prevents
++    # reuse of a previously authenticated/classical connection.
++    argv = [binary, "-F", os.devnull, "-S", "none"]
++    for option in options:
++        argv += ["-o", option]
++    argv += ["-p", str(port), "-l", user, "-i", identity]
++    if args.action == "check":
++        argv += ["-v", "-T", "-o", "BatchMode=yes", "--", host, "true"]
++    else:
++        argv += ["--", host]
++    return argv
++
++
++def run_check(command, timeout=30, max_stderr=MAX_CHECK_STDERR):
++    """Capture bounded diagnostics; discard all remote stdout.
++
++    A worker drains stderr while the parent enforces the total deadline. A
++    remote banner can reach stderr, so neither an unbounded communicate()
++    buffer nor a temporary file is suitable here.
++    """
++    process = subprocess.Popen(
++        command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
++        stderr=subprocess.PIPE,
++    )
++    diagnostic = bytearray()
++    overflow = threading.Event()
++    reader_failed = threading.Event()
++
++    def read_diagnostics():
++        try:
++            while True:
++                block = process.stderr.read1(8192)
++                if not block:
++                    break
++                if len(diagnostic) + len(block) > max_stderr:
++                    overflow.set()
++                    process.kill()
++                    break
++                diagnostic.extend(block)
++        except OSError:
++            reader_failed.set()
++
++    reader = threading.Thread(target=read_diagnostics, daemon=True)
++    reader.start()
++    try:
++        process.wait(timeout=timeout)
++    except (subprocess.TimeoutExpired, KeyboardInterrupt):
++        process.kill()
++        process.wait()
++        raise
++    finally:
++        reader.join(timeout=1)
++        # Do not block on closing a BufferedReader while its worker is still
++        # reading. The trusted native client should leave no inherited pipe.
++        if not reader.is_alive():
++            process.stderr.close()
++    if reader.is_alive() or reader_failed.is_set():
++        raise PolicyError("SSH diagnostic capture did not complete safely.")
++    if overflow.is_set():
++        raise PolicyError("SSH diagnostic output exceeded the permitted limit.")
++    return process.returncode, diagnostic.decode("utf-8", errors="replace")
++
++
++def summarize_handshake(log, returncode, require_pq_signatures=False,
++                        supported_host_signatures=()):
++    """Read selected algorithms, never accept names from proposal listings.
++
++    This is diagnostic evidence from the local OpenSSH process, not remote
++    attestation. The command's allowlists enforce policy before sending data.
++    Raw diagnostic lines (which can contain identities/addresses) are omitted.
++    """
++    kex = re.findall(r"^debug1: kex: algorithm: (\S+)\s*$", log, re.MULTILINE)
++    host_keys = re.findall(r"^debug1: kex: host key algorithm: (\S+)\s*$", log, re.MULTILINE)
++    directions = {}
++    for direction in ("server->client", "client->server"):
++        directions[direction] = re.findall(
++            r"^debug1: kex: " + re.escape(direction)
++            + r" cipher: (\S+) MAC: \S+ compression: (\S+)\s*$",
++            log, re.MULTILINE,
++        )
++    authenticated = bool(re.search(
++        r'^Authenticated to .+ using "publickey"\.\s*$', log, re.MULTILINE,
++    ))
++    complete = bool(kex) and len(host_keys) == len(kex) and all(
++        len(records) == len(kex) for records in directions.values()
++    )
++    supported_host_signatures = frozenset(supported_host_signatures)
++    crypto_ok = (
++        complete
++        and all(name in PQ_KEX for name in kex)
++        and all(name in supported_host_signatures for name in host_keys)
++        and all(cipher == CIPHER and compression == "none"
++                for records in directions.values() for cipher, compression in records)
++        and (not require_pq_signatures or all(name == PQ_SIGNATURE for name in host_keys))
++    )
++    passed = returncode == 0 and authenticated and crypto_ok
++    return {
++        "status": "verified" if passed else "not_verified",
++        "scope": "fresh_direct_ssh_connection",
++        "authenticated_with_public_key": authenticated,
++        "handshakes_observed": len(kex),
++        "selected_kex": [name if name in PQ_KEX else "unrecognized"
++                         for name in kex[:MAX_REPORTED_HANDSHAKES]],
++        "selected_host_key_algorithms": [
++            name if name in supported_host_signatures else "unrecognized"
++            for name in host_keys[:MAX_REPORTED_HANDSHAKES]
++        ],
++        "selected_ciphers": {name: [item[0] if item[0] == CIPHER else "unrecognized"
++                                     for item in records[:MAX_REPORTED_HANDSHAKES]]
++                             for name, records in directions.items()},
++        "pq_signatures_required": require_pq_signatures,
++        "remote_check_exit_status": returncode,
++        "detail": (
++            "The fresh connection met the requested SSH transport policy."
++            if passed else
++            "Verification failed. Check host-key enrollment, key authentication, server algorithms and network access; do not weaken the policy."
++        ),
++    }
++
++
++def parser():
++    result = argparse.ArgumentParser(description=__doc__)
++    commands = result.add_subparsers(dest="action", required=True)
++    commands.add_parser("info", help="Report local capability; make no network connection.")
++    for action in ("check", "connect"):
++        command = commands.add_parser(action, help=(
++            "Open a fresh connection, execute only true and report selected algorithms."
++            if action == "check" else "Open an interactive session with required PQ KEX."
++        ))
++        command.add_argument("--host", required=True, type=host_value)
++        command.add_argument("--user", required=True, type=user_value)
++        command.add_argument("--port", type=port_value, default=22)
++        command.add_argument("--identity", required=True)
++        command.add_argument("--known-hosts", required=True,
++                             help="File containing independently verified server public keys.")
++        command.add_argument("--require-pq-signatures", action="store_true",
++                             help="Restrict host/user signatures to ssh-mldsa44-ed25519; the server must require public-key authentication.")
++    return result
++
++
++def main(argv=None):
++    args = parser().parse_args(argv)
++    try:
++        binary = ssh_binary()
++        caps = capabilities(binary)
++        if args.action == "info":
++            caps["scope"] = "local_capabilities_only_not_a_connection_test"
++            print(json.dumps(caps, indent=2))
++            return 0
++        command = build_command(binary, args, caps)
++        if args.action == "connect":
++            # Keep native interactive prompts and terminal behavior. There is
++            # deliberately no API for passing arbitrary SSH options/commands.
++            os.execv(binary, command)
++            return 1  # execv returns only by raising an exception.
++        returncode, diagnostics = run_check(command)
++        report = summarize_handshake(
++            diagnostics, returncode, args.require_pq_signatures,
++            caps["host_signature_algorithms"],
++        )
++        print(json.dumps(report, indent=2))
++        return 0 if report["status"] == "verified" else 1
++    except (PolicyError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
++        # OS/subprocess errors can embed paths or raw diagnostics; avoid
++        # printing their payload. PolicyError messages are fixed strings.
++        detail = str(exc) if isinstance(exc, PolicyError) else "Local SSH operation failed or timed out."
++        print(json.dumps({"status": "not_verified", "detail": detail}, indent=2))
++        return 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/contrib/roadscanner-pq/sshd-pq.conf.example b/contrib/roadscanner-pq/sshd-pq.conf.example
+new file mode 100644
+index 0000000..7a1f43d
+--- /dev/null
++++ b/contrib/roadscanner-pq/sshd-pq.conf.example
+@@ -0,0 +1,13 @@
++# Roadscanner PQ transport template; stage and validate before reloading.
++# Use only names supported by the actual server. OpenSSH 9.9+ supports these
++# three names; older versions may support only the @openssh.com SNTRUP name.
++# This explicit list replaces defaults and does not allow classical-only KEX.
++KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
++Ciphers aes256-gcm@openssh.com
++Compression no
++
++# Preserve existing authentication/MFA/user/forwarding restrictions. This file
++# changes only the transport policy and must be included in global context.
++# Review actual effective values with the actual sshd binary's -t and -T.
++# PQ signatures additionally require provisioned and independently enrolled
++# ssh-mldsa44-ed25519 host/user keys; see README.md before restricting them.
+diff --git a/contrib/roadscanner-pq/test_loopback.py b/contrib/roadscanner-pq/test_loopback.py
+new file mode 100644
+index 0000000..3ee1dd4
+--- /dev/null
++++ b/contrib/roadscanner-pq/test_loopback.py
+@@ -0,0 +1,265 @@
++#!/usr/bin/env python3
++"""Exercise the PQ wrapper against a temporary, unprivileged loopback server.
++
++Requires a local fork build containing ssh, sshd, sshd-session, sshd-auth and
++ssh-keygen. Run as a non-root account with a usable local login shell:
++
++    python3 contrib/roadscanner-pq/test_loopback.py --build-dir .
++
++Only 127.0.0.1 is contacted. Test keys are created in a private temporary
++directory and removed afterward. No installed configuration is modified; the
++temporary server can run only /bin/true for the current account and forbids
++forwarding. It is stopped in a finally block, including on test failures.
++"""
++
++import argparse
++from contextlib import contextmanager
++import json
++import os
++from pathlib import Path
++import pwd
++import re
++import signal
++import socket
++import subprocess
++import sys
++import tempfile
++import time
++
++
++PQ_KEX = (
++    "mlkem768x25519-sha256,sntrup761x25519-sha512,"
++    "sntrup761x25519-sha512@openssh.com"
++)
++PQ_SIGNATURE = "ssh-mldsa44-ed25519"
++CIPHER = "aes256-gcm@openssh.com"
++
++
++def config_path(path):
++    text = str(path.resolve())
++    if any(char in text for char in ('"', "\\", "%", "$")) or any(
++        ord(char) < 32 or ord(char) == 127 for char in text
++    ):
++        raise RuntimeError("Use test/build paths without SSH tokens or control characters")
++    return '"' + text + '"'
++
++
++def run(command, **kwargs):
++    return subprocess.run(
++        command, stdin=subprocess.DEVNULL, capture_output=True,
++        text=True, timeout=40, check=False, **kwargs,
++    )
++
++
++def keygen(build, destination, key_type):
++    result = run([
++        str(build / "ssh-keygen"), "-q", "-t", key_type,
++        "-N", "", "-C", "temporary-loopback-test", "-f", str(destination),
++    ])
++    if result.returncode:
++        raise RuntimeError("Test-key generation failed: " + result.stderr[-2000:])
++
++
++def public_key(path):
++    fields = Path(str(path) + ".pub").read_text().split()
++    if len(fields) < 2:
++        raise RuntimeError("Missing generated public key")
++    return " ".join(fields[:2])
++
++
++def reserve_port():
++    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as candidate:
++        candidate.bind(("127.0.0.1", 0))
++        port = candidate.getsockname()[1]
++    if port < 1024:
++        raise RuntimeError("An unprivileged loopback port was not allocated")
++    return port
++
++
++@contextmanager
++def server(build, directory, user, host_key, user_key, signature, kex=PQ_KEX):
++    directory.mkdir(mode=0o700)
++    port = reserve_port()
++    authorized = directory / "authorized_keys"
++    authorized.write_text("restrict " + public_key(user_key) + "\n")
++    authorized.chmod(0o600)
++    configuration = directory / "sshd_config"
++    configuration.write_text("\n".join([
++        f"Port {port}",
++        "AddressFamily inet",
++        "ListenAddress 127.0.0.1",
++        "PidFile " + config_path(directory / "sshd.pid"),
++        "HostKey " + config_path(host_key),
++        "AuthorizedKeysFile " + config_path(authorized),
++        "SshdSessionPath " + config_path(build / "sshd-session"),
++        "SshdAuthPath " + config_path(build / "sshd-auth"),
++        "AllowUsers " + user,
++        "PermitRootLogin no",
++        "StrictModes yes",
++        "PasswordAuthentication no",
++        "KbdInteractiveAuthentication no",
++        "PubkeyAuthentication yes",
++        "AuthenticationMethods publickey",
++        "HostbasedAuthentication no",
++        "PermitUserEnvironment no",
++        "PermitUserRC no",
++        "ForceCommand /bin/true",
++        "DisableForwarding yes",
++        "X11Forwarding no",
++        "PermitTTY no",
++        "MaxAuthTries 2",
++        "MaxSessions 1",
++        "LoginGraceTime 10",
++        "Compression no",
++        "KexAlgorithms " + kex,
++        "Ciphers " + CIPHER,
++        "HostKeyAlgorithms " + signature,
++        "PubkeyAcceptedAlgorithms " + signature,
++        "LogLevel VERBOSE",
++        "",
++    ]))
++    configuration.chmod(0o600)
++    syntax = run([str(build / "sshd"), "-t", "-f", str(configuration)])
++    if syntax.returncode:
++        raise RuntimeError("Temporary daemon configuration failed: " + syntax.stderr[-2000:])
++
++    log_path = directory / "sshd.log"
++    with log_path.open("w") as log:
++        daemon = subprocess.Popen(
++            [str(build / "sshd"), "-D", "-e", "-f", str(configuration)],
++            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=log,
++            start_new_session=True,
++        )
++        try:
++            deadline = time.monotonic() + 10
++            while time.monotonic() < deadline:
++                if daemon.poll() is not None:
++                    raise RuntimeError("Temporary daemon exited: " + log_path.read_text()[-3000:])
++                if f"Server listening on 127.0.0.1 port {port}" in log_path.read_text():
++                    break
++                time.sleep(0.05)
++            else:
++                raise RuntimeError("Temporary loopback daemon did not become ready")
++            yield port, log_path
++        finally:
++            # The group belongs to this test daemon and its short-lived children.
++            try:
++                os.killpg(daemon.pid, signal.SIGTERM)
++            except ProcessLookupError:
++                pass
++            try:
++                daemon.wait(timeout=5)
++            except subprocess.TimeoutExpired:
++                os.killpg(daemon.pid, signal.SIGKILL)
++                daemon.wait(timeout=5)
++
++
++def check(wrapper, build, directory, user, port, identity, pin, require_pq=False):
++    known_hosts = directory / ("known_hosts_pq" if require_pq else "known_hosts")
++    known_hosts.write_text(f"[127.0.0.1]:{port} {public_key(pin)}\n")
++    known_hosts.chmod(0o600)
++    command = [
++        sys.executable, str(wrapper), "check", "--host", "127.0.0.1",
++        "--port", str(port), "--user", user, "--identity", str(identity),
++        "--known-hosts", str(known_hosts),
++    ]
++    if require_pq:
++        command.append("--require-pq-signatures")
++    environment = {
++        **os.environ,
++        "PATH": str(build) + os.pathsep + os.environ.get("PATH", ""),
++        "LC_ALL": "C",
++    }
++    # Every authentication attempt uses its generated on-disk identity only.
++    environment.pop("SSH_AUTH_SOCK", None)
++    result = run(command, env=environment)
++    try:
++        report = json.loads(result.stdout)
++    except ValueError as exc:
++        raise RuntimeError("Wrapper did not emit a JSON result: " + result.stderr[-2000:]) from exc
++    return result.returncode, report
++
++
++def expect(label, returncode, report, success):
++    verified = returncode == 0 and report.get("status") == "verified"
++    rejected = (
++        returncode != 0 and report.get("status") == "not_verified"
++        and not report.get("authenticated_with_public_key")
++    )
++    if (success and not verified) or (not success and not rejected):
++        raise RuntimeError(label + " failed: " + json.dumps(report, sort_keys=True))
++    if success:
++        if report.get("selected_kex") != ["mlkem768x25519-sha256"]:
++            raise RuntimeError(label + ": unexpected selected key exchange")
++        if report.get("selected_ciphers") != {
++            "server->client": [CIPHER], "client->server": [CIPHER],
++        }:
++            raise RuntimeError(label + ": unexpected selected ciphers")
++    print("PASS: " + label)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--build-dir", type=Path, required=True)
++    parser.add_argument("--wrapper", type=Path, default=Path(__file__).with_name("pq_ssh.py"))
++    parser.add_argument("--temp-parent", type=Path, default=Path.cwd())
++    args = parser.parse_args()
++    if os.getuid() == 0 or os.geteuid() == 0:
++        raise RuntimeError("Run the loopback test as an unprivileged account")
++    user = pwd.getpwuid(os.getuid()).pw_name
++    if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}", user):
++        raise RuntimeError("The test requires a simple local SSH account name")
++    build, wrapper = args.build_dir.resolve(), args.wrapper.resolve()
++    for name in ("ssh", "sshd", "sshd-session", "sshd-auth", "ssh-keygen"):
++        path = build / name
++        if not path.is_file() or not os.access(path, os.X_OK):
++            raise RuntimeError("Build the executable first: " + str(path))
++        config_path(path)
++    if not wrapper.is_file():
++        raise RuntimeError("Missing policy wrapper: " + str(wrapper))
++    if not Path("/bin/true").is_file():
++        raise RuntimeError("This test requires /bin/true")
++
++    with tempfile.TemporaryDirectory(prefix="qrs-pq-loopback-", dir=args.temp_parent) as raw:
++        temporary = Path(raw).resolve()
++        config_path(temporary)
++        ed_host, ed_user = temporary / "host_ed25519", temporary / "user_ed25519"
++        pq_host, pq_user = temporary / "host_pq", temporary / "user_pq"
++        wrong_host = temporary / "wrong_host"
++        for path in (ed_host, ed_user, wrong_host):
++            keygen(build, path, "ed25519")
++        for path in (pq_host, pq_user):
++            keygen(build, path, "mldsa44-ed25519")
++
++        with server(build, temporary / "base", user, ed_host, ed_user, "ssh-ed25519") as (port, log):
++            code, report = check(wrapper, build, temporary, user, port, ed_user, ed_host)
++            expect("hybrid PQ KEX with AES-256-GCM", code, report, True)
++            code, report = check(wrapper, build, temporary, user, port, ed_user, wrong_host)
++            expect("wrong pinned host key is rejected", code, report, False)
++            if not report.get("selected_kex"):
++                raise RuntimeError("Wrong-pin case did not reach key exchange")
++
++        with server(build, temporary / "signatures", user, pq_host, pq_user, PQ_SIGNATURE) as (port, log):
++            code, report = check(wrapper, build, temporary, user, port, pq_user, pq_host, True)
++            expect("hybrid PQ host and user authentication", code, report, True)
++            if report.get("selected_host_key_algorithms") != [PQ_SIGNATURE]:
++                raise RuntimeError("PQ authentication case selected a different host signature")
++
++        with server(build, temporary / "classical", user, ed_host, ed_user, "ssh-ed25519",
++                    kex="curve25519-sha256") as (port, log):
++            code, report = check(wrapper, build, temporary, user, port, ed_user, ed_host)
++            expect("classical-only key exchange is rejected", code, report, False)
++            if "no matching key exchange" not in log.read_text().lower():
++                raise RuntimeError("Classical-only rejection was not confirmed in the local daemon log")
++
++    print("Four local transport cases passed; test daemons and temporary keys were removed.")
++    print("This does not validate a production deployment or establish incident root cause.")
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        sys.exit(main())
++    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
++        print("FAIL: " + str(error), file=sys.stderr)
++        sys.exit(1)
+diff --git a/contrib/roadscanner-pq/test_pq_ssh.py b/contrib/roadscanner-pq/test_pq_ssh.py
+new file mode 100644
+index 0000000..5a3ab75
+--- /dev/null
++++ b/contrib/roadscanner-pq/test_pq_ssh.py
+@@ -0,0 +1,262 @@
++"""Offline checks for the SSH transport policy; never start a server or connect."""
++
++import argparse
++import contextlib
++import importlib.util
++import io
++import json
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest import mock
++
++
++MODULE_PATH = Path(__file__).resolve().with_name("pq_ssh.py")
++SPEC = importlib.util.spec_from_file_location("pq_ssh", MODULE_PATH)
++pq_ssh = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(pq_ssh)
++
++
++def capabilities(kex=None, aes=True, pq_signatures=False):
++    return {
++        "hybrid_pq_kex": list(pq_ssh.PQ_KEX if kex is None else kex),
++        "aes256_gcm": aes,
++        "hybrid_pq_host_signatures": pq_signatures,
++        "hybrid_pq_user_signatures": pq_signatures,
++        "host_signature_algorithms": ["ssh-ed25519", pq_ssh.PQ_SIGNATURE],
++    }
++
++
++def handshake(kex=pq_ssh.PQ_KEX[0], host_key="ssh-ed25519",
++              cipher=pq_ssh.CIPHER, compression="none", authentication="publickey"):
++    return (
++        "debug1: kex: algorithm: " + kex + "\n"
++        "debug1: kex: host key algorithm: " + host_key + "\n"
++        "debug1: kex: server->client cipher: " + cipher
++        + " MAC: <implicit> compression: " + compression + "\n"
++        "debug1: kex: client->server cipher: " + cipher
++        + " MAC: <implicit> compression: " + compression + "\n"
++        'Authenticated to example.invalid ([192.0.2.1]:22) using "'
++        + authentication + '".\n'
++    )
++
++
++class PolicyTests(unittest.TestCase):
++    def test_capability_queries_keep_approved_intersection_in_preference_order(self):
++        query_results = {
++            "kex": {pq_ssh.PQ_KEX[2], "curve25519-sha256", pq_ssh.PQ_KEX[0]},
++            "cipher": {pq_ssh.CIPHER},
++            "HostKeyAlgorithms": {"ssh-ed25519", pq_ssh.PQ_SIGNATURE},
++            "PubkeyAcceptedAlgorithms": {pq_ssh.PQ_SIGNATURE},
++        }
++        with mock.patch.object(pq_ssh, "query", side_effect=lambda _, kind: query_results[kind]):
++            result = pq_ssh.capabilities("ssh")
++        self.assertEqual(result["hybrid_pq_kex"], [pq_ssh.PQ_KEX[0], pq_ssh.PQ_KEX[2]])
++        self.assertTrue(result["hybrid_pq_host_signatures"])
++        self.assertTrue(result["hybrid_pq_user_signatures"])
++
++    def test_missing_pq_or_cipher_is_fatal(self):
++        for caps in (capabilities(kex=[]), capabilities(kex=["curve25519-sha256"]),
++                     capabilities(aes=False)):
++            with self.subTest(caps=caps), self.assertRaises(pq_ssh.PolicyError):
++                pq_ssh.select_policy(caps)
++
++    def test_pq_signature_requirement_needs_both_capabilities(self):
++        for missing in ("hybrid_pq_host_signatures", "hybrid_pq_user_signatures"):
++            caps = capabilities(pq_signatures=True)
++            caps[missing] = False
++            with self.subTest(missing=missing), self.assertRaises(pq_ssh.PolicyError):
++                pq_ssh.select_policy(caps, require_pq_signatures=True)
++
++    def test_legacy_pq_spelling_remains_supported_without_classical_fallback(self):
++        self.assertEqual(pq_ssh.select_policy(capabilities(kex=[pq_ssh.PQ_KEX[2]])),
++                         [pq_ssh.PQ_KEX[2]])
++
++    def test_invalid_connection_values_are_rejected(self):
++        for host in ("-oProxyCommand=anything", "user@example.invalid", "host;whoami",
++                     "host\nother", "foo..bar", "::1%interface"):
++            with self.subTest(host=host), self.assertRaises(argparse.ArgumentTypeError):
++                pq_ssh.host_value(host)
++        for user in ("-root", "user;whoami", "user$name", "user\nname"):
++            with self.subTest(user=user), self.assertRaises(argparse.ArgumentTypeError):
++                pq_ssh.user_value(user)
++        for port in ("0", "65536", "not-a-number", "-1"):
++            with self.subTest(port=port), self.assertRaises(argparse.ArgumentTypeError):
++                pq_ssh.port_value(port)
++        self.assertEqual(pq_ssh.host_value("2001:db8::1"), "2001:db8::1")
++
++
++class CommandTests(unittest.TestCase):
++    def setUp(self):
++        self.directory = tempfile.TemporaryDirectory(prefix="pq ssh policy ")
++        self.addCleanup(self.directory.cleanup)
++        root = Path(self.directory.name)
++        self.identity = root / "identity fixture"
++        self.known_hosts = root / "known hosts fixture"
++        # These are deliberately not real credentials. ssh -G only parses its
++        # configuration and must not authenticate or make a network connection.
++        self.identity.write_text("offline configuration fixture\n", encoding="utf-8")
++        self.known_hosts.write_text("offline host trust fixture\n", encoding="utf-8")
++        self.args = argparse.Namespace(
++            action="check", host="example.invalid", user="admin", port=2222,
++            identity=str(self.identity), known_hosts=str(self.known_hosts),
++            require_pq_signatures=False,
++        )
++
++    def test_command_enforces_policy_without_inherited_configuration(self):
++        command = pq_ssh.build_command("/usr/bin/ssh", self.args, capabilities())
++        options = [command[index + 1] for index, item in enumerate(command[:-1]) if item == "-o"]
++        self.assertIn("KexAlgorithms=" + ",".join(pq_ssh.PQ_KEX), options)
++        self.assertIn("Ciphers=" + pq_ssh.CIPHER, options)
++        self.assertIn("StrictHostKeyChecking=yes", options)
++        self.assertIn("GlobalKnownHostsFile=none", options)
++        self.assertIn("UpdateHostKeys=no", options)
++        self.assertIn("IdentitiesOnly=yes", options)
++        self.assertIn("HostbasedAuthentication=no", options)
++        self.assertIn("BatchMode=yes", options)
++        self.assertEqual(command[command.index("-F") + 1], pq_ssh.os.devnull)
++        self.assertEqual(command[command.index("-S") + 1], "none")
++        self.assertEqual(command[-3:], ["--", "example.invalid", "true"])
++
++    def test_required_signatures_are_enforced_for_host_and_user(self):
++        self.args.require_pq_signatures = True
++        command = pq_ssh.build_command("ssh", self.args, capabilities(pq_signatures=True))
++        self.assertIn("HostKeyAlgorithms=" + pq_ssh.PQ_SIGNATURE, command)
++        self.assertIn("PubkeyAcceptedAlgorithms=" + pq_ssh.PQ_SIGNATURE, command)
++
++    def test_connect_does_not_execute_the_diagnostic_command(self):
++        self.args.action = "connect"
++        command = pq_ssh.build_command("ssh", self.args, capabilities())
++        self.assertEqual(command[-2:], ["--", "example.invalid"])
++        self.assertNotIn("BatchMode=yes", command)
++        self.assertNotIn("true", command)
++
++    def test_missing_empty_or_token_expanding_paths_fail(self):
++        for name, content in (("missing", None), ("empty", ""), ("percent%h", "x"),
++                              ("dollar$name", "x"), ("control\tname", "x")):
++            candidate = Path(self.directory.name) / name
++            if content is not None:
++                candidate.write_text(content, encoding="utf-8")
++            with self.subTest(name=name), self.assertRaises(pq_ssh.PolicyError):
++                pq_ssh.existing_path(str(candidate))
++
++    @unittest.skipUnless(shutil.which("ssh"), "Native OpenSSH unavailable")
++    def test_native_effective_configuration_has_exact_policy_and_quoted_paths(self):
++        binary = pq_ssh.ssh_binary()
++        caps = pq_ssh.capabilities(binary)
++        if not caps["hybrid_pq_kex"] or not caps["aes256_gcm"]:
++            self.skipTest("Installed SSH lacks the required cryptographic capabilities")
++        command = pq_ssh.build_command(binary, self.args, caps)
++        result = subprocess.run(
++            [command[0], "-G", *command[1:]], stdin=subprocess.DEVNULL,
++            capture_output=True, text=True, timeout=10, check=False,
++        )
++        self.assertEqual(result.returncode, 0)
++        effective = {}
++        for line in result.stdout.splitlines():
++            key, _, value = line.partition(" ")
++            effective[key.lower()] = value.strip()
++        self.assertEqual(effective["kexalgorithms"], ",".join(caps["hybrid_pq_kex"]))
++        self.assertEqual(effective["ciphers"], pq_ssh.CIPHER)
++        self.assertEqual(effective["stricthostkeychecking"], "true")
++        self.assertEqual(effective["globalknownhostsfile"], "none")
++        self.assertEqual(effective["userknownhostsfile"], str(self.known_hosts))
++        self.assertEqual(effective["identityfile"], str(self.identity))
++        for option in ("forwardagent", "forwardx11", "compression", "permitlocalcommand",
++                       "passwordauthentication", "kbdinteractiveauthentication", "gssapiauthentication",
++                       "hostbasedauthentication", "updatehostkeys"):
++            self.assertIn(effective[option], ("no", "false"), option)
++        self.assertEqual(effective["controlmaster"], "false")
++        self.assertEqual(effective.get("controlpath", "none"), "none")
++        self.assertEqual(effective["preferredauthentications"], "publickey")
++        self.assertEqual(effective["batchmode"], "yes")
++        self.assertEqual(effective["requesttty"], "false")
++
++
++class DiagnosticTests(unittest.TestCase):
++    def summarize(self, log, returncode=0, require_pq_signatures=False):
++        return pq_ssh.summarize_handshake(
++            log, returncode, require_pq_signatures,
++            supported_host_signatures=("ssh-ed25519", pq_ssh.PQ_SIGNATURE),
++        )
++
++    def test_complete_success_is_verified(self):
++        report = self.summarize(handshake())
++        self.assertEqual(report["status"], "verified")
++        self.assertEqual(report["selected_kex"], [pq_ssh.PQ_KEX[0]])
++        self.assertEqual(report["handshakes_observed"], 1)
++
++    def test_negotiation_or_authentication_failure_never_passes(self):
++        cases = (
++            (handshake(), 255),
++            (handshake(kex="curve25519-sha256"), 0),
++            (handshake(cipher="aes128-gcm@openssh.com"), 0),
++            (handshake(compression="zlib@openssh.com"), 0),
++            (handshake(authentication="password"), 0),
++            (handshake(authentication="none"), 0),
++            (handshake(host_key="unrecognized-key"), 0),
++            (handshake().replace("debug1: kex: client->server", "omitted:"), 0),
++            ("debug2: KEX algorithms: " + ",".join(pq_ssh.PQ_KEX), 0),
++            ("", 0),
++        )
++        for log, returncode in cases:
++            with self.subTest(log=log):
++                self.assertEqual(self.summarize(log, returncode)["status"], "not_verified")
++
++    def test_pq_host_signature_requirement_is_distinct_from_pq_kex(self):
++        self.assertEqual(self.summarize(handshake(), require_pq_signatures=True)["status"], "not_verified")
++        self.assertEqual(self.summarize(handshake(host_key=pq_ssh.PQ_SIGNATURE),
++                                        require_pq_signatures=True)["status"], "verified")
++
++    def test_raw_banner_and_spoofed_algorithm_tokens_are_never_reported(self):
++        secret = "PRIVATE_BANNER_MATERIAL"
++        for log in (secret + "\n" + handshake(),
++                    handshake(kex=secret, host_key=secret, cipher=secret)):
++            with self.subTest(log=log):
++                output = json.dumps(self.summarize(log))
++                self.assertNotIn(secret, output)
++                self.assertNotIn("192.0.2.1", output)
++                self.assertNotIn("example.invalid", output)
++
++    def test_all_rekeys_must_meet_the_same_policy_and_report_is_bounded(self):
++        report = self.summarize(handshake() * 20)
++        self.assertEqual(report["status"], "verified")
++        self.assertEqual(report["handshakes_observed"], 20)
++        self.assertEqual(len(report["selected_kex"]), pq_ssh.MAX_REPORTED_HANDSHAKES)
++        self.assertEqual(self.summarize(handshake() + handshake(kex="curve25519-sha256"))["status"],
++                         "not_verified")
++
++    def test_stdout_is_discarded_and_stderr_is_captured(self):
++        command = [sys.executable, "-c",
++                   "import sys; print('PRIVATE_REMOTE_STDOUT'); sys.stderr.write('diagnostic')"]
++        returncode, diagnostic = pq_ssh.run_check(command)
++        self.assertEqual(returncode, 0)
++        self.assertEqual(diagnostic, "diagnostic")
++
++    def test_excessive_stderr_fails_with_fixed_message(self):
++        command = [sys.executable, "-c", "import sys; sys.stderr.write('x' * 8192)"]
++        with self.assertRaisesRegex(pq_ssh.PolicyError, "exceeded the permitted limit"):
++            pq_ssh.run_check(command, max_stderr=1024)
++
++    def test_timeout_terminates_the_local_process(self):
++        command = [sys.executable, "-c", "import time; time.sleep(5)"]
++        with self.assertRaises(subprocess.TimeoutExpired):
++            pq_ssh.run_check(command, timeout=0.05)
++
++    def test_cli_errors_do_not_print_subprocess_details(self):
++        output = io.StringIO()
++        error = subprocess.TimeoutExpired("PRIVATE_LOCAL_PATH", 10, stderr="PRIVATE_ERROR")
++        with mock.patch.object(pq_ssh, "ssh_binary", return_value="ssh"), \
++                mock.patch.object(pq_ssh, "capabilities", side_effect=error), \
++                contextlib.redirect_stdout(output):
++            result = pq_ssh.main(["info"])
++        self.assertEqual(result, 1)
++        self.assertEqual(json.loads(output.getvalue())["status"], "not_verified")
++        self.assertNotIn("PRIVATE", output.getvalue())
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/myproposal.h b/myproposal.h
+index 31d036e..00a8c11 100644
+--- a/myproposal.h
++++ b/myproposal.h
+@@ -24,21 +24,18 @@
+  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
++/*
++ * Experimental downstream transport policy: hybrid post-quantum key exchange
++ * and AES-256-GCM are the defaults for both endpoints. These are defaults,
++ * not an algorithm ban: explicit ssh_config/sshd_config settings can override
++ * them. The upstream cryptographic implementations and protocol are unchanged.
++ */
+ #define KEX_SERVER_KEX	\
+ 	"mlkem768x25519-sha256," \
+ 	"sntrup761x25519-sha512," \
+-	"sntrup761x25519-sha512@openssh.com," \
+-	"curve25519-sha256," \
+-	"curve25519-sha256@libssh.org," \
+-	"ecdh-sha2-nistp256," \
+-	"ecdh-sha2-nistp384," \
+-	"ecdh-sha2-nistp521" \
++	"sntrup761x25519-sha512@openssh.com"
+ 
+-#define KEX_CLIENT_KEX KEX_SERVER_KEX "," \
+-	"diffie-hellman-group-exchange-sha256," \
+-	"diffie-hellman-group16-sha512," \
+-	"diffie-hellman-group18-sha512," \
+-	"diffie-hellman-group14-sha256"
++#define KEX_CLIENT_KEX KEX_SERVER_KEX
+ 
+ #define	KEX_DEFAULT_PK_ALG	\
+ 	"ssh-ed25519-cert-v01@openssh.com," \
+@@ -62,10 +59,7 @@
+ 	"rsa-sha2-256," \
+ 	"ssh-mldsa44-ed25519"
+ 
+-#define	KEX_SERVER_ENCRYPT \
+-	"chacha20-poly1305@openssh.com," \
+-	"aes128-gcm@openssh.com,aes256-gcm@openssh.com," \
+-	"aes128-ctr,aes192-ctr,aes256-ctr"
++#define	KEX_SERVER_ENCRYPT "aes256-gcm@openssh.com"
+ 
+ #define KEX_CLIENT_ENCRYPT KEX_SERVER_ENCRYPT
+ 
+diff --git a/regress/verify-pq-defaults.py b/regress/verify-pq-defaults.py
+new file mode 100644
+index 0000000..bd2a4ac
+--- /dev/null
++++ b/regress/verify-pq-defaults.py
+@@ -0,0 +1,106 @@
++#!/usr/bin/env python3
++"""Check downstream transport defaults in built binaries without connecting.
++
++Run after building ssh and sshd:
++    python3 regress/verify-pq-defaults.py --build-dir .
++
++This intentionally uses empty configuration files. It checks compiled defaults,
++not the operator's effective policy, installed daemon, or a negotiated session.
++Neither ssh -G nor sshd -G opens a listener or establishes a connection.
++"""
++
++import argparse
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++
++EXPECTED_KEX = (
++    "mlkem768x25519-sha256",
++    "sntrup761x25519-sha512",
++    "sntrup761x25519-sha512@openssh.com",
++)
++EXPECTED_CIPHER = "aes256-gcm@openssh.com"
++
++
++def run(binary, *args):
++    result = subprocess.run(
++        [str(binary), *args],
++        check=False,
++        capture_output=True,
++        text=True,
++        timeout=15,
++        env={**os.environ, "LC_ALL": "C"},
++    )
++    if result.returncode:
++        raise RuntimeError(
++            f"{binary.name} configuration check failed ({result.returncode}): "
++            f"{result.stderr.strip()}"
++        )
++    return result.stdout
++
++
++def verify_config(label, output):
++    values = {}
++    for line in output.splitlines():
++        fields = line.split(None, 1)
++        name = fields[0].lower() if fields else ""
++        if len(fields) == 2 and name in ("kexalgorithms", "ciphers"):
++            if name in values:
++                raise RuntimeError(f"{label}: duplicate {name} output")
++            values[name] = fields[1]
++    expected = {
++        "kexalgorithms": ",".join(EXPECTED_KEX),
++        "ciphers": EXPECTED_CIPHER,
++    }
++    for name, value in expected.items():
++        if values.get(name) != value:
++            raise RuntimeError(
++                f"{label}: {name} expected {value!r}, got {values.get(name)!r}"
++            )
++    print(f"PASS: {label} defaults require hybrid PQ KEX and AES-256-GCM")
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument(
++        "--build-dir", type=Path, default=Path(__file__).resolve().parents[1]
++    )
++    args = parser.parse_args()
++    build_dir = args.build_dir.resolve()
++    client = build_dir / "ssh"
++    server = build_dir / "sshd"
++    for binary in (client, server):
++        if not binary.is_file() or not os.access(binary, os.X_OK):
++            raise RuntimeError(f"Build the executable first: {binary}")
++
++    # -F /dev/null excludes both user and system client configuration. The
++    # reserved .invalid name plus disabled canonicalization need no DNS lookup.
++    client_output = run(
++        client, "-G", "-F", os.devnull,
++        "-o", "CanonicalizeHostname=no", "pq-policy.invalid",
++    )
++    # -G exits after parsing and expanding configuration, before host key loading
++    # or privilege-separation setup. Do not substitute daemon startup or -D.
++    server_output = run(server, "-G", "-f", os.devnull)
++    verify_config("client", client_output)
++    verify_config("server", server_output)
++
++    supported_kex = set(run(client, "-Q", "kex").splitlines())
++    supported_ciphers = set(run(client, "-Q", "cipher").splitlines())
++    if not set(EXPECTED_KEX).issubset(supported_kex):
++        raise RuntimeError("The binary lacks a required hybrid PQ KEX")
++    if EXPECTED_CIPHER not in supported_ciphers:
++        raise RuntimeError("The binary lacks AES-256-GCM support")
++    print("PASS: required algorithms are available in the built client")
++    print("Only compiled defaults were verified; explicit configuration can override them.")
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        sys.exit(main())
++    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
++        print(f"FAIL: {error}", file=sys.stderr)
++        sys.exit(1)
+diff --git a/version.h b/version.h
+index f789580..1cc5a1b 100644
+--- a/version.h
++++ b/version.h
+@@ -2,5 +2,5 @@
+ 
+ #define SSH_VERSION	"OpenSSH_10.6"
+ 
+-#define SSH_PORTABLE	"p2"
++#define SSH_PORTABLE	"p2-qrs0.1"
+ #define SSH_RELEASE	SSH_VERSION SSH_PORTABLE

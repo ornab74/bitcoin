@@ -113,6 +113,7 @@ public:
     FlatSigningProvider m_external_provider;
     //! Version
     uint32_t m_version = DEFAULT_WALLET_TX_VERSION;
+    uint256 m_split_domain;
     //! Locktime
     std::optional<uint32_t> m_locktime;
     //! Caps weight of resulting tx

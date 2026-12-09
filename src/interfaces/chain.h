@@ -34,6 +34,7 @@ enum class MemPoolRemovalReason;
 enum class RBFTransactionState;
 struct bilingual_str;
 struct CBlockLocator;
+struct LabSplitPSBTContext;
 namespace kernel {
 struct ChainstateRole;
 } // namespace kernel
@@ -388,6 +389,10 @@ public:
     //! returns true even after the snapshot is validated, until the next node
     //! restart.
     virtual bool hasAssumedValidChain() = 0;
+
+    //! Atomic private-regtest signing context snapshot. Not provided over IPC.
+    //! Returns false when this chain has no configured private split.
+    virtual bool getLabSplitPSBTContext(LabSplitPSBTContext& context, bool& active, bool& ancestry_valid) { return false; }
 
     //! Get internal node context. Useful for testing, but not
     //! accessible across processes.

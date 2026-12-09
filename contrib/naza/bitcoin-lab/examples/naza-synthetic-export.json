@@ -1,0 +1,13 @@
+{
+  "input": {
+    "location": "SYNTHETIC FIXTURE: no actual location",
+    "road_type": "synthetic example",
+    "weather": "synthetic example",
+    "traffic": "synthetic example",
+    "obstacles": "synthetic example",
+    "sensor_notes": "SYNTHETIC FIXTURE: no device or model was run"
+  },
+  "prompt": "SYNTHETIC FIXTURE for the NAZA JSON adapter. No real scan, model inference, observation, or prediction occurred.",
+  "result": "Medium",
+  "timestamp": "2026-12-09 00:00:00"
+}

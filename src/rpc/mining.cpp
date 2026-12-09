@@ -739,6 +739,9 @@ static RPCMethod getblocktemplate()
 {
     NodeContext& node = EnsureAnyNodeContext(request.context);
     ChainstateManager& chainman = EnsureChainman(node);
+    if (chainman.GetConsensus().lab_split) {
+        throw JSONRPCError(RPC_MISC_ERROR, "Lab split getblocktemplate is unsupported; use internal regtest generation");
+    }
     Mining& miner = EnsureMining(node);
 
     std::string strMode = "template";

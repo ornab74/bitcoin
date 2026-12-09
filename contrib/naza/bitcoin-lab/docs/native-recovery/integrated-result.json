@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/recoveryctl.py",
+    "test",
+    "--report",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated-report.json",
+    "--naza-python",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 9.573,
+  "report": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated-report.json",
+  "log": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated.log",
+  "source_lock_sha256_before": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103",
+  "source_lock_sha256_after": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103",
+  "feature_sha256": "b9c59eb2e19e1356528b669a757fd67b23039ed42513aafe957f4c1ee848ab66"
+}

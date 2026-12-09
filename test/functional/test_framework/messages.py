@@ -91,7 +91,7 @@ TX_MAX_STANDARD_VERSION = 3
 MAGIC_BYTES = {
     "mainnet": b"\xf9\xbe\xb4\xd9",
     "testnet4": b"\x1c\x16\x3f\x28",
-    "regtest": b"\xfa\xbf\xb5\xda",
+    "regtest": b"\xb7\xc3\x1d\xe4",
     "signet": b"\x0a\x03\xcf\x40",
 }
 
@@ -615,17 +615,19 @@ class CTxWitness:
 
 
 class CTransaction:
-    __slots__ = ("nLockTime", "version", "vin", "vout", "wit")
+    __slots__ = ("nLockTime", "version", "vin", "vout", "wit", "split_domain")
 
     def __init__(self, tx=None):
         if tx is None:
             self.version = 2
+            self.split_domain = 0
             self.vin = []
             self.vout = []
             self.wit = CTxWitness()
             self.nLockTime = 0
         else:
             self.version = tx.version
+            self.split_domain = tx.split_domain
             self.vin = copy.deepcopy(tx.vin)
             self.vout = copy.deepcopy(tx.vout)
             self.nLockTime = tx.nLockTime
@@ -644,24 +646,35 @@ class CTransaction:
                 self.vout = deser_vector(f, CTxOut)
         else:
             self.vout = deser_vector(f, CTxOut)
-        if flags != 0:
+        if flags & 1:
             self.wit.vtxinwit = [CTxInWitness() for _ in range(len(self.vin))]
             self.wit.deserialize(f)
+            if self.wit.is_null():
+                raise ValueError("Superfluous witness record")
         else:
             self.wit = CTxWitness()
+        self.split_domain = deser_uint256(f) if flags & 2 else 0
+        if flags & 2 and not self.split_domain:
+            raise ValueError("Null lab split domain")
+        if flags & ~3:
+            raise ValueError("Unknown transaction optional data")
         self.nLockTime = int.from_bytes(f.read(4), "little")
 
     def serialize_without_witness(self):
         r = b""
         r += self.version.to_bytes(4, "little")
+        if self.split_domain:
+            r += b"\x00\x02"
         r += ser_vector(self.vin)
         r += ser_vector(self.vout)
+        if self.split_domain:
+            r += ser_uint256(self.split_domain)
         r += self.nLockTime.to_bytes(4, "little")
         return r
 
     # Only serialize with witness when explicitly called for
     def serialize_with_witness(self):
-        flags = 0
+        flags = 2 if self.split_domain else 0
         if not self.wit.is_null():
             flags |= 1
         r = b""
@@ -679,6 +692,8 @@ class CTransaction:
                 for _ in range(len(self.wit.vtxinwit), len(self.vin)):
                     self.wit.vtxinwit.append(CTxInWitness())
             r += self.wit.serialize()
+        if self.split_domain:
+            r += ser_uint256(self.split_domain)
         r += self.nLockTime.to_bytes(4, "little")
         return r
 

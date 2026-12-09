@@ -1,0 +1,46 @@
+{
+  "source": "ornab74/naza",
+  "ref": "cda555bd99d41266518ddb4a532f3a56dc52a90b",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    },
+    {
+      "path": "deploy/naza-rotation.service",
+      "blob": "34d0ee27e24c81b752044902b3f03357983293ac"
+    },
+    {
+      "path": "deploy/naza-rotation.timer",
+      "blob": "a2da8374360ce30692513796c67defae6d51d661"
+    },
+    {
+      "path": "docs/DAILY_KEY_ROTATION.md",
+      "blob": "40048d95c492857316a6b87d3aaeffabd6990351"
+    },
+    {
+      "path": "examples/rotation-config.json",
+      "blob": "89a9d84ef3b13efe1e0d686526620011ad569381"
+    },
+    {
+      "path": "naza_node.py",
+      "blob": "2f01c1f1a5886d472ab8b594840c6b7ccdd4fe65"
+    },
+    {
+      "path": "naza_rotate.py",
+      "blob": "81f121900d4cac838ffcaa2f656461f933485d8f"
+    },
+    {
+      "path": "naza_rotation/__init__.py",
+      "blob": "bc526f74c122d02ab6de8a0cc8fbdac6965f4137"
+    },
+    {
+      "path": "naza_rotation/controller.py",
+      "blob": "51bfb31e6186415b0989894d4179e2cd53dbe730"
+    },
+    {
+      "path": "naza_rotation/demo.py",
+      "blob": "64afb37ce549f2f7692ca026ba637fdbb4ad7cad"
+    }
+  ]
+}

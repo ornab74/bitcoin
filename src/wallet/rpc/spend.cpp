@@ -10,6 +10,7 @@
 #include <policy/policy.h>
 #include <policy/truc_policy.h>
 #include <rpc/rawtransaction_util.h>
+#include <rpc/labsplit_psbt.h>
 #include <rpc/util.h>
 #include <script/script.h>
 #include <util/rbf.h>
@@ -95,6 +96,8 @@ std::set<int> InterpretSubtractFeeFromOutputInstructions(const UniValue& sffo_in
 
 static UniValue FinishTransaction(const std::shared_ptr<CWallet> pwallet, const UniValue& options, CMutableTransaction& rawTx)
 {
+    const auto lab_context = ActiveLabSplitPSBTContext(pwallet->chain());
+    if (lab_context || !rawTx.split_domain.IsNull()) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split send/sendall is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
     bool can_anti_fee_snipe = !options.exists("locktime");
 
     for (const CTxIn& tx_in : rawTx.vin) {
@@ -170,6 +173,7 @@ static void PreventOutdatedOptions(const UniValue& options)
 
 UniValue SendMoney(CWallet& wallet, const CCoinControl &coin_control, std::vector<CRecipient> &recipients, std::optional<std::string> comment, std::optional<std::string> comment_to, bool verbose)
 {
+    if (ActiveLabSplitPSBTContext(wallet.chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split automatic sending is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
     EnsureWalletIsUnlocked(wallet);
 
     // This function is only used by sendtoaddress and sendmany.
@@ -972,6 +976,11 @@ static RPCMethod bumpfee_helper(std::string method_name)
         "It may add a new change output if one does not already exist.\n"
         "All inputs in the original transaction will be included in the replacement transaction.\n"
         "The command will fail if the wallet or mempool contains a transaction that spends one of T's outputs.\n"
+        + std::string(want_psbt ? "For an active private lab split, fee_rate and original_change_index are required.\n"
+                                 "The original must be in the current mempool, and the designated change must belong to this wallet.\n"
+                                 "Private replacements preserve all inputs, sequences, version, locktime and other outputs;\n"
+                                 "only designated change is reduced or removed. No new inputs or output overrides are allowed.\n"
+                                 "The result is unsigned and must be reviewed and authorized again by the owners.\n" : "") +
         "By default, the new fee will be calculated automatically using the estimatesmartfee RPC.\n"
         "The user can specify a confirmation target for estimatesmartfee.\n"
         "Alternatively, the user can specify a fee rate in " + CURRENCY_ATOM + "/vB for the new transaction.\n"
@@ -1036,6 +1045,7 @@ static RPCMethod bumpfee_helper(std::string method_name)
 {
     std::shared_ptr<CWallet> const pwallet = GetWalletForJSONRPCRequest(request);
     if (!pwallet) return UniValue::VNULL;
+    if (!want_psbt && ActiveLabSplitPSBTContext(pwallet->chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split automatic fee bumping is unsupported; use psbtbumpfee and owner signing");
 
     if (pwallet->IsWalletFlagSet(WALLET_FLAG_DISABLE_PRIVATE_KEYS) && !pwallet->IsWalletFlagSet(WALLET_FLAG_EXTERNAL_SIGNER) && !want_psbt) {
         throw JSONRPCError(RPC_WALLET_ERROR, "bumpfee is not available with wallets that have private keys disabled. Use psbtbumpfee instead.");
@@ -1106,6 +1116,15 @@ static RPCMethod bumpfee_helper(std::string method_name)
 
     LOCK(pwallet->cs_wallet);
 
+    const auto lab_context = ActiveLabSplitPSBTContext(pwallet->chain());
+    if (lab_context) {
+        if (!want_psbt) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split automatic fee bumping is unsupported; use psbtbumpfee and owner signing");
+        if (!coin_control.m_feerate || !original_change_index) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split fee replacement requires explicit fee_rate and original_change_index");
+        if (!outputs.empty()) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split fee replacement does not allow output overrides");
+        if (coin_control.m_signal_bip125_rbf == false) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split fee replacement preserves input sequences; replaceable=false is unsupported");
+        coin_control.m_split_domain = lab_context->chain_id;
+    }
+
     EnsureWalletIsUnlocked(*pwallet);
 
 
@@ -1151,11 +1170,18 @@ static RPCMethod bumpfee_helper(std::string method_name)
 
         result.pushKV("txid", txid.GetHex());
     } else {
-        PartiallySignedTransaction psbtx(mtx, psbt_version);
+        PartiallySignedTransaction psbtx(mtx, psbt_version, lab_context);
         bool complete = false;
-        const auto err{pwallet->FillPSBT(psbtx, {.sign = false, .bip32_derivs = true}, complete)};
+        const auto err{pwallet->FillPSBT(psbtx, {.sign = false, .finalize = !lab_context.has_value(), .bip32_derivs = true}, complete)};
         CHECK_NONFATAL(!err);
         CHECK_NONFATAL(!complete);
+        if (lab_context) {
+            CheckActiveLabSplitPSBT(psbtx, pwallet->chain());
+            if (!pwallet->chain().isInMempool(hash)) throw JSONRPCError(RPC_WALLET_ERROR, "Original lab split transaction is no longer in the mempool");
+            for (const auto& input : psbtx.inputs) {
+                if (input.HasSignatures() || !input.m_musig2_pubnonces.empty()) throw JSONRPCError(RPC_WALLET_ERROR, "Lab split fee replacement must be unsigned and contain no MuSig2 nonce state");
+            }
+        }
         DataStream ssTx{};
         ssTx << psbtx;
         result.pushKV("psbt", EncodeBase64(ssTx.str()));
@@ -1265,6 +1291,7 @@ RPCMethod send()
         {
             std::shared_ptr<CWallet> const pwallet = GetWalletForJSONRPCRequest(request);
             if (!pwallet) return UniValue::VNULL;
+    if (ActiveLabSplitPSBTContext(pwallet->chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split send/sendall is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
 
             UniValue options{request.params[4].isNull() ? UniValue::VOBJ : request.params[4]};
             InterpretFeeEstimationInstructions(/*conf_target=*/request.params[1], /*estimate_mode=*/request.params[2], /*fee_rate=*/request.params[3], options);
@@ -1378,6 +1405,7 @@ RPCMethod sendall()
         {
             std::shared_ptr<CWallet> const pwallet{GetWalletForJSONRPCRequest(request)};
             if (!pwallet) return UniValue::VNULL;
+    if (ActiveLabSplitPSBTContext(pwallet->chain())) throw JSONRPCError(RPC_INVALID_PARAMETER, "Lab split send/sendall is unsupported; use walletcreatefundedpsbt and walletprocesspsbt");
             // Make sure the results are valid at least up to the most recent block
             // the user could have gotten from another RPC command prior to now
             pwallet->BlockUntilSyncedToCurrentChain();
@@ -1635,6 +1663,7 @@ RPCMethod walletprocesspsbt()
         throw JSONRPCError(RPC_DESERIALIZATION_ERROR, strprintf("TX decode failed %s", util::ErrorString(psbt_res).original));
     }
     PartiallySignedTransaction psbtx = *psbt_res;
+    CheckActiveLabSplitPSBT(psbtx, wallet.chain());
 
     // Get the sighash type
     std::optional<int> nHashType = ParseSighashString(request.params[2]);
@@ -1645,6 +1674,7 @@ RPCMethod walletprocesspsbt()
     bool finalize = request.params[4].isNull() ? true : request.params[4].get_bool();
     bool complete = true;
 
+    if (sign && psbtx.m_lab_split && wallet.IsWalletFlagSet(WALLET_FLAG_EXTERNAL_SIGNER)) throw JSONRPCError(RPC_INVALID_PARAMETER, "Private lab split PSBT external signing is unsupported");
     if (sign) EnsureWalletIsUnlocked(*pwallet);
 
     const auto err{wallet.FillPSBT(psbtx, {.sign = sign, .sighash_type = nHashType, .finalize = finalize, .bip32_derivs = bip32derivs}, complete)};
@@ -1769,6 +1799,11 @@ RPCMethod walletcreatefundedpsbt()
     const UniValue &replaceable_arg = options["replaceable"];
     const bool rbf{replaceable_arg.isNull() ? wallet.m_signal_rbf : replaceable_arg.get_bool()};
     CMutableTransaction rawTx = ConstructTransaction(request.params[0], request.params[1], request.params[2], rbf, coin_control.m_version);
+    const auto lab_context = ActiveLabSplitPSBTContext(wallet.chain());
+    if (lab_context) {
+        rawTx.split_domain = lab_context->chain_id;
+        coin_control.m_split_domain = lab_context->chain_id;
+    }
     UniValue outputs(UniValue::VOBJ);
     outputs = NormalizeOutputs(request.params[1]);
     std::vector<CRecipient> recipients = CreateRecipients(
@@ -1793,7 +1828,7 @@ RPCMethod walletcreatefundedpsbt()
         throw JSONRPCError(RPC_INVALID_PARAMETER, "The PSBT version can only be 2 or 0");
     }
 
-    PartiallySignedTransaction psbtx(CMutableTransaction(*txr.tx), psbt_version);
+    PartiallySignedTransaction psbtx(CMutableTransaction(*txr.tx), psbt_version, lab_context);
 
     // Fill transaction with out data but don't sign
     bool bip32derivs = request.params[4].isNull() ? true : request.params[4].get_bool();

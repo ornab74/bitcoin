@@ -176,10 +176,13 @@ struct CMutableTransaction;
 
 struct TransactionSerParams {
     const bool allow_witness;
+    const bool allow_domain{true};
     SER_PARAMS_OPFUNC
 };
 inline constexpr TransactionSerParams TX_WITH_WITNESS{.allow_witness = true};
 inline constexpr TransactionSerParams TX_NO_WITNESS{.allow_witness = false};
+// Read incomplete legacy transactions without interpreting an empty vin as flags.
+inline constexpr TransactionSerParams TX_LEGACY_NO_WITNESS{.allow_witness = false, .allow_domain = false};
 
 /**
  * Basic transaction serialization format:
@@ -204,12 +207,13 @@ void UnserializeTransaction(TxType& tx, Stream& s, const TransactionSerParams& p
     const bool fAllowWitness = params.allow_witness;
 
     s >> tx.version;
+    tx.split_domain.SetNull();
     unsigned char flags = 0;
     tx.vin.clear();
     tx.vout.clear();
     /* Try to read the vin. In case the dummy is there, this will be read as an empty vector. */
     s >> tx.vin;
-    if (tx.vin.size() == 0 && fAllowWitness) {
+    if (tx.vin.size() == 0 && (fAllowWitness || params.allow_domain)) {
         /* We read a dummy or an empty vin. */
         s >> flags;
         if (flags != 0) {
@@ -231,6 +235,11 @@ void UnserializeTransaction(TxType& tx, Stream& s, const TransactionSerParams& p
             throw std::ios_base::failure("Superfluous witness record");
         }
     }
+    if ((flags & 2) && params.allow_domain) {
+        flags ^= 2;
+        s >> tx.split_domain;
+        if (tx.split_domain.IsNull()) throw std::ios_base::failure("Null lab split domain");
+    }
     if (flags) {
         /* Unknown flag in the serialization */
         throw std::ios_base::failure("Unknown transaction optional data");
@@ -245,6 +254,7 @@ void SerializeTransaction(const TxType& tx, Stream& s, const TransactionSerParam
 
     s << tx.version;
     unsigned char flags = 0;
+    if (!tx.split_domain.IsNull()) flags |= 2;
     // Consistency check
     if (fAllowWitness) {
         /* Check whether witnesses need to be serialized. */
@@ -265,6 +275,7 @@ void SerializeTransaction(const TxType& tx, Stream& s, const TransactionSerParam
             s << tx.vin[i].scriptWitness.stack;
         }
     }
+    if (flags & 2) s << tx.split_domain;
     s << tx.nLockTime;
 }
 
@@ -298,6 +309,7 @@ public:
     const std::vector<CTxOut> vout;
     const uint32_t version;
     const uint32_t nLockTime;
+    const uint256 split_domain;
 
 private:
     /** Memory only. */
@@ -353,6 +365,7 @@ public:
     {
         return nLockTime == other.nLockTime &&
             version == other.version &&
+            split_domain == other.split_domain &&
             vout == other.vout &&
             std::ranges::equal(vin, other.vin, [&opts](const CTxIn& self, const CTxIn& other) {
                 return self.prevout == other.prevout &&
@@ -374,6 +387,7 @@ struct CMutableTransaction
     std::vector<CTxOut> vout;
     uint32_t version;
     uint32_t nLockTime;
+    uint256 split_domain;
 
     explicit CMutableTransaction();
     explicit CMutableTransaction(const CTransaction& tx);

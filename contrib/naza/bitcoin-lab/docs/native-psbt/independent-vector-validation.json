@@ -1,0 +1,178 @@
+{
+  "schema": "bitcoin-innovation-lab/independent-lpsbt-vector-validation/v1",
+  "success": true,
+  "scope": "Fresh independent byte/context reconstruction and actual hybrid-signature verification over retained native artifacts",
+  "native_report_sha256": "89c270aec34ed6a995910bf2f7056a60cbe4138b6bc953d89802bd1493e9a773",
+  "manifest_hash": "34fe6968dce1d2cdb7d072a4db5577cf4fcb9d733e038ddb2d99726f802aa7de",
+  "chain_id": "f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd",
+  "activation_height": 104,
+  "vector_count": 9,
+  "version_counts": {
+    "0": 5,
+    "2": 4
+  },
+  "vectors": [
+    {
+      "name": "inherited-legacy-v0",
+      "version": 0,
+      "bytes": 657,
+      "sha256": "d4ce74be67f168f3e66a959fa3b6e83df3e30848e8e4778b0ca5770b6fada0b8",
+      "unsigned_txid": "f54968776d646b38f1a8fd332e6257054edda948ab57d7a1780a3fc865361c52",
+      "psbt_unique_id": "f54968776d646b38f1a8fd332e6257054edda948ab57d7a1780a3fc865361c52",
+      "unsigned_intent_digest": "706c4aebc4c4044ea5436021d8c2a5b3f01db8941295984b2ef3dd1bdcc56323",
+      "fee_from_txid_bound_prevouts_sats": 1000000,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "funded-segwit-v0",
+      "version": 0,
+      "bytes": 867,
+      "sha256": "5923b57ed27ba8d815eeaca4d7fd52106f089a6eb3358e68ec5108e53dceb45b",
+      "unsigned_txid": "ed93c942aea82cbc657a3baa7867b33fb9fa969cfaf778e3921d4caec0714857",
+      "psbt_unique_id": "ed93c942aea82cbc657a3baa7867b33fb9fa969cfaf778e3921d4caec0714857",
+      "unsigned_intent_digest": "37296c4694b6b678b2cc29db43f154589b4b4b912d9f26eb169057164dbd3d38",
+      "fee_from_txid_bound_prevouts_sats": 348,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "signed-segwit-v0",
+      "version": 0,
+      "bytes": 974,
+      "sha256": "9872e6d559cb4f485b61ec5a32229855fa6dffb0140fee42f59f50c0bf3de51b",
+      "unsigned_txid": "ed93c942aea82cbc657a3baa7867b33fb9fa969cfaf778e3921d4caec0714857",
+      "psbt_unique_id": "ed93c942aea82cbc657a3baa7867b33fb9fa969cfaf778e3921d4caec0714857",
+      "unsigned_intent_digest": "37296c4694b6b678b2cc29db43f154589b4b4b912d9f26eb169057164dbd3d38",
+      "fee_from_txid_bound_prevouts_sats": 348,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "funded-taproot-v2",
+      "version": 2,
+      "bytes": 514,
+      "sha256": "b07ca946ea3ed97cbe2ee421e846ea12abf0eb6edda5a58a03ba7cbbea11958b",
+      "unsigned_txid": "61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea",
+      "psbt_unique_id": "c630db40ff747e9788ae30efb2ecafc3825f62a24d907053bfa986de85ddbeca",
+      "unsigned_intent_digest": "de915850700b8cc0e489765e7f38113a145fdc292d43fd60cf1061aaae30f6b6",
+      "fee_from_txid_bound_prevouts_sats": null,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "signed-taproot-v2",
+      "version": 2,
+      "bytes": 581,
+      "sha256": "26871a06744a1d1cb65e70e20c0330cef655d50a689508a2255d76ded8bc7e41",
+      "unsigned_txid": "61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea",
+      "psbt_unique_id": "c630db40ff747e9788ae30efb2ecafc3825f62a24d907053bfa986de85ddbeca",
+      "unsigned_intent_digest": "de915850700b8cc0e489765e7f38113a145fdc292d43fd60cf1061aaae30f6b6",
+      "fee_from_txid_bound_prevouts_sats": null,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "multisig-v0-combined",
+      "version": 0,
+      "bytes": 1067,
+      "sha256": "1665a618ada36a6c3b5be9604c9f9e5f951d7d80085288d0c99669282de41239",
+      "unsigned_txid": "69f05afd953c28ac8dbace468e2fa0ddba57e6acbcb8693b0702de2f700e24a1",
+      "psbt_unique_id": "69f05afd953c28ac8dbace468e2fa0ddba57e6acbcb8693b0702de2f700e24a1",
+      "unsigned_intent_digest": "f0571580609c99b95a4501f15e6a559f4d860fe8f3bde0d82e2e1a6cb675fbff",
+      "fee_from_txid_bound_prevouts_sats": 404,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "multisig-v2-combined",
+      "version": 2,
+      "bytes": 1067,
+      "sha256": "ccb6bd1bafb353b560cf96e4e989e686064afafe70886b936b2bb39a4635c6c2",
+      "unsigned_txid": "bf25626d992441dc5d4a738de9348ae5113d72cd22b49b027bbcfbbd3a0b98cc",
+      "psbt_unique_id": "58a739b5e2a2ec0bbffca1bfb384059f0ab42116b53b80ac830b958bd81bee46",
+      "unsigned_intent_digest": "1ff9a771054bc5865a32b50fac515488a9430d666a71a37f27ba55c957f76dbe",
+      "fee_from_txid_bound_prevouts_sats": 404,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "joined-unsigned-v0",
+      "version": 0,
+      "bytes": 295,
+      "sha256": "4d9f69784a95c68484eb34e43ad64aa2a18da957758d4407645041e0f8498721",
+      "unsigned_txid": "6329bdce4c4031bece68dba95936139300ee3633f63790b98016a5fe0bdb0dbd",
+      "psbt_unique_id": "6329bdce4c4031bece68dba95936139300ee3633f63790b98016a5fe0bdb0dbd",
+      "unsigned_intent_digest": "3cfc5b2e0b2d5dcf37be35da3e6aa84690cee81e38bc633d8246a7bfcb0a1e9a",
+      "fee_from_txid_bound_prevouts_sats": null,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    },
+    {
+      "name": "intent-advisory-anchor-v2",
+      "version": 2,
+      "bytes": 970,
+      "sha256": "4e7bbd65b42026cb99ecbe8c66b8712812caadd51d04899549cde6e9b71d2495",
+      "unsigned_txid": "63c8606736ef4dc9d7842bb629e1fff46130018e5fbe4d55baa96e9805aa0f6c",
+      "psbt_unique_id": "9ef7912f75b3aec4f787d87d4a537dd433655f1fb3ffe148341798baa90c0a97",
+      "unsigned_intent_digest": "1bb516749566b1909c5c47546563001f4e9cec56ef454d4fbcd0f50ffca5d7e5",
+      "fee_from_txid_bound_prevouts_sats": 442,
+      "matches_recorded_native_checked_review": true,
+      "binary_base64_agree": true
+    }
+  ],
+  "funded_signed_pairs": [
+    {
+      "workflow": "segwit-v0",
+      "unsigned_intent_preserved": true,
+      "unsigned_bytes_and_txid_preserved": true,
+      "exact_container_and_review_subject_changed": true
+    },
+    {
+      "workflow": "taproot-v2",
+      "unsigned_intent_preserved": true,
+      "unsigned_bytes_and_txid_preserved": true,
+      "exact_container_and_review_subject_changed": true
+    }
+  ],
+  "hybrid_binding_verifications": [
+    {
+      "vector": "funded-taproot-v2",
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "reviewer_key_quorum": 3,
+      "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+      "unsigned_intent_digest": "de915850700b8cc0e489765e7f38113a145fdc292d43fd60cf1061aaae30f6b6",
+      "container_sha256": "b07ca946ea3ed97cbe2ee421e846ea12abf0eb6edda5a58a03ba7cbbea11958b"
+    },
+    {
+      "vector": "signed-taproot-v2",
+      "status": "AUTHENTICATED_INTENT_ADVISORY",
+      "reviewer_key_quorum": 3,
+      "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+      "unsigned_intent_digest": "de915850700b8cc0e489765e7f38113a145fdc292d43fd60cf1061aaae30f6b6",
+      "container_sha256": "26871a06744a1d1cb65e70e20c0330cef655d50a689508a2255d76ded8bc7e41"
+    }
+  ],
+  "signature_verification_height": 105,
+  "height_source": "recorded native final_height; no fresh RPC query",
+  "intent_certificate": {
+    "sha256_exact_file_bytes_including_final_newline": "63656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6",
+    "receipt_and_report_hashes_match": true,
+    "zero_value_nzar_output_present_exactly_once": true,
+    "anchor_transaction": "63c8606736ef4dc9d7842bb629e1fff46130018e5fbe4d55baa96e9805aa0f6c",
+    "reviewed_transaction": "61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea",
+    "proof_header_hash_matches_receipt": true,
+    "native_report_records_active_chain_and_merkle_verification_after_reindex": true
+  },
+  "first_certificate_sha256": "df1e34f73ecd281728b131e4dc7672d37628e49228a59872c84134e1a1b3ea47",
+  "first_certificate_receipt_and_output_match": true,
+  "authority": {
+    "spending_authority": false,
+    "consensus_authority": false,
+    "original_naza_model_executed": false,
+    "physical_claim_verified": false
+  },
+  "evidence_boundary": "Fresh parser outputs equal saved vector reviews. The native scenario compared each saved review txid and PSBT unique ID to decodepsbt RPC before publication. This check did not rerun native nodes, script validation, or full Merkle-proof verification.",
+  "inspector_source_sha256": "197e1d655cea92b0318a02fe815c6f46c2874a545c04a332aeb6c4a2e2e26c3f",
+  "binding_source_sha256": "110d9e9ba18f3d4551b799f1ba24434f5abfd7053a3f97a7ac890f32b0cba05a"
+}

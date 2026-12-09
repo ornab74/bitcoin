@@ -1,0 +1,43 @@
+2026-12-09T10:04:18.831457Z TestFramework (INFO): PRNG seed is: 8431694201365018319
+2026-12-09T10:04:18.882207Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/wallet-bumpfee-nodes
+2026-12-09T10:04:20.022200Z TestFramework (INFO): Mining blocks...
+2026-12-09T10:04:21.217122Z TestFramework (INFO): Running tests
+2026-12-09T10:04:21.217967Z TestFramework (INFO): Test simple bumpfee: default
+2026-12-09T10:04:24.295994Z TestFramework (INFO): Test simple bumpfee: fee_rate
+2026-12-09T10:04:26.329555Z TestFramework (INFO): Test simple bumpfee: new_outputs
+2026-12-09T10:04:28.362311Z TestFramework (INFO): Test invalid parameters
+2026-12-09T10:04:29.377571Z TestFramework (INFO): Test invalid fee rate settings
+2026-12-09T10:04:29.384841Z TestFramework (INFO): Test explicit fee rate raises RPC error if both fee_rate and conf_target are passed
+2026-12-09T10:04:29.385216Z TestFramework (INFO): Test explicit fee rate raises RPC error if both fee_rate and estimate_mode are passed
+2026-12-09T10:04:29.385689Z TestFramework (INFO): Test invalid conf_target settings
+2026-12-09T10:04:29.386026Z TestFramework (INFO): Test invalid estimate_mode settings
+2026-12-09T10:04:29.388341Z TestFramework (INFO): Test invalid outputs values
+2026-12-09T10:04:29.389367Z TestFramework (INFO): Test original_change_index option
+2026-12-09T10:04:29.390351Z TestFramework (INFO): Test outputs and original_change_index cannot both be provided
+2026-12-09T10:04:29.397910Z TestFramework (INFO): Test that segwit-sourcing bumpfee works
+2026-12-09T10:04:29.423080Z TestFramework (INFO): Test that we can replace a non RBF transaction
+2026-12-09T10:04:29.441756Z TestFramework (INFO): Test that it cannot bump fee if non-owned inputs are included
+2026-12-09T10:04:29.449064Z TestFramework (INFO): Test that psbtbumpfee works for non-owned inputs
+2026-12-09T10:04:29.472590Z TestFramework (INFO): Test that fee cannot be bumped when it has descendant
+2026-12-09T10:04:29.506091Z TestFramework (INFO): Test that fee can be bumped when it has abandoned descendant
+2026-12-09T10:04:31.762714Z TestFramework (INFO): Test that bumped output that is dust is dropped to fee
+2026-12-09T10:04:31.777889Z TestFramework (INFO): Test that PSBT is returned for bumpfee in watchonly wallets
+2026-12-09T10:04:32.890084Z TestFramework (INFO): Test that re-bumping the original tx fails, but bumping successor works
+2026-12-09T10:04:32.906837Z TestFramework (INFO): Test that re-bumping non-replaceable passes
+2026-12-09T10:04:32.974017Z TestFramework (INFO): Test that bumping tx with already spent coin fails
+2026-12-09T10:04:32.988267Z TestFramework (INFO): Test that unconfirmed outputs from bumped txns are not spendable
+2026-12-09T10:04:33.021298Z TestFramework (INFO): Test that bumped txn metadata persists to new txn record
+2026-12-09T10:04:33.262586Z TestFramework (INFO): Test that locked wallet cannot bump txn
+2026-12-09T10:04:33.378946Z TestFramework (INFO): Test that the same change addresses is used for the replacement transaction when possible
+2026-12-09T10:04:33.402224Z TestFramework (INFO): Test that bumpfee fails when it hits -maxtxfee
+2026-12-09T10:04:35.532844Z TestFramework (INFO): Testing small output with feerate bump succeeds
+2026-12-09T10:04:35.655707Z TestFramework (INFO): Keep bumping until transaction fee out-spends non-destination value
+2026-12-09T10:04:36.137204Z TestFramework (INFO): Test that bumpfee fails when there are no available confirmed outputs
+2026-12-09T10:04:36.328239Z TestFramework (INFO): Test that bumpfee can send coins back to yourself
+2026-12-09T10:04:37.432836Z TestFramework (INFO): Test the original_change_index option
+2026-12-09T10:04:37.450003Z TestFramework (INFO): Test that single output txs can be bumped
+2026-12-09T10:04:38.514098Z TestFramework (INFO): Test that feerate checks use replaced outputs
+2026-12-09T10:04:38.602592Z TestFramework (INFO): Test that bumpfee with fee_rate ignores walletincrementalrelayfee
+2026-12-09T10:04:39.700955Z TestFramework (INFO): Stopping nodes
+2026-12-09T10:04:39.853755Z TestFramework (INFO): Cleaning up /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/wallet-bumpfee-nodes on exit
+2026-12-09T10:04:39.853825Z TestFramework (INFO): Tests successful

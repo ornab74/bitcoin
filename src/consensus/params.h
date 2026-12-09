@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <limits>
 #include <map>
+#include <optional>
 #include <vector>
 
 namespace Consensus {
@@ -85,7 +86,14 @@ struct BIP9Deployment {
 /**
  * Parameters that influence chain consensus.
  */
+struct LabSplitParams {
+    int height;
+    uint256 anchor;
+    uint256 chain_id;
+};
+
 struct Params {
+    std::optional<LabSplitParams> lab_split;
     uint256 hashGenesisBlock;
     int nSubsidyHalvingInterval;
     /**

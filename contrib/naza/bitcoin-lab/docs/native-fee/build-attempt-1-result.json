@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+    "--build",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+    "--parallel",
+    "3"
+  ],
+  "exit_code": 2,
+  "wall_seconds": 709.2,
+  "log": "build-attempt-1.log"
+}

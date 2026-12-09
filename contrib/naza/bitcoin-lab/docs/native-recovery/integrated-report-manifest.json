@@ -1,0 +1,21 @@
+{
+  "schema": "bitcoin-innovation-lab/history-split-manifest/v1",
+  "network": "regtest",
+  "parent_genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "activation_height": 104,
+  "anchor_hash": "5aa4b62db1c0f44a35a5c66f93f49035635faae836cc1ea418a88b0d66162bc0",
+  "nonce": "3131313131313131313131313131313131313131313131313131313131313131",
+  "rules": {
+    "version": 1,
+    "activation": "height-and-parent-anchor",
+    "transaction_wire_flag": 2,
+    "domain_in_base_serialization": true,
+    "signature_tag": "BitcoinInnovationLab/HistorySplit/Sig/v1",
+    "inherited_utxos": "unchanged",
+    "economics": "unchanged-parent-regtest",
+    "proof_of_work": "unchanged-parent-regtest",
+    "naza_authority": "advisory-only"
+  },
+  "chain_id": "a3e0b35ef341c2add7788a5021b7493c6d45489443660b41c192cb94351a2c3b"
+}

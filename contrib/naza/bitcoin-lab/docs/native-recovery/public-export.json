@@ -1,0 +1,139 @@
+{
+  "schema": "bitcoin-innovation-lab/recovery-public-export/v1",
+  "canonical_run_success": true,
+  "exact_public_files_copied": 89,
+  "native_record_files_copied": 19,
+  "container_count": 19,
+  "container_versions": {
+    "0": 6,
+    "2": 13
+  },
+  "recovery_reviews": 6,
+  "source_and_destination_bytes_match": true,
+  "public_files_index_sha256": "e904430ec5aa6396cb56a958be5557d8c4d53ff84e13f8ba87c0fc286e546061",
+  "canonical_report_sha256": "8fc507c6747fdc516cb5ad5bc5d85ae801626a8ff8376f1fbb6abb5d3ab93dd6",
+  "native_records": [
+    {
+      "path": "integrated-report.json",
+      "original_project_path": ".state/recovery-native/integrated-report.json",
+      "bytes": 81862,
+      "sha256": "8fc507c6747fdc516cb5ad5bc5d85ae801626a8ff8376f1fbb6abb5d3ab93dd6"
+    },
+    {
+      "path": "integrated-controller.json",
+      "original_project_path": ".state/recovery-native/integrated-report-controller.json",
+      "bytes": 5160,
+      "sha256": "6115821b74b44d40266453adef1e8a7fec87de76cc148f1a9676b48d15583105"
+    },
+    {
+      "path": "integrated-report-manifest.json",
+      "original_project_path": ".state/recovery-native/integrated-report-manifest.json",
+      "bytes": 907,
+      "sha256": "87265f78cfa4490cae88e28babf8b1e2631338a12c3b5bb4d124e61116dc39c1"
+    },
+    {
+      "path": "integrated-command.json",
+      "original_project_path": ".state/recovery-native/integrated-command.json",
+      "bytes": 395,
+      "sha256": "b408ed5b6f190746d75f2c67a8162e18be9c4607b4c3027929363bbf0d8134c5"
+    },
+    {
+      "path": "integrated-result.json",
+      "original_project_path": ".state/recovery-native/integrated-result.json",
+      "bytes": 977,
+      "sha256": "554796d18f0b92c07c26bdabaf3d8169da7146a3a4ccbc7a57d48e68ce58a02f"
+    },
+    {
+      "path": "integrated.log",
+      "original_project_path": ".state/recovery-native/integrated.log",
+      "bytes": 5756,
+      "sha256": "3b5d49804628c81b827f855b6b354ae18e226c996ada9d7cdc84f606605d310f"
+    },
+    {
+      "path": "python-suite-result.json",
+      "original_project_path": ".state/recovery-native/python-suite-result.json",
+      "bytes": 477,
+      "sha256": "0f65f4ae9a2ffe64ec28cca298f276e636e3f90a813196ca2cc7ab5792acc8c3"
+    },
+    {
+      "path": "python-tests.log",
+      "original_project_path": ".state/recovery-native/python-tests.log",
+      "bytes": 34086,
+      "sha256": "d9f7e9ed3339b5eac4929911d721e6a5e01832deec56605a95758ab4dd4927eb"
+    },
+    {
+      "path": "phase4-preservation.json",
+      "original_project_path": ".state/recovery-native/phase4-preservation.json",
+      "bytes": 835,
+      "sha256": "125ce3c686006a23102a3c4d3c3bf7f7a28e23e999ec4b68f5622acd29b4fc30"
+    },
+    {
+      "path": "development/attempt-1-command.json",
+      "original_project_path": ".state/recovery-native/attempt-1-command.json",
+      "bytes": 917,
+      "sha256": "a0a9b760397d30da0c017c5ed02e0fd1c172a1c4f880c99b92bb9892306d6bed"
+    },
+    {
+      "path": "development/attempt-1-result.json",
+      "original_project_path": ".state/recovery-native/attempt-1-result.json",
+      "bytes": 128,
+      "sha256": "5136ec8299ac824eb328d48bdf800eb20fa0f1d3c66405f1c524c34880398142"
+    },
+    {
+      "path": "development/attempt-1.log",
+      "original_project_path": ".state/recovery-native/attempt-1.log",
+      "bytes": 2092,
+      "sha256": "4e9d2a066e296eea9830f05b94de64be996871a0e8bab4211fcac575ed98d234"
+    },
+    {
+      "path": "development/attempt-2-command.json",
+      "original_project_path": ".state/recovery-native/attempt-2-command.json",
+      "bytes": 917,
+      "sha256": "5cfbd91b967a5999945a8bc40d7a71d997344c46a582c1d67aeaec480bf59128"
+    },
+    {
+      "path": "development/attempt-2-result.json",
+      "original_project_path": ".state/recovery-native/attempt-2-result.json",
+      "bytes": 126,
+      "sha256": "3f47e373f4b03f848869f99d8a3ce087f44d75da66e410e652966e798b3370bc"
+    },
+    {
+      "path": "development/attempt-2.log",
+      "original_project_path": ".state/recovery-native/attempt-2.log",
+      "bytes": 2602,
+      "sha256": "756742330bd7df5f99a731e5e056686485c5f2f15611d0ad98bb42d2aaaee93d"
+    },
+    {
+      "path": "development/attempt-3-command.json",
+      "original_project_path": ".state/recovery-native/attempt-3-command.json",
+      "bytes": 917,
+      "sha256": "9c9ce341aeb0792f0297f1f5c0f3743b2db72dcc1c6ca82b15a49b46782fb27f"
+    },
+    {
+      "path": "development/attempt-3-result.json",
+      "original_project_path": ".state/recovery-native/attempt-3-result.json",
+      "bytes": 128,
+      "sha256": "98a7ceaa83cff6b6e386a6524bf62d83994e5f8d08633b2aa2d8d84319d6745e"
+    },
+    {
+      "path": "development/attempt-3.log",
+      "original_project_path": ".state/recovery-native/attempt-3.log",
+      "bytes": 552,
+      "sha256": "8c0bebe3e960dea0f449661ac97ae9b67ad7ea40b455b2f0327c4206ab99cf26"
+    },
+    {
+      "path": "development/failed-attempt-cleanup.json",
+      "original_project_path": ".state/recovery-native/failed-attempt-cleanup.json",
+      "bytes": 221,
+      "sha256": "e4e7db6851d718fa92ff0c7fd43dd9ad637f88ff82d49289b56c4402492c35e8"
+    }
+  ],
+  "excluded": [
+    "private keys",
+    "wallet databases",
+    "node datadirs",
+    "RPC cookies",
+    "replay-ledger databases",
+    "development attempt transaction bundles"
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "activation": {
+    "anchor": "1e6654f3b2d682d2ed4d382f858c0434cfd85b743b76bf0cd7eb512600bac04b",
+    "chain_id": "f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd",
+    "height": 104
+  },
+  "consensus_authority": false,
+  "file_count": 45,
+  "files": [
+    {
+      "bytes": 21562,
+      "path": "activation-advisory/certificate.json",
+      "sha256": "df1e34f73ecd281728b131e4dc7672d37628e49228a59872c84134e1a1b3ea47"
+    },
+    {
+      "bytes": 428,
+      "path": "activation-advisory/context.json",
+      "sha256": "8b2536e2d0abaf4cb076be29d83ffe23471958a71a691e272d5533cf297ba639"
+    },
+    {
+      "bytes": 813,
+      "path": "activation-advisory/manifest.json",
+      "sha256": "a2ce6e71e6910884efbb575c94b47db54294895adedb142267a5732c20901c0a"
+    },
+    {
+      "bytes": 1849,
+      "path": "activation-advisory/record.json",
+      "sha256": "b4088dd766efc401823967dc9ef6ab75292c19f9181faff8ea43f9b0b6d8a166"
+    },
+    {
+      "bytes": 16755,
+      "path": "activation-advisory/registry.json",
+      "sha256": "8b9f64458f5775db612e98f4e3fc8cb8207a1ee4ed2b39089050e9c68442ba51"
+    },
+    {
+      "bytes": 2257,
+      "path": "activation-advisory/report.json",
+      "sha256": "8ace07a2aa3dfcab4186ab5432e8cbdbfe6e355cde21992512f3d646cb9b5524"
+    },
+    {
+      "bytes": 1157,
+      "path": "funded-segwit-v0.base64.txt",
+      "sha256": "8b39e6743a0bcc1fc9aab77278df2e48b09b13f5c82bf97fec3f375bd25cd915"
+    },
+    {
+      "bytes": 867,
+      "path": "funded-segwit-v0.lpsbt",
+      "sha256": "5923b57ed27ba8d815eeaca4d7fd52106f089a6eb3358e68ec5108e53dceb45b"
+    },
+    {
+      "bytes": 4501,
+      "path": "funded-segwit-v0.review.json",
+      "sha256": "aafcb515c9b3e7f37303953180e60397fce56c11d97a8c36d9d909030c20eb00"
+    },
+    {
+      "bytes": 689,
+      "path": "funded-taproot-v2.base64.txt",
+      "sha256": "a1a7561d49d919781cbd4247ec5823e5e29d14c916a8ddfe2870f46ad505ad79"
+    },
+    {
+      "bytes": 514,
+      "path": "funded-taproot-v2.lpsbt",
+      "sha256": "b07ca946ea3ed97cbe2ee421e846ea12abf0eb6edda5a58a03ba7cbbea11958b"
+    },
+    {
+      "bytes": 4781,
+      "path": "funded-taproot-v2.review.json",
+      "sha256": "8662bed8b7d8d1a40391a752e665ef7590bde32d6d47a6dcaffa4915f0c64665"
+    },
+    {
+      "bytes": 877,
+      "path": "inherited-legacy-v0.base64.txt",
+      "sha256": "d532226e48df678211d1d1a49ccc8cebf1d575f88b45066fe1326d123e59b61b"
+    },
+    {
+      "bytes": 657,
+      "path": "inherited-legacy-v0.lpsbt",
+      "sha256": "d4ce74be67f168f3e66a959fa3b6e83df3e30848e8e4778b0ca5770b6fada0b8"
+    },
+    {
+      "bytes": 5328,
+      "path": "inherited-legacy-v0.review.json",
+      "sha256": "586f6db0649298cf18255265d84eda6e4b3ef433fe1ea6aeaf8c04c9db425311"
+    },
+    {
+      "bytes": 1231,
+      "path": "intent-advisory/anchor-receipt.json",
+      "sha256": "d4caa72c8c077d3861844a83244a11a49c33b7024c07fdb50e9f54c6a96c15ef"
+    },
+    {
+      "bytes": 1203,
+      "path": "intent-advisory/binding.json",
+      "sha256": "a870bea155fa7d6d1d6c8bfd6cd3a4d83f17b6654a1cdeb8f41a5e6f6bc35553"
+    },
+    {
+      "bytes": 21550,
+      "path": "intent-advisory/certificate.json",
+      "sha256": "63656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6"
+    },
+    {
+      "bytes": 416,
+      "path": "intent-advisory/context.json",
+      "sha256": "e468295123a8cac4f2bf10c01a188ceb90bde3ec3a25d12950fb093f8932cd84"
+    },
+    {
+      "bytes": 813,
+      "path": "intent-advisory/manifest.json",
+      "sha256": "a2ce6e71e6910884efbb575c94b47db54294895adedb142267a5732c20901c0a"
+    },
+    {
+      "bytes": 1837,
+      "path": "intent-advisory/record.json",
+      "sha256": "0e8cf652d54192b94fb29945d0865075de95e7dbb9dda877601cc274f02148ef"
+    },
+    {
+      "bytes": 16755,
+      "path": "intent-advisory/registry.json",
+      "sha256": "b4229ac48870ad9fe7603ab89cfbdb2320240109765640cd415c04a92443e54e"
+    },
+    {
+      "bytes": 2305,
+      "path": "intent-advisory/report.json",
+      "sha256": "a080aabfe6be06e5e0af9a9c3f66d7ad1bc580d885f91f85a142c3f1325276a1"
+    },
+    {
+      "bytes": 3918,
+      "path": "intent-advisory/review.json",
+      "sha256": "8ab4b41a13820cc2909b10d4593c0843e83771cb854c3ac888bc0197bffdf9b1"
+    },
+    {
+      "bytes": 1339,
+      "path": "intent-advisory/signed-verification.json",
+      "sha256": "bfff004b9e2c78190010b1762daf4bb86a6baa9f0b20c42677aa36205c348557"
+    },
+    {
+      "bytes": 1297,
+      "path": "intent-advisory-anchor-v2.base64.txt",
+      "sha256": "f85476755f2da3f940b93a0f16e3ff1a74af11867a38988d94c63b6c836adb81"
+    },
+    {
+      "bytes": 970,
+      "path": "intent-advisory-anchor-v2.lpsbt",
+      "sha256": "4e7bbd65b42026cb99ecbe8c66b8712812caadd51d04899549cde6e9b71d2495"
+    },
+    {
+      "bytes": 4838,
+      "path": "intent-advisory-anchor-v2.review.json",
+      "sha256": "262f4d17faf28f933d1153012455f1a79c1f722ff2b19c23d868ef51cc3a53fa"
+    },
+    {
+      "bytes": 397,
+      "path": "joined-unsigned-v0.base64.txt",
+      "sha256": "1459c0302206cb036208670212c70a87922059530a161ef82762a9e22121d5a8"
+    },
+    {
+      "bytes": 295,
+      "path": "joined-unsigned-v0.lpsbt",
+      "sha256": "4d9f69784a95c68484eb34e43ad64aa2a18da957758d4407645041e0f8498721"
+    },
+    {
+      "bytes": 3850,
+      "path": "joined-unsigned-v0.review.json",
+      "sha256": "be1e177ebad282deb11c1a6a028e2020cb988330893e69b8ceedc4948a1c1091"
+    },
+    {
+      "bytes": 907,
+      "path": "manifest.json",
+      "sha256": "20d45e6ca3a98ad8c8e745914474ee90e3baf9bb99ccaf7bde29b5d7ad568d0b"
+    },
+    {
+      "bytes": 1425,
+      "path": "multisig-v0-combined.base64.txt",
+      "sha256": "8308aeb171de8adf21915d949f708743be635b4ae3184b3dd8a0ae899cd4df8e"
+    },
+    {
+      "bytes": 1067,
+      "path": "multisig-v0-combined.lpsbt",
+      "sha256": "1665a618ada36a6c3b5be9604c9f9e5f951d7d80085288d0c99669282de41239"
+    },
+    {
+      "bytes": 5069,
+      "path": "multisig-v0-combined.review.json",
+      "sha256": "7d035111800f7bfee15a20015103f2f070a23bdb4b350f14977ee9aca062d549"
+    },
+    {
+      "bytes": 1425,
+      "path": "multisig-v2-combined.base64.txt",
+      "sha256": "ed216370ee31119718d735b04a10b9d29ee6e8e12d0d9c521fc5b406f6128768"
+    },
+    {
+      "bytes": 1067,
+      "path": "multisig-v2-combined.lpsbt",
+      "sha256": "ccb6bd1bafb353b560cf96e4e989e686064afafe70886b936b2bb39a4635c6c2"
+    },
+    {
+      "bytes": 5066,
+      "path": "multisig-v2-combined.review.json",
+      "sha256": "918f1ee62b3e85921c85e331fb117d9f3de30890b8fd523298af776d3b0ef57a"
+    },
+    {
+      "bytes": 925,
+      "path": "naza-anchor-receipt.json",
+      "sha256": "6fa0fca52d3c257947eff5f784d890e1e65e64b08d972e89b927ad6831cc9d53"
+    },
+    {
+      "bytes": 1301,
+      "path": "signed-segwit-v0.base64.txt",
+      "sha256": "190dd1b57d67d9b9f8fcb47547dced12b7dfdc5a2321928b78746136cb25d8de"
+    },
+    {
+      "bytes": 974,
+      "path": "signed-segwit-v0.lpsbt",
+      "sha256": "9872e6d559cb4f485b61ec5a32229855fa6dffb0140fee42f59f50c0bf3de51b"
+    },
+    {
+      "bytes": 4775,
+      "path": "signed-segwit-v0.review.json",
+      "sha256": "f634899eab7cd9a51f7a12498aa2d5e3b47b3528ff58cb7d48336af7d76dcb87"
+    },
+    {
+      "bytes": 777,
+      "path": "signed-taproot-v2.base64.txt",
+      "sha256": "a7f8df81b70ca296021b2d3fa30a3895d35b5e3072c5c4f5fc296ce5c56aa5d8"
+    },
+    {
+      "bytes": 581,
+      "path": "signed-taproot-v2.lpsbt",
+      "sha256": "26871a06744a1d1cb65e70e20c0330cef655d50a689508a2255d76ded8bc7e41"
+    },
+    {
+      "bytes": 5056,
+      "path": "signed-taproot-v2.review.json",
+      "sha256": "4785053c82e33ff61fe3c48367f495c31c5c07c02ef3ac6dbed375afbd35a696"
+    }
+  ],
+  "manifest_digest": "34fe6968dce1d2cdb7d072a4db5577cf4fcb9d733e038ddb2d99726f802aa7de",
+  "native_report_sha256": "89c270aec34ed6a995910bf2f7056a60cbe4138b6bc953d89802bd1493e9a773",
+  "original_naza_model_executed": false,
+  "private_keys_included": false,
+  "schema": "bitcoin-innovation-lab/psbt-public-evidence-index/v1",
+  "source_provenance": "SIMULATED",
+  "spending_authority": false
+}

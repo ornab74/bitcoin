@@ -1,0 +1,3 @@
+# NAZA daily signal and rotation (review copy)
+
+Start with [the original guide](docs/DAILY_KEY_ROTATION.md). This directory contains the exact controller, node helper, simulator, example and tests from ornab74/naza at cda555bd99d41266518ddb4a532f3a56dc52a90b (draft PR #8). Run `python3 -m unittest discover -s tests -p 'test_rotation_*.py' -v` and `python3 naza_rotate.py demo` from this directory. The disposable demo does not reach a remote node. Do not install the timer or provision the remote helper on a production node merely to review the code. For the PQ OpenSSH patch see ../openssh. No claim of predictive key-theft detection.

@@ -152,8 +152,10 @@ TxSize CalculateMaximumSignedTxSize(const CTransaction &tx, const CWallet *walle
         if (desc) return IsSegwit(*desc);
         return false;
     });
-    // Segwit marker and flag
-    if (is_segwit) weight += 2;
+    // A split domain and its marker/flags are base bytes, including for witness transactions.
+    if (!tx.split_domain.IsNull()) weight += 34 * WITNESS_SCALE_FACTOR;
+    // An ordinary witness transaction discounts its marker and flag.
+    if (is_segwit && tx.split_domain.IsNull()) weight += 2;
 
     // Add the size of the transaction outputs.
     for (const auto& txo : tx.vout) weight += GetSerializeSize(txo) * WITNESS_SCALE_FACTOR;
@@ -1070,6 +1072,7 @@ static util::Result<CreatedTransactionResult> CreateTransactionInternal(
     CMutableTransaction txNew; // The resulting transaction that we make
 
     txNew.version = coin_control.m_version;
+    txNew.split_domain = coin_control.m_split_domain;
 
     CoinSelectionParams coin_selection_params{rng_fast}; // Parameters for coin selection, init with dummy
     coin_selection_params.m_avoid_partial_spends = coin_control.m_avoid_partial_spends;
@@ -1084,6 +1087,7 @@ static util::Result<CreatedTransactionResult> CreateTransactionInternal(
     coin_selection_params.m_long_term_feerate = wallet.m_consolidate_feerate;
     // Static vsize overhead + outputs vsize. 4 nVersion, 4 nLocktime, 1 input count, 1 witness overhead (dummy, flag, stack size)
     coin_selection_params.tx_noinputs_size = 10 + GetSizeOfCompactSize(vecSend.size()); // bytes for output count
+    if (!txNew.split_domain.IsNull()) coin_selection_params.tx_noinputs_size += 34;
 
     CAmount recipients_sum = 0;
     const OutputType change_type = wallet.TransactionChangeType(coin_control.m_change_type ? *coin_control.m_change_type : wallet.m_default_change_type, vecSend);
@@ -1504,6 +1508,7 @@ util::Result<CreatedTransactionResult> FundTransaction(CWallet& wallet, const CM
 
     // Set the user desired version
     coinControl.m_version = tx.version;
+    coinControl.m_split_domain = tx.split_domain;
 
     // Acquire the locks to prevent races to the new locked unspents between the
     // CreateTransaction call and LockCoin calls (when lockUnspents is true).

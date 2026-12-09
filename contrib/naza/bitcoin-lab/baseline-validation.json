@@ -1,0 +1,116 @@
+{
+  "recorded_date": "2026-12-09",
+  "scope": "Private research fork prototype; existing Bitcoin Core regtest consensus",
+  "upstream_release": "32.1",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "offline_tests": {
+    "executed": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "breakdown": {
+      "source_workflow": 7,
+      "node_controller": 16,
+      "oracle_records": 11,
+      "anchor_verification": 11,
+      "mesh_controller": 13,
+      "integration_cleanup": 7
+    },
+    "log": "docs/offline-tests.log",
+    "wall_seconds": 0.215
+  },
+  "patch_applied_and_reversed_on_exact_fixtures": true,
+  "local_synthetic_git_workflow_checked": true,
+  "configuration_generation_checked": true,
+  "full_source_fetched": true,
+  "native_build_executed": true,
+  "native_build_exit_code": 0,
+  "native_unit_suites": {
+    "executed": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "names": [
+      "bip324_tests",
+      "blockencodings_tests",
+      "blockfilter_tests",
+      "flatfile_tests",
+      "net_tests",
+      "serialize_tests"
+    ]
+  },
+  "native_functional_tests": {
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "names": [
+      "feature_loadblock.py",
+      "p2p_v2_transport.py",
+      "tool_utils.py",
+      "tool_utxo_to_sqlite.py"
+    ]
+  },
+  "full_upstream_test_suite_executed": false,
+  "independent_local_tag_signature_verification": false,
+  "live_node_demo_executed": true,
+  "native_anchor": {
+    "passed": true,
+    "transfer_confirmed": true,
+    "proof_verified": true,
+    "altered_record_rejected": true,
+    "wrong_context_rejected": true,
+    "inactive_block_rejected": true,
+    "restored_block_verified": true,
+    "final_transaction_active_chain_guard_verified": true,
+    "stopped": true,
+    "report": "examples/native-anchor-validation.json"
+  },
+  "native_mesh": {
+    "passed": true,
+    "independent_nodes": 3,
+    "height": 3,
+    "all_tips_equal": true,
+    "all_nodes_stopped": true,
+    "temporary_datadirs_removed": true,
+    "partition_rejoin_tested": false,
+    "report": "mesh-native-report.json"
+  },
+  "innovation_sources_available": true,
+  "recording": {
+    "source": "sources/recording-source.json",
+    "duration_seconds": 2047.594667,
+    "sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+    "local_machine_transcription": true,
+    "segments": 371,
+    "heuristic_uncertainty_flags": 59,
+    "human_verified": false
+  },
+  "innovation_specific_application_implemented": true,
+  "innovation_specific_consensus_implemented": false,
+  "physical_nonlocal_claim_verified": false,
+  "post_quantum_signature_scheme_implemented": false,
+  "phone_memory_or_performance_benchmarked": false,
+  "public_chain_launched": false,
+  "binary_checkpoint": {
+    "path": "bitcoin-innovation-lab-linux-x86_64.tar.gz",
+    "details": "docs/native/native-checkpoint-validation.json",
+    "stripped_copies_version_checked": true,
+    "stripped_chainparams_checked": true,
+    "signed_release": false,
+    "cross_platform_tested": false
+  },
+  "evidence_files": [
+    "native-build-validation.json",
+    "docs/native/native-build.log",
+    "docs/native/native-unit.log",
+    "docs/native/native-unit-results.xml",
+    "docs/native/native-functional.log",
+    "docs/native/native-functional-results.csv",
+    "docs/native/native-checkpoint-validation.json",
+    "examples/native-anchor-validation.json",
+    "mesh-native-report.json",
+    "docs/offline-tests.log"
+  ],
+  "native_application_repeated_after_final_cleanup_hardening": false
+}

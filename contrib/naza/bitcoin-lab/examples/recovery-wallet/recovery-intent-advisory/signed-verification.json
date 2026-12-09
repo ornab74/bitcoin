@@ -1,0 +1,29 @@
+{
+  "certificate_verification": {
+    "body_digest": "f1cddbdbc275640dc867733efb7f179fe0f40bc16675d902bd6e8a4ffda0c213",
+    "configured_key_pairs": 4,
+    "consensus_effect": "NONE",
+    "decision": "ACKNOWLEDGE",
+    "original_producer_authenticated": false,
+    "physical_claim_verified": false,
+    "provenance": "SIMULATED",
+    "record_digest": "e863fd35d4bc5e0c9fa8d3434b4c2cc4a209a952379586bcded4265e82bd955f",
+    "registry_digest": "9c279cd9a48c3c89ac811c4206916598aa39c1274023d4aad6ee723619b9ba8c",
+    "reviewer_key_quorum": 3,
+    "sequence_consumed": false,
+    "spending_authority": false,
+    "status": "AUTHENTICATED_ADVISORY",
+    "suite": "Ed25519+ML-DSA-65-BOTH/v1"
+  },
+  "chain_state_verified": false,
+  "consensus_authority": false,
+  "container_sha256": "298b405d41ec563af9af623546493c00cb4cde09160a1531087beceb5108e849",
+  "review_subject_digest": "06a9d27a7af4e428cf6107af7312b6d791f9630293a984101cc44efba8384bde",
+  "schema": "bitcoin-innovation-lab/lpsbt-advisory-binding/v1",
+  "sequence_consumed": false,
+  "spending_authority": false,
+  "status": "AUTHENTICATED_INTENT_ADVISORY",
+  "transaction_signatures_verified": false,
+  "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+  "unsigned_txid": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4"
+}

@@ -1,0 +1,6 @@
+2026-12-09T09:24:38.816919Z TestFramework (INFO): PRNG seed is: 4597032223231095259
+2026-12-09T09:24:38.867824Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/functional-attempt-1
+2026-12-09T09:24:40.535927Z TestFramework (INFO): Exercise private-container context, metadata and final-script refusals
+2026-12-09T09:24:41.198753Z TestFramework (INFO): Stopping nodes
+2026-12-09T09:24:41.198939Z TestFramework (WARNING): Not cleaning up dir /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/functional-attempt-1
+2026-12-09T09:24:41.198972Z TestFramework (INFO): Tests successful

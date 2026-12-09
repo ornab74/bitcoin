@@ -117,6 +117,23 @@ void ReadSigNetArgs(const ArgsManager& args, CChainParams::SigNetOptions& option
 
 void ReadRegTestArgs(const ArgsManager& args, CChainParams::RegTestOptions& options)
 {
+    const bool height_set = args.IsArgSet("-labsplitheight");
+    const bool anchor_set = args.IsArgSet("-labsplitanchor");
+    const bool domain_set = args.IsArgSet("-labsplitchainid");
+    if (height_set || anchor_set || domain_set) {
+        if (!(height_set && anchor_set && domain_set)) throw std::runtime_error("Lab split requires height, anchor, and chain ID together");
+        for (const auto* arg : {"-labsplitheight", "-labsplitanchor", "-labsplitchainid"}) {
+            if (args.GetArgs(arg).size() != 1) throw std::runtime_error("Lab split parameters must occur exactly once");
+        }
+        const auto height = ToIntegral<int32_t>(args.GetArg("-labsplitheight", ""));
+        const auto anchor = args.GetArg("-labsplitanchor", "");
+        const auto domain = args.GetArg("-labsplitchainid", "");
+        if (!height || *height < 1 || *height >= std::numeric_limits<int>::max()) throw std::runtime_error("Invalid lab split height");
+        if (anchor.size() != 64 || !IsHex(anchor) || domain.size() != 64 || !IsHex(domain)) throw std::runtime_error("Lab split hashes must be exactly 64 hex characters");
+        Consensus::LabSplitParams split{*height, uint256::FromHex(anchor).value(), uint256::FromHex(domain).value()};
+        if (split.anchor.IsNull() || split.chain_id.IsNull()) throw std::runtime_error("Lab split hashes must be nonzero");
+        options.lab_split = split;
+    }
     if (auto value = args.GetBoolArg("-fastprune")) options.fastprune = *value;
     if (HasTestOption(args, "bip94")) options.enforce_bip94 = true;
 

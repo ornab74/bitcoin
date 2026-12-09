@@ -12,6 +12,7 @@
 #include <common/args.h>
 #include <common/settings.h>
 #include <consensus/amount.h>
+#include <consensus/labsplit.h>
 #include <consensus/merkle.h>
 #include <consensus/validation.h>
 #include <external_signer.h>
@@ -46,6 +47,7 @@
 #include <node/types.h>
 #include <node/warnings.h>
 #include <policy/feerate.h>
+#include <psbt.h>
 #include <policy/fees/estimator_man.h>
 #include <policy/policy.h>
 #include <policy/rbf.h>
@@ -561,6 +563,17 @@ class ChainImpl : public Chain
 {
 public:
     explicit ChainImpl(NodeContext& node) : m_node(node) {}
+    bool getLabSplitPSBTContext(LabSplitPSBTContext& context, bool& active, bool& ancestry_valid) override
+    {
+        LOCK(::cs_main);
+        const auto& params = chainman().GetConsensus();
+        if (!params.lab_split) return false;
+        const CBlockIndex* tip = chainman().ActiveChain().Tip();
+        active = LabSplitActive(params, tip ? tip->nHeight + 1 : 0);
+        ancestry_valid = LabSplitAncestorValid(params, tip);
+        context = LabSplitPSBTContext{1, static_cast<uint32_t>(params.lab_split->height), params.lab_split->anchor, params.lab_split->chain_id};
+        return true;
+    }
     std::optional<int> getHeight() override
     {
         const int height{WITH_LOCK(::cs_main, return chainman().ActiveChain().Height())};

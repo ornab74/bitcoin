@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+    "--build",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+    "--parallel",
+    "3"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 38.6,
+  "log": "build-attempt-2.log",
+  "test_only_fix": "const uint256 -> constexpr uint256 in two new unit fixtures; no production/functional source changes"
+}

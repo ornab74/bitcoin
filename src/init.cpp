@@ -499,6 +499,9 @@ void SetupServerArgs(ArgsManager& argsman, bool can_listen_ipc)
         "-choosedatadir", "-lang=<lang>", "-min", "-resetguisettings", "-splash", "-uiplatform"};
 
     argsman.AddArg("-version", "Print version and exit", ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+    argsman.AddArg("-labsplitheight=<n>", "Private regtest split activation height (requires anchor and chain ID)", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
+    argsman.AddArg("-labsplitanchor=<hex>", "Private regtest split block hash at height H-1", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
+    argsman.AddArg("-labsplitchainid=<hex>", "Private regtest split 32-byte nonzero domain", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
 #if HAVE_SYSTEM
     argsman.AddArg("-alertnotify=<cmd>", "Execute command when an alert is raised (%s in cmd is replaced by message)", ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
 #endif
@@ -1182,6 +1185,11 @@ bool AppInitParameterInteraction(const ArgsManager& args)
         }
     }
 
+    if (chainparams.GetChainType() != ChainType::REGTEST &&
+        (args.IsArgSet("-labsplitheight") || args.IsArgSet("-labsplitanchor") || args.IsArgSet("-labsplitchainid"))) {
+        return InitError(Untranslated("Lab split options are restricted to regtest"));
+    }
+
     // Prevent setting deployment parameters on mainnet.
     if (chainparams.GetChainType() == ChainType::MAIN) {
         if (args.IsArgSet("-testactivationheight")) {
@@ -1264,6 +1272,37 @@ bool AppInitSanityChecks(const kernel::Context& kernel)
     return LockDirectories(true);
 }
 
+static bool CheckLabSplitMarker()
+{
+    const auto& split = Params().GetConsensus().lab_split;
+    const fs::path marker = gArgs.GetDataDirNet() / "labsplit-context";
+    try {
+        if (fs::is_symlink(marker)) return InitError(Untranslated("Lab split context marker cannot be a symlink"));
+        const std::string expected = split ? strprintf("history-split-v1\n%d\n%s\n%s\n", split->height, split->anchor.GetHex(), split->chain_id.GetHex()) : "disabled\n";
+        if (fs::exists(marker)) {
+            if (fs::file_size(marker) > 512) return InitError(Untranslated("Invalid lab split context marker"));
+            std::ifstream file{marker.std_path(), std::ios::binary};
+            const std::string saved{std::istreambuf_iterator<char>{file}, std::istreambuf_iterator<char>{}};
+            if (!file || saved != expected) return InitError(Untranslated("Lab split context differs from the datadir marker"));
+        } else if (split) {
+            if (fs::exists(gArgs.GetDataDirNet() / "chainstate") || fs::exists(gArgs.GetDataDirNet() / "blocks" / "index")) {
+                return InitError(Untranslated("First lab split startup requires a fresh datadir; import historical blocks afterward"));
+            }
+            const fs::path pending = gArgs.GetDataDirNet() / "labsplit-context.new";
+            if (fs::exists(pending) || fs::is_symlink(pending)) return InitError(Untranslated("Inspect existing lab split context temporary file"));
+            std::ofstream file{pending.std_path(), std::ios::binary | std::ios::trunc};
+            file << expected;
+            file.flush();
+            if (!file) return InitError(Untranslated("Could not write lab split context marker"));
+            file.close();
+            fs::rename(pending, marker);
+        }
+    } catch (const std::exception& e) {
+        return InitError(Untranslated(strprintf("Lab split context marker failure: %s", e.what())));
+    }
+    return true;
+}
+
 bool AppInitLockDirectories()
 {
     // After daemonization get the directory locks again and hold on to them until exit
@@ -1273,7 +1312,7 @@ bool AppInitLockDirectories()
         // Detailed error printed inside LockDirectory
         return false;
     }
-    return true;
+    return CheckLabSplitMarker();
 }
 
 bool AppInitInterfaces(NodeContext& node)

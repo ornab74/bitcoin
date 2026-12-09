@@ -1,0 +1,28 @@
+Internal ctest changing into directory: /workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build
+Test project /workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build
+      Start 278: mempool_tests
+      Start 282: miner_tests
+ 1/11 Test #278: mempool_tests ....................   Passed    0.21 sec
+      Start 302: psbt_tests
+ 2/11 Test #302: psbt_tests .......................   Passed    0.13 sec
+      Start 316: script_tests
+ 3/11 Test #282: miner_tests ......................   Passed    1.41 sec
+      Start 319: serialize_tests
+ 4/11 Test #319: serialize_tests ..................   Passed    0.18 sec
+      Start 321: sighash_tests
+ 5/11 Test #321: sighash_tests ....................   Passed    0.27 sec
+      Start 322: labsplit_tests
+ 6/11 Test #322: labsplit_tests ...................   Passed    0.13 sec
+      Start 335: transaction_tests
+ 7/11 Test #316: script_tests .....................   Passed    1.90 sec
+      Start 345: txvalidationcache_tests
+ 8/11 Test #345: txvalidationcache_tests ..........   Passed    1.02 sec
+      Start 363: feebumper_tests
+ 9/11 Test #363: feebumper_tests ..................   Passed    0.17 sec
+      Start 367: psbt_wallet_tests
+10/11 Test #367: psbt_wallet_tests ................   Passed    0.35 sec
+11/11 Test #335: transaction_tests ................   Passed    2.24 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   4.25 sec

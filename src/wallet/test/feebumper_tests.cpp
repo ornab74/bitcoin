@@ -7,11 +7,16 @@
 #include <primitives/transaction.h>
 #include <script/script.h>
 #include <util/strencodings.h>
+#include <util/translation.h>
+#include <wallet/coincontrol.h>
 #include <wallet/feebumper.h>
 #include <wallet/test/util.h>
 #include <wallet/test/wallet_test_fixture.h>
 
 #include <boost/test/unit_test.hpp>
+
+#include <array>
+#include <utility>
 
 namespace wallet {
 namespace feebumper {
@@ -49,6 +54,66 @@ BOOST_AUTO_TEST_CASE(external_max_weight_test)
     CheckMaxWeightComputation("", {"3042021f0f8906f0394979d5b737134773e5b88bf036c7d63542301d600ab677ba5a59021f0e9fe07e62c113045fa1c1532e2914720e8854d189c4f5b8c88f57956b704401", "0359edba11ed1a0568094a6296a16c4d5ee4c8cfe2f5e2e6826871b5ecf8188f79"}, "00149961a78658030cc824af4c54fbf5294bec0cabdd", 272);
     // P2WSH HTLC
     CheckMaxWeightComputation("", {"3042021f5c4c29e6b686aae5b6d0751e90208592ea96d26bc81d78b0d3871a94a21fa8021f74dc2f971e438ccece8699c8fd15704c41df219ab37b63264f2147d15c34d801", "01", "6321024cf55e52ec8af7866617dc4e7ff8433758e98799906d80e066c6f32033f685f967029000b275210214827893e2dcbe4ad6c20bd743288edad21100404eb7f52ccd6062fd0e7808f268ac"}, "002089e84892873c679b1129edea246e484fd914c2601f776d4f2f4a001eb8059703", 318);
+}
+
+BOOST_AUTO_TEST_CASE(private_replacement_domain_requires_explicit_match)
+{
+    constexpr uint256 domain{"72ac0cbf6254aa893347d27393edeb10af28b14fc4184ae874be032192ac7850"};
+    LOCK(m_wallet.cs_wallet);
+    for (const auto& [original, requested] : std::array<std::pair<uint256, uint256>, 3>{{
+             {domain, uint256{}}, {uint256{}, domain}, {domain, uint256::ONE}}}) {
+        CMutableTransaction tx;
+        tx.split_domain = original;
+        tx.vin.emplace_back(COutPoint{Txid::FromUint256(uint256::ONE), 0});
+        tx.vout.emplace_back(1000, CScript{} << OP_TRUE);
+        const auto ref = MakeTransactionRef(tx);
+        m_wallet.mapWallet.try_emplace(ref->GetHash(), ref, TxStateInactive{});
+        CCoinControl control;
+        control.m_split_domain = requested;
+        control.m_feerate = CFeeRate(10000);
+        std::vector<bilingual_str> errors;
+        CAmount old_fee = -1, new_fee = -1;
+        CMutableTransaction candidate;
+        candidate.nLockTime = 17;
+        const auto result = CreateRateBumpTransaction(m_wallet, ref->GetHash(), control, errors, old_fee, new_fee, candidate, false, {}, 0);
+        BOOST_CHECK(result == Result::INVALID_PARAMETER);
+        BOOST_REQUIRE_EQUAL(errors.size(), 1U);
+        BOOST_CHECK_EQUAL(errors.front().original, "Original transaction domain differs from the requested fee replacement context");
+        BOOST_CHECK_EQUAL(candidate.nLockTime, 17U);
+        BOOST_CHECK(candidate.vin.empty());
+        BOOST_CHECK_EQUAL(old_fee, -1);
+        BOOST_CHECK_EQUAL(new_fee, -1);
+    }
+}
+
+BOOST_AUTO_TEST_CASE(private_replacement_requires_explicit_fee_change_and_live_original)
+{
+    constexpr uint256 domain{"72ac0cbf6254aa893347d27393edeb10af28b14fc4184ae874be032192ac7850"};
+    LOCK(m_wallet.cs_wallet);
+    CMutableTransaction tx;
+    tx.split_domain = domain;
+    tx.vin.emplace_back(COutPoint{Txid::FromUint256(uint256::ONE), 0});
+    tx.vout.emplace_back(1000, CScript{} << OP_TRUE);
+    const auto ref = MakeTransactionRef(tx);
+    m_wallet.mapWallet.try_emplace(ref->GetHash(), ref, TxStateInactive{});
+    CCoinControl control;
+    control.m_split_domain = domain;
+    std::vector<bilingual_str> errors;
+    CAmount old_fee = -1, new_fee = -1;
+    CMutableTransaction candidate;
+    auto result = CreateRateBumpTransaction(m_wallet, ref->GetHash(), control, errors, old_fee, new_fee, candidate, false, {}, 0);
+    BOOST_CHECK(result == Result::INVALID_PARAMETER);
+    BOOST_CHECK_EQUAL(errors.front().original, "Lab split fee replacement requires explicit fee_rate and original_change_index");
+    control.m_feerate = CFeeRate(10000);
+    result = CreateRateBumpTransaction(m_wallet, ref->GetHash(), control, errors, old_fee, new_fee, candidate, false, {});
+    BOOST_CHECK(result == Result::INVALID_PARAMETER);
+    BOOST_CHECK_EQUAL(errors.front().original, "Lab split fee replacement requires explicit fee_rate and original_change_index");
+    result = CreateRateBumpTransaction(m_wallet, ref->GetHash(), control, errors, old_fee, new_fee, candidate, false, {}, 0);
+    BOOST_CHECK(result == Result::WALLET_ERROR);
+    BOOST_CHECK_EQUAL(errors.front().original, "Original lab split transaction is not in the mempool");
+    BOOST_CHECK(candidate.vin.empty());
+    BOOST_CHECK_EQUAL(old_fee, -1);
+    BOOST_CHECK_EQUAL(new_fee, -1);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

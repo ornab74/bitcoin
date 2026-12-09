@@ -188,11 +188,23 @@ static bool DecodeTx(CMutableTransaction& tx, const std::vector<unsigned char>& 
         return true;
     }
 
+    // Support the domain-bearing base form when a caller explicitly excludes witnesses.
+    if (try_no_witness && !try_witness) {
+        SpanReader ssData{tx_data};
+        try {
+            ssData >> TX_NO_WITNESS(tx_extended);
+            if (ssData.empty() && !tx_extended.split_domain.IsNull()) {
+                tx = std::move(tx_extended);
+                return true;
+            }
+        } catch (const std::exception&) {}
+    }
+
     // Try decoding with legacy serialization, and remember if the result successfully consumes the entire input.
     if (try_no_witness) {
         SpanReader ssData{tx_data};
         try {
-            ssData >> TX_NO_WITNESS(tx_legacy);
+            ssData >> TX_LEGACY_NO_WITNESS(tx_legacy);
             if (ssData.empty()) ok_legacy = true;
         } catch (const std::exception&) {
             // Fall through.
@@ -436,6 +448,7 @@ void TxToUniv(const CTransaction& tx, const uint256& block_hash, UniValue& entry
     entry.pushKV("txid", tx.GetHash().GetHex());
     entry.pushKV("hash", tx.GetWitnessHash().GetHex());
     entry.pushKV("version", tx.version);
+    if (!tx.split_domain.IsNull()) entry.pushKV("split_domain", tx.split_domain.GetHex());
     entry.pushKV("size", tx.ComputeTotalSize());
     entry.pushKV("vsize", (GetTransactionWeight(tx) + WITNESS_SCALE_FACTOR - 1) / WITNESS_SCALE_FACTOR);
     entry.pushKV("weight", GetTransactionWeight(tx));

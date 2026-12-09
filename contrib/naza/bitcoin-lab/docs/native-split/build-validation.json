@@ -1,0 +1,229 @@
+{
+  "schema": "bitcoin-innovation-lab/native-split-validation/v1",
+  "recorded_at_utc": "2026-12-09T07:26:01.039662+00:00",
+  "scope": "Actual isolated private regtest native history-split pilot; no public network deployment",
+  "source": {
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "tag": "v32.1",
+    "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "worktree": "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin-split",
+    "lock_file": "split.lock.json",
+    "lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+    "patches": [
+      {
+        "path": "patches/0001-private-regtest-transport.patch",
+        "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+      },
+      {
+        "path": "patches/0002-history-split-lab.patch",
+        "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+      }
+    ],
+    "file_hashes_count": 27,
+    "sequential_patches_verified_in_isolated_index": true,
+    "original_baseline_verify_state": "patched",
+    "original_baseline_preserved": true
+  },
+  "build": {
+    "success": true,
+    "final_exit_code": 0,
+    "jobs": 3,
+    "working_directory": "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin-split",
+    "environment": {
+      "TMPDIR": "/workspace/scratch/3f81bcc178de/native-split-tmp"
+    },
+    "configure_command": [
+      "/workspace/scratch/3f81bcc178de/native-build-tools/bin/cmake",
+      "-S",
+      ".",
+      "-B",
+      "build",
+      "-DBUILD_GUI=OFF",
+      "-DENABLE_IPC=OFF",
+      "-DBUILD_TESTS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -g0",
+      "-DCMAKE_PREFIX_PATH=/workspace/scratch/3f81bcc178de/native-deps/usr",
+      "-DBoost_DIR=/workspace/scratch/3f81bcc178de/native-deps/usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0",
+      "-DSQLite3_INCLUDE_DIR=/workspace/scratch/3f81bcc178de/native-deps/usr/include",
+      "-DSQLite3_LIBRARY=/workspace/scratch/3f81bcc178de/native-deps/usr/lib/x86_64-linux-gnu/libsqlite3.so"
+    ],
+    "build_command": [
+      "/workspace/scratch/3f81bcc178de/native-build-tools/bin/cmake",
+      "--build",
+      "build",
+      "--parallel",
+      "3"
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "cmake": "cmake version 3.31.6",
+    "dependency_prefix": "/workspace/scratch/3f81bcc178de/native-deps/usr",
+    "boost": "1.83.0",
+    "sqlite": "3.46.1",
+    "wallet": true,
+    "gui": false,
+    "ipc": false,
+    "native_executables": [
+      {
+        "name": "bitcoin",
+        "bytes": 951496,
+        "sha256": "8ac702cbb5a217dbc2025af876f5dfdf50939ddc0e3d16dd95a54fb962c07e5f"
+      },
+      {
+        "name": "bitcoin-cli",
+        "bytes": 1406000,
+        "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+      },
+      {
+        "name": "bitcoin-tx",
+        "bytes": 6364448,
+        "sha256": "3a395e95628ffea480c4895ef723a797fc3c3e94bfed0726b76f5be12e88c9b3"
+      },
+      {
+        "name": "bitcoin-util",
+        "bytes": 5913368,
+        "sha256": "3d7302034ec88a4c7dea6b1ae24198d0f12b5e7e9100f0fcc75bbf1b5bc5c8e1"
+      },
+      {
+        "name": "bitcoin-wallet",
+        "bytes": 10235480,
+        "sha256": "989c7c75980c53719825bfd682ce91594aeb6b3a905b54fc08280da275a5a4d2"
+      },
+      {
+        "name": "bitcoind",
+        "bytes": 19085144,
+        "sha256": "598cbb9b86b0f9a375455325198640c40d334d108584206d4e3249b63d60932b"
+      },
+      {
+        "name": "test_bitcoin",
+        "bytes": 36120640,
+        "sha256": "8a5cd896aabc55d4c98ebce5e1baa1a1c99b33c722ccaa2c95f19f6aee1e8b9b"
+      }
+    ],
+    "aggregate_log_note": "build.log preserves intermediate failed compiler attempts and the final successful complete build; the source errors were fixed before the reported tests."
+  },
+  "unit_tests": {
+    "success": true,
+    "suite_count": 9,
+    "failed_suites": 0,
+    "new_labsplit_cases": 7,
+    "suites": [
+      "mempool_tests",
+      "miner_tests",
+      "psbt_tests",
+      "script_tests",
+      "serialize_tests",
+      "sighash_tests",
+      "labsplit_tests",
+      "transaction_tests",
+      "txvalidationcache_tests"
+    ],
+    "command": [
+      "/workspace/scratch/3f81bcc178de/native-build-tools/bin/ctest",
+      "--test-dir",
+      "build",
+      "--output-on-failure",
+      "--output-junit",
+      "/workspace/scratch/3f81bcc178de/native-split-unit-results.xml",
+      "--parallel",
+      "2",
+      "-R",
+      "^(labsplit_tests|sighash_tests|transaction_tests|psbt_tests|txvalidationcache_tests|serialize_tests|script_tests|mempool_tests|miner_tests)$"
+    ],
+    "scope": "Selected regression suites, not the entire upstream test suite"
+  },
+  "functional_tests": {
+    "native_only": {
+      "success": true,
+      "checks": 18,
+      "report": "functional-report.json",
+      "command": [
+        "python3",
+        "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin-split/test/functional/feature_labsplit.py",
+        "--configfile=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin-split/build/test/config.ini",
+        "--baseline-bitcoind=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build/bin/bitcoind",
+        "--project-root=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter",
+        "--report=/workspace/scratch/3f81bcc178de/native-split-functional.json",
+        "--tmpdir=/workspace/scratch/3f81bcc178de/native-split-test-run-005"
+      ]
+    },
+    "native_with_naza": {
+      "success": true,
+      "checks": 20,
+      "report": "integrated-report.json",
+      "command": [
+        "python3",
+        "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin-split/test/functional/feature_labsplit.py",
+        "--configfile=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin-split/build/test/config.ini",
+        "--baseline-bitcoind=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build/bin/bitcoind",
+        "--project-root=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter",
+        "--report=/workspace/scratch/3f81bcc178de/native-split-integrated.json",
+        "--tmpdir=/workspace/scratch/3f81bcc178de/native-split-test-run-006",
+        "--naza-python=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/security-env/bin/python"
+      ],
+      "activation": {
+        "height": 104,
+        "anchor": "5669d46ab2e47b32047ce7f647d63be6b94d18ee00c8ebabf4b765c557486f43",
+        "chain_id": "54112534cad82a8b2b60a9372fffb639b8c2a3de2608af5815fbe7f068652f67"
+      },
+      "final_tip": "035acd4d13626a0179b63c39bae271ff0ba5decc2a020187d6b664b50e518e1f",
+      "final_height": 105,
+      "certificate_sha256": "bf0fa270450089a635707d207802e76463ae692eb259838ba5caec95ca8d77ba",
+      "certificate_hash_bytes": "SHA256 over the exact certificate.json file bytes, including its final newline",
+      "source_provenance": "SIMULATED",
+      "physical_claim_verified": false
+    },
+    "all_owned_nodes_stopped": true,
+    "baseline_binary": {
+      "path": "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build/bin/bitcoind",
+      "sha256": "7613a1b30449944352c2c82ffa577ee7e12c41a8ab95d2170f3557a720a47e50"
+    }
+  },
+  "limitations": [
+    "Private regtest only; no public Bitcoin history or public funds used",
+    "Exact-byte and supported signature-domain replay checks; no universal semantic guarantee for inherited signature-free paths",
+    "Raw funding and signing pilot; domain PSBT conversion and getblocktemplate explicitly refused; IPC disabled",
+    "NAZA export is synthetic with real hybrid review signatures; original NAZA model and physical claims were not validated",
+    "Selected tests and independent source review do not substitute for a full consensus security audit"
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/native-split/build.log",
+      "bytes": 63881,
+      "sha256": "82713ffc0d4b7120bfb5c665e464042111bc5a4012bc3e7cad0342fa01407bb7"
+    },
+    {
+      "path": "docs/native-split/unit.log",
+      "bytes": 1203,
+      "sha256": "8f521f2f039173aba622bb8e3086a87a352f8ec50a743c3f954be94b3d18a6c1"
+    },
+    {
+      "path": "docs/native-split/unit-results.xml",
+      "bytes": 14641,
+      "sha256": "d25c0afaf4adb0fb5bad17f14051f412f220ffe832032af9edb60e21d896e72a"
+    },
+    {
+      "path": "docs/native-split/functional.log",
+      "bytes": 709,
+      "sha256": "a3c814d377d11f92209019216cf6e5b9c6dd7ba1c282a143f11cf9f7d56153e9"
+    },
+    {
+      "path": "docs/native-split/functional-report.json",
+      "bytes": 3576,
+      "sha256": "e0ff033d176e7bca2e5ebf2fe2c7566052533632b383db2e27a001b634deb032"
+    },
+    {
+      "path": "docs/native-split/integrated.log",
+      "bytes": 709,
+      "sha256": "2db24cd1ab28ae356671eee37765f7c4f49e9318de52e24966e1d5e6a22799f4"
+    },
+    {
+      "path": "docs/native-split/integrated-report.json",
+      "bytes": 6982,
+      "sha256": "655e65271bd63ff12ec571d0d990abf07ca589241abde5477b0c68cc700b6b0b"
+    }
+  ]
+}
