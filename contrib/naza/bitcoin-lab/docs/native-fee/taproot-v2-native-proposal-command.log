@@ -1,0 +1,8 @@
+Private fee replacement review: INCOMPLETE_FEE_EVIDENCE
+Selected original intent: 2a01294fc15a86b89e474e7ea29a6a8d7cd95ca5f2e539eb6173931a6941f326
+Replacement intent: b36b6e239ec146d9cb8c4358a185b3a013a8af84974d3a5ce4239f1cceec8939
+Recipient outputs preserved: 1
+Additional fee from same inputs: 1312 sats
+Absolute replacement fee: unavailable
+The original-intent advisory does not apply to the changed replacement intent.
+Owner authorization, change ownership, chain state, fee rate and native acceptance are not established.

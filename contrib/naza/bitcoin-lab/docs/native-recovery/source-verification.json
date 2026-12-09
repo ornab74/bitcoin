@@ -1,0 +1,95 @@
+{
+  "schema": "bitcoin-innovation-lab/recovery-source-validation/v1",
+  "success": true,
+  "native_source_and_helpers": {
+    "state": "recovery_helpers_verified",
+    "native_stage": "fee",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee",
+    "native_patch_added": false,
+    "helper_count": 12,
+    "lock_sha256": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103"
+  },
+  "native_patches_added": 0,
+  "native_build_performed": false,
+  "helper_files_verified": 12,
+  "native_source_checks_before_and_after_controller_run": true,
+  "inherited_source_checks": "recoveryctl calls feectl.verify, feectl._original_psbt and splitctl._baseline_verified before/after the native scenario",
+  "binary_comparisons": [
+    {
+      "role": "preserved_baseline_bitcoind",
+      "bytes": 14866072,
+      "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97",
+      "matches_phase4_baseline_binary": true
+    },
+    {
+      "role": "inherited_fee_bitcoind",
+      "bytes": 19121448,
+      "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a",
+      "matches_phase4_functional_binary": true
+    },
+    {
+      "role": "inherited_fee_bitcoin-cli",
+      "bytes": 1406000,
+      "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70",
+      "matches_phase4_functional_binary": true
+    },
+    {
+      "role": "inherited_fee_bitcoin-util",
+      "bytes": 5913368,
+      "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c",
+      "matches_phase4_functional_binary": true
+    }
+  ],
+  "source_locks": [
+    {
+      "path": "upstream.lock.json",
+      "sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6"
+    },
+    {
+      "path": "split.lock.json",
+      "sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90"
+    },
+    {
+      "path": "psbt.lock.json",
+      "sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5"
+    },
+    {
+      "path": "fee.lock.json",
+      "sha256": "529004096313141fa9a9bee505c26e5dcfef545472e268a81a8cd97ffc6ace1f"
+    },
+    {
+      "path": "recovery.lock.json",
+      "sha256": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103"
+    }
+  ],
+  "preserved_phase4_documents": [
+    {
+      "source": "README.md",
+      "snapshot": "docs/PHASE4_README.md",
+      "sha256": "4710817c83f5e2f985681b17bee4218e1a707ae41729972834caf865d9d5e72d"
+    },
+    {
+      "source": "docs/VALIDATION.md",
+      "snapshot": "docs/PHASE4_VALIDATION.md",
+      "sha256": "83e30c2bc28e12cbbc233c6bcb3f5ebb1ab63995c26ad5d66d60712e907e1f9b"
+    },
+    {
+      "source": "validation.json",
+      "snapshot": "phase4-validation.json",
+      "sha256": "80b916f128d0707a62651cc5c0f6a8b98a6c10f8a0d92b394dee15a2889ac782"
+    },
+    {
+      "source": "docs/DESIGN.md",
+      "snapshot": "docs/PHASE4_DESIGN.md",
+      "sha256": "8ea28281860c3de0906953b94a69217a36fa08040573d49ce6b460961dd374e6"
+    },
+    {
+      "source": "docs/REQUIREMENTS.md",
+      "snapshot": "docs/PHASE4_REQUIREMENTS.md",
+      "sha256": "4b1110306652f70985f2a3bc251575ec2bc37398dcce0a53a102744dcddebd9d"
+    }
+  ],
+  "native_execution_receipt": "integrated-controller.json",
+  "byte_comparisons_are_not_reproducible_build_attestation": true
+}

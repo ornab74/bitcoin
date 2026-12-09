@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "archive": "/workspace/scratch/3f81bcc178de/naza-history-split-linux-x86_64.tar.gz",
+  "contents_root": "naza-history-split-linux-x86_64",
+  "bytes": 18953589,
+  "sha256": "680dbe763c1f55bfdf825d38c1086adc2981af029eb34dd207eefbd546f17542",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "split_patch_sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50",
+  "split_source_lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+  "patch_metadata_pending": false,
+  "regular_file_count": 9,
+  "binary_count": 5,
+  "copy_binaries": {
+    "split/bin/bitcoind": {
+      "bytes": 14866072,
+      "sha256": "a1df0cf2cdebd10238e1a224d2c46793af98022fe2331c711068727510614d54"
+    },
+    "split/bin/bitcoin-cli": {
+      "bytes": 1246328,
+      "sha256": "cc1f1b829d2653ce88bb91fb825037684d3c0e0008734e5fc075f463c2faad0d"
+    },
+    "split/bin/bitcoin-util": {
+      "bytes": 3233080,
+      "sha256": "3bcfe319ce5d1fbefdf2a773c6c576bc276aa41e62010840b72336c7651865ac"
+    },
+    "baseline/bin/bitcoind": {
+      "bytes": 14866072,
+      "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+    },
+    "baseline/bin/bitcoin-cli": {
+      "bytes": 1246328,
+      "sha256": "813a213fd990fe87b6e02dab26c5c6fb01eb1ed049fabd47ef12606535562300"
+    }
+  },
+  "checks": {
+    "original_hashes_unchanged": true,
+    "all_copy_version_commands_passed": true,
+    "split_getchainparams_matches_original": true,
+    "no_embedded_rpath_or_runpath": true,
+    "full_tests_repeated_on_copies": false,
+    "split_help_exposes_activation_flags": true,
+    "baseline_help_has_no_split_flags": true,
+    "archive_members_and_sha256s_verified": true,
+    "original_hashes_match_final_build_evidence": true
+  },
+  "runtime_libraries_bundled": false,
+  "signed_release": false,
+  "private_keys_wallets_cookies_or_node_data_included": false
+}

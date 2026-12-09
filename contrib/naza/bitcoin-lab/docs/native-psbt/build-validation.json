@@ -1,0 +1,398 @@
+{
+  "baseline": {
+    "executables": [
+      {
+        "bytes": 14866072,
+        "name": "bitcoind",
+        "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+      },
+      {
+        "bytes": 1246328,
+        "name": "bitcoin-cli",
+        "sha256": "813a213fd990fe87b6e02dab26c5c6fb01eb1ed049fabd47ef12606535562300"
+      }
+    ],
+    "origin": "Recovered byte-exact prior saved phase-2 binary checkpoint; not rebuilt in this turn",
+    "recovered_archive_sha256": "680dbe763c1f55bfdf825d38c1086adc2981af029eb34dd207eefbd546f17542",
+    "source_verify": {
+      "commit": "f0de87f040621468b956f01f526a43a010310501",
+      "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin",
+      "state": "patched"
+    }
+  },
+  "build": {
+    "aggregate_log_note": "build.log preserves an initial failed compiler/link attempt and the final successful complete build. Missing RPC declarations and wallet/node dependency boundaries were corrected before the reported successful validation.",
+    "command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+      "--build",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt/build",
+      "--parallel",
+      "3"
+    ],
+    "configure_command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+      "-S",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt",
+      "-B",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt/build",
+      "-DBUILD_GUI=OFF",
+      "-DENABLE_IPC=OFF",
+      "-DBUILD_TESTS=ON",
+      "-DBUILD_DAEMON=ON",
+      "-DBUILD_CLI=ON",
+      "-DENABLE_WALLET=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -g0",
+      "-DCMAKE_PREFIX_PATH=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr",
+      "-DBoost_DIR=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0",
+      "-DSQLite3_INCLUDE_DIR=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/include",
+      "-DSQLite3_LIBRARY=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu/libsqlite3.so"
+    ],
+    "environment": {
+      "architecture": "x86_64",
+      "boost": "1.83.0",
+      "cmake": "cmake version 3.31.6",
+      "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+      "cpp_standard": 20,
+      "dependency_packages": [
+        {
+          "bytes": 10588968,
+          "exact_package_hash_verified_in_current_build": true,
+          "name": "libboost1.83-dev",
+          "sha256": "1f11fc6fb2ffe9378a0f0ebc8f2fd9223fb958b4a40bb9381c67a8857d947ca3",
+          "url": "https://deb.debian.org/debian/pool/main/b/boost1.83/libboost1.83-dev_1.83.0-4.2_amd64.deb",
+          "version": "1.83.0-4.2"
+        },
+        {
+          "bytes": 914584,
+          "exact_package_hash_verified_in_current_build": true,
+          "name": "libsqlite3-0",
+          "sha256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468",
+          "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-0_3.46.1-7+deb13u2_amd64.deb",
+          "version": "3.46.1-7+deb13u2"
+        },
+        {
+          "bytes": 1109400,
+          "exact_package_hash_verified_in_current_build": true,
+          "name": "libsqlite3-dev",
+          "sha256": "56e1945d52292b506c1f0bcb77543fea289ccee857c478dcddded40226e1594d",
+          "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ],
+      "dependency_prefix": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "sqlite": "3.46.1",
+      "unit_test_TMPDIR": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/test-tmp"
+    },
+    "final_exit_code": 0,
+    "native_executables": [
+      {
+        "bytes": 951496,
+        "name": "bitcoin",
+        "sha256": "8ac702cbb5a217dbc2025af876f5dfdf50939ddc0e3d16dd95a54fb962c07e5f"
+      },
+      {
+        "bytes": 1406000,
+        "name": "bitcoin-cli",
+        "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+      },
+      {
+        "bytes": 6364464,
+        "name": "bitcoin-tx",
+        "sha256": "b2180678aefd39febdd19190fc1ce23187c2e0ac2b637757886ecff4fe490e73"
+      },
+      {
+        "bytes": 5913384,
+        "name": "bitcoin-util",
+        "sha256": "43cf441b7243d5db16164f41e6dd7bb182d56f78bfb16da8822ce13394e2fb03"
+      },
+      {
+        "bytes": 10254504,
+        "name": "bitcoin-wallet",
+        "sha256": "1a58fe94e882e4ac7abe98f8494598200f954394d440585f29ebd19597f00a31"
+      },
+      {
+        "bytes": 19120912,
+        "name": "bitcoind",
+        "sha256": "2fb57f96e11caa66f538a8a43182a559c4ee6a04d0a34737a0ea79bef87680c2"
+      },
+      {
+        "bytes": 36219632,
+        "name": "test_bitcoin",
+        "sha256": "f690fbaff56f7b712f89a1116fc736e266fc79f0d46818d8e0ce25df6e1bf142"
+      }
+    ],
+    "selected_cache_values": {
+      "BUILD_CLI": "ON",
+      "BUILD_DAEMON": "ON",
+      "BUILD_GUI": "OFF",
+      "BUILD_TESTS": "ON",
+      "BUILD_UTIL": "ON",
+      "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+      "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+      "CMAKE_CXX_FLAGS": "",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g0",
+      "ENABLE_IPC": "OFF",
+      "ENABLE_WALLET": "ON",
+      "WITH_USDT": "OFF",
+      "WITH_ZMQ": "OFF"
+    },
+    "success": true,
+    "successful_attempt_wall_seconds": 512.825
+  },
+  "evidence_files": [
+    {
+      "bytes": 284,
+      "path": "build-result.json",
+      "sha256": "33c7172083b50b38dec66003fd82176cb0cafe71e6423a64b93bb65b05106a75"
+    },
+    {
+      "bytes": 65122,
+      "path": "build.log",
+      "sha256": "cb76ca02e219377fac73fcde064322ddcd2db57ba0b6904768a7441be251a6bf"
+    },
+    {
+      "bytes": 969,
+      "path": "configure-command.json",
+      "sha256": "1538e21a23c79834de9bf754ec1dc89a42e6c0cbfe82f648e2d3e13f9114159b"
+    },
+    {
+      "bytes": 15868,
+      "path": "configure.log",
+      "sha256": "132fcaa18280ff48b5ee9e170ffe6769e155a783218ef0a923717d62e34e2ea7"
+    },
+    {
+      "bytes": 8624,
+      "path": "independent-vector-validation.json",
+      "sha256": "fb292f29c1d80a2e959c4078c20cb3e3835d5306dc4de46216d62c81784850f0"
+    },
+    {
+      "bytes": 14898,
+      "path": "integrated-report.json",
+      "sha256": "89c270aec34ed6a995910bf2f7056a60cbe4138b6bc953d89802bd1493e9a773"
+    },
+    {
+      "bytes": 678,
+      "path": "integrated.log",
+      "sha256": "12160d213f1cce0fac7c638c0a42a3364938aa5003b860437f24dfb23e761f40"
+    },
+    {
+      "bytes": 1584,
+      "path": "patch-export.json",
+      "sha256": "ada2a378aa0d042b5c6b5536d5b7d20a3ad82f8b37fcc31c91e144ef55ef6111"
+    },
+    {
+      "bytes": 7090,
+      "path": "phase2-regression-report.json",
+      "sha256": "759a661aafac2e1caac4c4df2c632e24cb9f0fa4f9601c4589dab76196e65e17"
+    },
+    {
+      "bytes": 791,
+      "path": "phase2-regression.log",
+      "sha256": "987b3f50177c9ebec4f7e5c22c157ce093f9998b61a543e1156820f5942712d6"
+    },
+    {
+      "bytes": 526,
+      "path": "unit-command.json",
+      "sha256": "4d54b139762509f86d303e6a45387deacbbaa6131a2450989ac10a30c228512b"
+    },
+    {
+      "bytes": 141,
+      "path": "unit-result.json",
+      "sha256": "25453bceb0ecade0b768f657a4e4b64ccdd3e314ee80b6d92d7051d5ecd9eeb3"
+    },
+    {
+      "bytes": 16255,
+      "path": "unit-results.xml",
+      "sha256": "958d2729817192be772ffb2f63787b015401b9b572d07d3145ea8dc0a466fbf5"
+    },
+    {
+      "bytes": 1350,
+      "path": "unit.log",
+      "sha256": "0fe794d1330f6572f484cafd2c06c56c1b913d81752859a0ceeb4f5f02dc54fe"
+    },
+    {
+      "bytes": 6466,
+      "path": "upstream-rpc-psbt.log",
+      "sha256": "81655c44a5d292ac396c445657e05140b2ff7d9dc79169cf5a5a2251b7b00ab4"
+    }
+  ],
+  "evidence_paths": {
+    "activation_advisory": "../../examples/psbt-wallet/activation-advisory",
+    "intent_advisory": "../../examples/psbt-wallet/intent-advisory",
+    "note": "Raw native reports preserve original execution paths verbatim; use the following packaged mappings. Node/wallet directories and temporary caches are excluded.",
+    "vectors": "../../examples/psbt-wallet"
+  },
+  "functional_tests": [
+    {
+      "all_owned_nodes_stopped": true,
+      "check_entries": 24,
+      "check_entries_include_aggregate": true,
+      "log": "integrated.log",
+      "name": "feature_labsplit_psbt.py",
+      "naza_real_crypto_enabled": true,
+      "report": "integrated-report.json",
+      "success": true
+    },
+    {
+      "configuration": "ordinary unconfigured regtest",
+      "log": "upstream-rpc-psbt.log",
+      "name": "rpc_psbt.py",
+      "scope": "Upstream compatibility scenario; exact successful log retained",
+      "success": true
+    },
+    {
+      "all_owned_nodes_stopped": true,
+      "check_entries": 20,
+      "check_entries_include_aggregate": true,
+      "log": "phase2-regression.log",
+      "name": "feature_labsplit.py",
+      "report": "phase2-regression-report.json",
+      "success": true
+    }
+  ],
+  "independent_vectors": {
+    "count": 9,
+    "portable_directory": "../../examples/psbt-wallet",
+    "report": "independent-vector-validation.json",
+    "success": true,
+    "versions": {
+      "0": 5,
+      "2": 4
+    }
+  },
+  "limitations": [
+    "Private regtest; no public chain launch or real-fund exercise",
+    "All tests run locally; multisig signers were separate wallets on one node",
+    "NAZA payload simulated; original model not executed; actual hybrid review signatures",
+    "NAZA has no consensus or spending authority; transaction signatures remain ECDSA/Schnorr",
+    "Private PSBT format; no unchanged hardware wallet interoperability",
+    "Selected native suites and three functional scenarios; no exhaustive consensus or historical-chain replay validation",
+    "Full tests ran on fresh original build binaries. Packaging copies may be stripped or have RPATH removed; copy startup checks are recorded separately.",
+    "Upstream tag and source objects were pinned; no independent GPG tag verification or signed release claimed"
+  ],
+  "python_suites": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "psbt-python-tests.log",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 156 tests in 10.457s",
+        "",
+        "OK"
+      ],
+      "wall_seconds": 10.632
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "security_tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "psbt-crypto-tests.log",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 30 tests in 0.490s",
+        "",
+        "OK"
+      ],
+      "wall_seconds": 0.605
+    }
+  ],
+  "recorded_at_utc": "2026-12-09T09:33:02.823135+00:00",
+  "schema": "bitcoin-innovation-lab/psbt-native-build-validation/v1",
+  "scope": "Actual locally built native private-regtest PSBT v0/v2 increment; unsigned research checkpoint",
+  "source": {
+    "baseline_lock_sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "file_hashes_count": 33,
+    "lock_file": "psbt.lock.json",
+    "lock_sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5",
+    "patches": [
+      {
+        "path": "patches/0001-private-regtest-transport.patch",
+        "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+      },
+      {
+        "path": "patches/0002-history-split-lab.patch",
+        "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+      },
+      {
+        "path": "patches/0003-fork-aware-psbt.patch",
+        "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870"
+      }
+    ],
+    "previous_lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+    "release": "32.1",
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "sequential_patch_export_verified": true,
+    "stage_checks": {
+      "baseline": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin",
+        "state": "patched"
+      },
+      "psbt": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt",
+        "state": "psbt"
+      },
+      "split": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-split",
+        "state": "split"
+      }
+    },
+    "tag": "v32.1",
+    "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+    "worktree": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt"
+  },
+  "unit_tests": {
+    "command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/ctest",
+      "--test-dir",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt/build",
+      "--output-on-failure",
+      "--output-junit",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/unit-results.xml",
+      "--parallel",
+      "2",
+      "-R",
+      "^(labsplit_tests|psbt_tests|psbt_wallet_tests|sighash_tests|transaction_tests|txvalidationcache_tests|serialize_tests|script_tests|mempool_tests|miner_tests)$"
+    ],
+    "complete_upstream_test_suite_run": false,
+    "labsplit_cases": 12,
+    "new_labsplit_cases": 5,
+    "selected_suites_passed": 10,
+    "success": true,
+    "suites": [
+      "mempool_tests",
+      "miner_tests",
+      "psbt_tests",
+      "script_tests",
+      "serialize_tests",
+      "sighash_tests",
+      "labsplit_tests",
+      "transaction_tests",
+      "txvalidationcache_tests",
+      "psbt_wallet_tests"
+    ],
+    "wall_seconds": 4.287
+  }
+}

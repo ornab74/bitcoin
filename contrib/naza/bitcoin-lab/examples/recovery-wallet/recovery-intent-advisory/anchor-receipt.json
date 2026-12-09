@@ -1,0 +1,15 @@
+{
+  "schema": "bitcoin-innovation-lab/naza-recovery-anchor/v1",
+  "chain_id": "a3e0b35ef341c2add7788a5021b7493c6d45489443660b41c192cb94351a2c3b",
+  "certificate_sha256": "c6f5ea618213627006c48dad16a95a2fca66482fc6cf4ba143fee9c5f1a249a0",
+  "acknowledged_txid": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4",
+  "anchor_txid": "c9b27fb9e390067c05cd066c762ad4c2f2fea43aeef6a7a72e4626100d5b498a",
+  "blockhash": "1c38c7ff72919a52fef055aaa1f6a1bf0c65bd9de3cae42fe8f6d77a408c8ecf",
+  "height": 112,
+  "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+  "script_pubkey": "6a244e5a4152c6f5ea618213627006c48dad16a95a2fca66482fc6cf4ba143fee9c5f1a249a0",
+  "txoutproof": "000000207cb38e33f69199a37d6cd7dd85117eb12159817904c0d725069ad16239265f201e091c1cd6f97237bdb793971dcde704abd71fac2ce8fb7a128f8e7b74d4d7160637196bffff7f20010000000200000002051ae8faa1cc6ee337b632483ec0bda8412bc4b911355b6c9f16743c4a746f598a495b0d1026462ea7a7f6ee3aa4fef2c2d42a766c06cd057c0690e3b97fb2c90105",
+  "active_chain_verified_after_reindex": true,
+  "spending_authority": false,
+  "physical_claim_verified": false
+}

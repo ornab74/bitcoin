@@ -1,0 +1,15 @@
+{
+  "schema": "bitcoin-innovation-lab/owner-recovery-policy/v1",
+  "profile": "p2wsh-owner-or-delayed-2of3/v1",
+  "owner_pubkey_hex": "03d0c500fa50aa0b638d3dd596483204923f39867299fe3008f3dfaf0b349af5eb",
+  "recovery_pubkeys_hex": [
+    "024c3950cd0cbcac221aab0c5f08a8dfcd3e0e46e1d3a9d3539d09c368ad97177b",
+    "029e4d405359a946b365c01c54476246c228d4ad4fe56c7cda15a3155069bbfa52",
+    "02ebda8a5d641ae59b8e6950d16be728cdbb81fbdb199c5ea16ff77badacdabbd5"
+  ],
+  "recovery_threshold": 2,
+  "delay_blocks": 6,
+  "descriptor": "wsh(or_i(pk(03d0c500fa50aa0b638d3dd596483204923f39867299fe3008f3dfaf0b349af5eb),and_v(v:older(6),multi(2,024c3950cd0cbcac221aab0c5f08a8dfcd3e0e46e1d3a9d3539d09c368ad97177b,029e4d405359a946b365c01c54476246c228d4ad4fe56c7cda15a3155069bbfa52,02ebda8a5d641ae59b8e6950d16be728cdbb81fbdb199c5ea16ff77badacdabbd5))))",
+  "witness_script_hex": "632103d0c500fa50aa0b638d3dd596483204923f39867299fe3008f3dfaf0b349af5ebac6756b2695221024c3950cd0cbcac221aab0c5f08a8dfcd3e0e46e1d3a9d3539d09c368ad97177b21029e4d405359a946b365c01c54476246c228d4ad4fe56c7cda15a3155069bbfa522102ebda8a5d641ae59b8e6950d16be728cdbb81fbdb199c5ea16ff77badacdabbd553ae68",
+  "script_pubkey_hex": "0020d71a27c34295c134ad43b73d8db2587da4689449a42821e41ce2040484d37c14"
+}

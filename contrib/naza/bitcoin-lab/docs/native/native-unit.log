@@ -1,0 +1,18 @@
+Internal ctest changing into directory: /workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build
+Test project /workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build
+    Start 234: bip324_tests
+    Start 236: blockencodings_tests
+1/6 Test #236: blockencodings_tests .............   Passed    0.34 sec
+    Start 238: blockfilter_tests
+2/6 Test #238: blockfilter_tests ................   Passed    0.11 sec
+    Start 267: flatfile_tests
+3/6 Test #267: flatfile_tests ...................   Passed    0.13 sec
+    Start 290: net_tests
+4/6 Test #234: bip324_tests .....................   Passed    1.14 sec
+    Start 319: serialize_tests
+5/6 Test #319: serialize_tests ..................   Passed    0.16 sec
+6/6 Test #290: net_tests ........................   Passed    1.63 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   2.23 sec

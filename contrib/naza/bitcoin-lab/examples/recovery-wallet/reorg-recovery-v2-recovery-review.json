@@ -1,0 +1,167 @@
+{
+  "schema": "bitcoin-innovation-lab/lpsbt-recovery-review/v1",
+  "source_provenance": "IMPORTED",
+  "status": "RECOVERY_PROPOSAL_REVIEWED",
+  "passes_selected_review_policy": true,
+  "approved": true,
+  "approval_scope": "Restricted offline byte/evidence predicates only; no spending authorization",
+  "context": {
+    "profile_version": 1,
+    "activation_height": 104,
+    "anchor_hash": "5aa4b62db1c0f44a35a5c66f93f49035635faae836cc1ea418a88b0d66162bc0",
+    "chain_id": "a3e0b35ef341c2add7788a5021b7493c6d45489443660b41c192cb94351a2c3b",
+    "manifest_hash": "67fe4609eb9b1f740e0a14e80baddd02688b4bf7f15a8dd1fe361dae4d362b80"
+  },
+  "selection": {
+    "profile": "p2wsh-owner-or-delayed-2of3/v1",
+    "expected_policy_digest": "3d755ad3f50ad4fb5cf9ac2bfb5afe5f02ca0b0d49f370b21adb38d93ee2044a",
+    "expected_manifest_digest": "67fe4609eb9b1f740e0a14e80baddd02688b4bf7f15a8dd1fe361dae4d362b80",
+    "expected_outpoint": {
+      "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+      "vout": 4
+    },
+    "destination_script_hex": "0014227a1dfde20ec558ffb75eca4eb1e29460f05ff9",
+    "requested_branch": "recovery",
+    "maximum_fee_sats": 1000
+  },
+  "policy": {
+    "schema": "bitcoin-innovation-lab/owner-recovery-policy/v1",
+    "profile": "p2wsh-owner-or-delayed-2of3/v1",
+    "owner_pubkey_hex": "03d0c500fa50aa0b638d3dd596483204923f39867299fe3008f3dfaf0b349af5eb",
+    "recovery_pubkeys_hex": [
+      "024c3950cd0cbcac221aab0c5f08a8dfcd3e0e46e1d3a9d3539d09c368ad97177b",
+      "029e4d405359a946b365c01c54476246c228d4ad4fe56c7cda15a3155069bbfa52",
+      "02ebda8a5d641ae59b8e6950d16be728cdbb81fbdb199c5ea16ff77badacdabbd5"
+    ],
+    "recovery_threshold": 2,
+    "delay_blocks": 6,
+    "descriptor": "wsh(or_i(pk(03d0c500fa50aa0b638d3dd596483204923f39867299fe3008f3dfaf0b349af5eb),and_v(v:older(6),multi(2,024c3950cd0cbcac221aab0c5f08a8dfcd3e0e46e1d3a9d3539d09c368ad97177b,029e4d405359a946b365c01c54476246c228d4ad4fe56c7cda15a3155069bbfa52,02ebda8a5d641ae59b8e6950d16be728cdbb81fbdb199c5ea16ff77badacdabbd5))))",
+    "witness_script_hex": "632103d0c500fa50aa0b638d3dd596483204923f39867299fe3008f3dfaf0b349af5ebac6756b2695221024c3950cd0cbcac221aab0c5f08a8dfcd3e0e46e1d3a9d3539d09c368ad97177b21029e4d405359a946b365c01c54476246c228d4ad4fe56c7cda15a3155069bbfa522102ebda8a5d641ae59b8e6950d16be728cdbb81fbdb199c5ea16ff77badacdabbd553ae68",
+    "script_pubkey_hex": "0020d71a27c34295c134ad43b73d8db2587da4689449a42821e41ce2040484d37c14"
+  },
+  "container": {
+    "format": "PRIVATE_LPSBT",
+    "psbt_version": 2,
+    "byte_length": 979,
+    "sha256": "70d6edaff196909722f4b40452df657093fd3b1dd2549a8229ec43a5077d4c9c"
+  },
+  "container_review_subject_digest": "e667abd882297fcfd763b599d640ea0e8e4bed2a5282285002870c5555467e72",
+  "unsigned_intent_digest": "93697f5a0ed590a80b70de3c2a3df1c67613c132630e68397f9983bb5286cadb",
+  "transaction": {
+    "unsigned_txid": "5ac1e1c4e8c29120244d219a054386d8673cbeebb560fdd1041fde74fee58612",
+    "version": 2,
+    "locktime": 0,
+    "input": {
+      "index": 0,
+      "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+      "vout": 4,
+      "sequence": 6,
+      "supplied_prevout": {
+        "amount_sats": 800000000,
+        "amount_btc": "8.00000000",
+        "script_pubkey_hex": "0020d71a27c34295c134ad43b73d8db2587da4689449a42821e41ce2040484d37c14",
+        "script_type_hint": "p2wsh"
+      },
+      "value_source": "TXID_BOUND_PREVIOUS_TRANSACTION",
+      "unspent_status_verified": false,
+      "declared_sighash": null
+    },
+    "output": {
+      "index": 0,
+      "amount_sats": 799999000,
+      "amount_btc": "7.99999000",
+      "script_pubkey_hex": "0014227a1dfde20ec558ffb75eca4eb1e29460f05ff9",
+      "script_type_hint": "p2wpkh"
+    }
+  },
+  "fees": {
+    "conditional_fee_sats": 1000,
+    "maximum_fee_sats": 1000,
+    "fee_within_selected_cap": true,
+    "complete_txid_bound_previous_output": true,
+    "conditional_on_chain_and_spend_validity": true,
+    "fee_rate_evaluated": false
+  },
+  "branch": {
+    "requested": "recovery",
+    "sequence_matches_selected_profile": true,
+    "executed_branch_verified": false,
+    "recovery_sequence_also_permits_owner_branch": true,
+    "maturity_verified": false,
+    "earliest_recovery_block_height": null,
+    "delay_origin": "Funding output confirmation in the currently active chain",
+    "final_witness_and_native_evaluation_required": true
+  },
+  "checks": {
+    "expected_manifest_and_policy_digests_match": true,
+    "exact_single_outpoint_and_destination_match": true,
+    "version_locktime_sequence_match_selected_profile": true,
+    "witness_script_matches_precommitted_policy": true,
+    "supplied_prevout_script_matches_policy": true,
+    "known_signature_final_and_nonce_fields_absent": true,
+    "declared_sighash_absent_or_all": true
+  },
+  "opaque_metadata": [
+    {
+      "scope": "input",
+      "index": 0,
+      "type": 5,
+      "key_sha256": "e77b9a9ae9e30b0dbdb6f510a264ef9de781501d7b6b92ae89eb059c5ab743db",
+      "value_bytes": 146,
+      "value_sha256": "d71a27c34295c134ad43b73d8db2587da4689449a42821e41ce2040484d37c14"
+    },
+    {
+      "scope": "input",
+      "index": 0,
+      "type": 6,
+      "key_sha256": "9c744fceef81df28e9a5c444898ef0dc918ec48bc110eeca3bee51f1049a42cb",
+      "value_bytes": 4,
+      "value_sha256": "9543159288d1b8f7aba0fc19fea0427f6660ff91d99d15aaa0af046ff4550503"
+    },
+    {
+      "scope": "input",
+      "index": 0,
+      "type": 6,
+      "key_sha256": "2e56605e7e5ec33a4dc5af3e5615b887c754fb7526996ee39cda2b08aab8d6b8",
+      "value_bytes": 4,
+      "value_sha256": "cc8c0bb08eef0c2163842a937d9260b8fb56ea612834a821c3f67f9521dd4b70"
+    },
+    {
+      "scope": "input",
+      "index": 0,
+      "type": 6,
+      "key_sha256": "b1ffe4da2101501e7572be2a5de7c45b8eea0a813432fce1df3cbf2c88c84467",
+      "value_bytes": 4,
+      "value_sha256": "820b6d01cbce7bf63af65bf433b027c2f28f666dbf1c137d4a2d9e0a71cc0657"
+    },
+    {
+      "scope": "input",
+      "index": 0,
+      "type": 6,
+      "key_sha256": "0f03bb475863be9b77a55a54b4cec6caddcae2208d9834a6b0a7b6de487468fc",
+      "value_bytes": 4,
+      "value_sha256": "29eb66590a2fbedc5d2ee9852fb59c76a860549a86cf305d4b50f8df52d73d5a"
+    }
+  ],
+  "advisory": {
+    "naza_required_for_spending": false,
+    "any_certificate_authenticated_by_this_review": false,
+    "intent_acknowledgement_automatically_covers_review_policy": false
+  },
+  "authority": {
+    "spending_authority": false,
+    "consensus_authority": false,
+    "owner_authorization_supplied": false,
+    "broadcast_authority": false
+  },
+  "not_verified": [
+    "independent origin of policy, manifest, outpoint, destination and fee limit",
+    "private-key ownership, independence of people or intended recipient identity",
+    "funding confirmation, active ancestry, relative maturity and current unspent status",
+    "final witness branch, signatures, script execution and all consensus conditions",
+    "final signed size, fee rate, mempool policy and later admission",
+    "opaque metadata semantics or hardware/external signer support",
+    "advisory truth, authentication, expiry or durable replay state"
+  ],
+  "subject_digest": "01975a058b6d8c6ecd43a841b94233cfd74b18c6700700c6660d5e8320f3b454"
+}

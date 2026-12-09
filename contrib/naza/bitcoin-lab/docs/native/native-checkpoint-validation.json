@@ -1,0 +1,16 @@
+{
+  "archive": "/workspace/scratch/3f81bcc178de/bitcoin-innovation-lab-linux-x86_64.tar.gz",
+  "bytes": 10491211,
+  "sha256": "2e0e59ec2287d6a3986444f9bbf236cbf8b578172a3fd84493cf14c90d52919b",
+  "contents_root": "bitcoin-innovation-lab-linux-x86_64",
+  "binary_sizes": {
+    "bitcoind": 14866072,
+    "bitcoin-cli": 1246328,
+    "bitcoin-util": 3220792
+  },
+  "stripped_copy_checks": {
+    "all_version_commands_passed": true,
+    "getchainparams_matches_original": true,
+    "original_binaries_unchanged": true
+  }
+}

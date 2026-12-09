@@ -1,0 +1,24 @@
+2026-12-09T11:07:17.524853Z TestFramework (INFO): PRNG seed is: 5515712028615885200
+2026-12-09T11:07:17.575743Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/nodes-attempt-2
+2026-12-09T11:07:20.184596Z TestFramework (ERROR): Unexpected exception:
+Traceback (most recent call last):
+  File "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/test/functional/test_framework/test_framework.py", line 145, in main
+    self.run_test()
+  File "/workspace/scratch/3f81bcc178de/naza-history-split-lab/integration/feature_labsplit_recovery.py", line 370, in run_test
+    wallet_tx = recipient.gettransaction(case["txid"])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/test/functional/test_framework/coverage.py", line 50, in __call__
+    return_val = self.auth_service_proxy_instance.__call__(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/test/functional/test_framework/authproxy.py", line 147, in __call__
+    raise JSONRPCException(response['error'], status)
+test_framework.util.JSONRPCException: Requested wallet does not exist or is not loaded (-18)  [http_status=200]
+2026-12-09T11:07:20.392448Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-09T11:07:20.392625Z TestFramework (WARNING): Not cleaning up dir /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/nodes-attempt-2
+2026-12-09T11:07:20.392701Z TestFramework (ERROR): Test failed. Test logging available at /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/nodes-attempt-2/test_framework.log
+2026-12-09T11:07:20.392781Z TestFramework (ERROR): 
+2026-12-09T11:07:20.392872Z TestFramework (ERROR): Hint: Call /workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/test/functional/combine_logs.py '/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/nodes-attempt-2' to consolidate all logs
+2026-12-09T11:07:20.392896Z TestFramework (ERROR): 
+2026-12-09T11:07:20.392915Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-09T11:07:20.392953Z TestFramework (ERROR): https://github.com/bitcoin/bitcoin/issues
+2026-12-09T11:07:20.392972Z TestFramework (ERROR): 

@@ -1,0 +1,12 @@
+[
+  "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "-B",
+  "/workspace/scratch/3f81bcc178de/naza-history-split-lab/integration/feature_labsplit_recovery.py",
+  "--configfile=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/test/config.ini",
+  "--baseline-bitcoind=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin/build/bin/bitcoind",
+  "--project-root=/workspace/scratch/3f81bcc178de/naza-history-split-lab",
+  "--report=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/report-attempt-3.json",
+  "--tmpdir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/nodes-attempt-3",
+  "--cachedir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/cache",
+  "--naza-python=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python"
+]

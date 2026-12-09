@@ -1,0 +1,42 @@
+{
+  "source": "ornab74/roadscanner",
+  "ref": "b7c7513394694a4df44e156e6710dd36fc1ae01e",
+  "files": [
+    {
+      "path": "research/palette-pq/surface-standalone.html",
+      "blob": "1aca571cbfe707df98ff272ee57f03d2e366d481"
+    },
+    {
+      "path": "research/palette-pq/surface.css",
+      "blob": "3343332e786276faa388ef1a235f3a8275d5b3a2"
+    },
+    {
+      "path": "research/palette-pq/surface.html",
+      "blob": "e597e28cbbbfc369d6d8cab8c0590ee9417dc3a5"
+    },
+    {
+      "path": "research/palette-pq/surface.js",
+      "blob": "8c98cedff7b8bb959ca7f6466d8d84b65b53d6fe"
+    },
+    {
+      "path": "research/palette-pq/validation-data.js",
+      "blob": "7c68ed93fcd1c0ee9a2eaebdb7ca6e6eebe88233"
+    },
+    {
+      "path": "research/palette-pq/validation-data.json",
+      "blob": "6cc58301401d515e7d1e0f75f2874951e4af1e13"
+    },
+    {
+      "path": "tests/cloudflare-pq-booklets.test.mjs",
+      "blob": "b6c4989e5dee325a8435c583e092e9daddac882a"
+    },
+    {
+      "path": "tests/palette-ledger.test.mjs",
+      "blob": "3fb78bbfe554fb94e1465b29e3f0531d13a87cac"
+    },
+    {
+      "path": "tests/palette-model-proposals.test.mjs",
+      "blob": "dd235c7d70885df449f694f77f5ce3311070c393"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schema": "bitcoin-innovation-lab/history-split-validation/v1",
+  "recorded_date": "2026-12-09",
+  "phase": 2,
+  "scope": "Implemented native history-preserving private regtest split with advisory NAZA certificates; no public deployment",
+  "artifact": {
+    "archive": "naza-history-split-lab.zip",
+    "root_directory": "naza-history-split-lab"
+  },
+  "upstream_release": "32.1",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "source_integrity": {
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "tag": "v32.1",
+    "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+    "baseline_lock": "upstream.lock.json",
+    "split_lock": "split.lock.json",
+    "split_lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+    "locked_paths": 27,
+    "patches": [
+      {
+        "path": "patches/0001-private-regtest-transport.patch",
+        "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+      },
+      {
+        "path": "patches/0002-history-split-lab.patch",
+        "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+      }
+    ],
+    "sequential_patches_verified_in_isolated_index": true,
+    "original_baseline_preserved": true,
+    "original_baseline_verify_state": "patched",
+    "splitctl_verify_passed": true,
+    "independent_local_tag_signature_verification": false
+  },
+  "implemented_protocol": {
+    "mode": "history-preserving-private-regtest-split",
+    "activation": "height-and-exact-parent-checkpoint",
+    "activation_height_min": 1,
+    "activation_height_max": 2147483646,
+    "configuration": [
+      "labsplitheight",
+      "labsplitanchor",
+      "labsplitchainid"
+    ],
+    "configuration_regtest_only": true,
+    "configuration_all_or_none": true,
+    "all_postactivation_transactions_including_coinbase_require_domain": true,
+    "preactivation_domain_forbidden": true,
+    "wire_flag": 2,
+    "wire_flag_is_private_convention": true,
+    "standardized_bitcoin_extension": false,
+    "domain_in_base_serialization_and_txid": true,
+    "signature_tag": "BitcoinInnovationLab/HistorySplit/Sig/v1",
+    "signature_versions": [
+      "BASE",
+      "WITNESS_V0",
+      "TAPROOT",
+      "TAPSCRIPT"
+    ],
+    "legacy_single_one_wrapped_not_rejected": true,
+    "inherited_utxos": "unchanged",
+    "new_genesis": false,
+    "new_monetary_policy_premine_or_airdrop": false,
+    "consensus_authority": "full-node validation and inherited proof of work",
+    "naza_authority": "advisory-only",
+    "signature_free_inherited_paths_have_universal_semantic_replay_protection": false
+  },
+  "standard_library_tests": {
+    "executed": 113,
+    "passed": 113,
+    "failed": 0,
+    "skipped": 0,
+    "breakdown": {
+      "retained_baseline": 65,
+      "naza_adapter": 15,
+      "split_manifest": 14,
+      "split_controller": 19
+    },
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "log": "docs/split-python-tests.log",
+    "wall_seconds": 3.973
+  },
+  "cryptographic_state_tests": {
+    "executed": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "real_signatures": true,
+    "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+    "dependencies": {
+      "cryptography": "51.0.1",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "command": [
+      ".work/security-env/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "security_tests",
+      "-v"
+    ],
+    "log": "docs/split-crypto-tests.log",
+    "wall_seconds": 0.438
+  },
+  "native_build": {
+    "executed": true,
+    "success": true,
+    "final_exit_code": 0,
+    "jobs": 3,
+    "gui": false,
+    "ipc": false,
+    "wallet": true,
+    "tests_enabled": true,
+    "details": "docs/native-split/build-validation.json",
+    "log": "docs/native-split/build.log",
+    "aggregate_log_retains_earlier_failed_attempts": true
+  },
+  "native_unit_suites": {
+    "executed": 9,
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "new_split_cases": 7,
+    "names": [
+      "mempool_tests",
+      "miner_tests",
+      "psbt_tests",
+      "script_tests",
+      "serialize_tests",
+      "sighash_tests",
+      "labsplit_tests",
+      "transaction_tests",
+      "txvalidationcache_tests"
+    ],
+    "report": "docs/native-split/unit-results.xml",
+    "full_upstream_suite": false
+  },
+  "native_functional_scenarios": {
+    "counting_note": "Two substantially overlapping scenarios; counts include aggregate completion checks and are not 38 independent tests",
+    "native_only": {
+      "success": true,
+      "recorded_checks": 18,
+      "checks": {
+        "historical_prefix_and_inherited_utxo": true,
+        "preactivation_tagged_transaction_rejected": true,
+        "activation_clears_old_mempool": true,
+        "postactivation_untagged_rejected": true,
+        "bitcoin_signature_domain_injection_rejected": true,
+        "external_template_refused": true,
+        "original_bitcoin_parser_rejects_fork_envelope": true,
+        "fork_signature_stripping_rejected": true,
+        "native_fork_coinbase_and_inherited_spend": true,
+        "native_raw_wallet_segwit_v0": true,
+        "native_raw_wallet_taproot_keypath": true,
+        "psbt_domain_conversion_refused": true,
+        "wrong_ancestor_branch_rejected": true,
+        "wrong_anchor_configuration_cannot_activate": true,
+        "reorg_across_activation_revalidates_mempool": true,
+        "reindex_chainstate_preserves_valid_split": true,
+        "startup_tuple_changes_and_partial_config_rejected": true,
+        "all_assertions_passed": true
+      },
+      "all_owned_nodes_stopped": true,
+      "report": "docs/native-split/functional-report.json"
+    },
+    "with_naza": {
+      "success": true,
+      "recorded_checks": 20,
+      "checks": {
+        "historical_prefix_and_inherited_utxo": true,
+        "preactivation_tagged_transaction_rejected": true,
+        "activation_clears_old_mempool": true,
+        "postactivation_untagged_rejected": true,
+        "bitcoin_signature_domain_injection_rejected": true,
+        "external_template_refused": true,
+        "original_bitcoin_parser_rejects_fork_envelope": true,
+        "fork_signature_stripping_rejected": true,
+        "native_fork_coinbase_and_inherited_spend": true,
+        "naza_hybrid_certificate_commitment_and_merkle_proof": true,
+        "native_raw_wallet_segwit_v0": true,
+        "native_raw_wallet_taproot_keypath": true,
+        "psbt_domain_conversion_refused": true,
+        "wrong_ancestor_branch_rejected": true,
+        "wrong_anchor_configuration_cannot_activate": true,
+        "reorg_across_activation_revalidates_mempool": true,
+        "reindex_chainstate_preserves_valid_split": true,
+        "startup_tuple_changes_and_partial_config_rejected": true,
+        "naza_anchor_verified_after_reorg_and_reindex": true,
+        "all_assertions_passed": true
+      },
+      "all_owned_nodes_stopped": true,
+      "report": "docs/native-split/integrated-report.json"
+    }
+  },
+  "integrated_native_anchor": {
+    "activation": {
+      "height": 104,
+      "anchor": "5669d46ab2e47b32047ce7f647d63be6b94d18ee00c8ebabf4b765c557486f43",
+      "chain_id": "54112534cad82a8b2b60a9372fffb639b8c2a3de2608af5815fbe7f068652f67"
+    },
+    "final_height": 105,
+    "final_tip": "035acd4d13626a0179b63c39bae271ff0ba5decc2a020187d6b664b50e518e1f",
+    "certificate_file_sha256": "bf0fa270450089a635707d207802e76463ae692eb259838ba5caec95ca8d77ba",
+    "certificate_hash_bytes": "Exact certificate.json file bytes, including final newline",
+    "payload_prefix": "NZAR",
+    "payload_bytes": 36,
+    "output_value_sats": 0,
+    "transaction_id": "3f830595d5d1f59dac15f3e60cd2d27f19ae27a97d7fa8d7043bcf899a507922",
+    "block_hash": "1d8b6114900b4388a812005a18c5c7210b74b6706c17f4010eca491ad14b3abf",
+    "block_height": 104,
+    "exact_output_active_chain_and_merkle_proof_checked": true,
+    "proof_rechecked_after_reorg_and_reindex": true,
+    "receipt": "examples/naza-split/native-anchor-receipt.json",
+    "public_bundle": "examples/naza-split",
+    "source_provenance": "SIMULATED",
+    "real_hybrid_signatures": true,
+    "reviewer_key_pairs": 4,
+    "required_distinct_signers": 3,
+    "both_algorithms_required_per_signer": true,
+    "independent_human_reviewers_demonstrated": false,
+    "private_signing_keys_in_public_bundle": false,
+    "original_naza_model_executed": false,
+    "original_model_producer_authenticated": false,
+    "physical_claim_verified": false
+  },
+  "support_boundaries": {
+    "actual_legacy_inherited_spend": true,
+    "actual_segwit_v0_raw_wallet_spend": true,
+    "actual_taproot_keypath_raw_wallet_spend": true,
+    "tapscript_digest_unit_coverage": true,
+    "exhaustive_tapscript_wallet_spend_coverage": false,
+    "domain_psbt_conversion": "explicitly-refused",
+    "configured_split_getblocktemplate": "explicitly-refused",
+    "ipc": false,
+    "hardware_wallet_integration": false,
+    "advisory_post_quantum_signatures_implemented": true,
+    "transaction_post_quantum_signatures_implemented": false,
+    "recovery_authority": "No engineer recovery powers; owner opt-in recovery remains future work",
+    "local_replay_ledger": "Normal restart and concurrent acceptance tested; administrative or snapshot rollback resistance not established"
+  },
+  "recording": {
+    "source": "sources/recording-source.json",
+    "duration_seconds": 2047.594667,
+    "sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+    "local_machine_transcription": true,
+    "segments": 371,
+    "heuristic_uncertainty_flags": 59,
+    "human_verified": false
+  },
+  "prior_phase": {
+    "readme": "docs/BASELINE_README.md",
+    "validation_document": "docs/BASELINE_VALIDATION.md",
+    "validation_json": "baseline-validation.json",
+    "native_results_are_historical_baseline_evidence_not_split_execution": true
+  },
+  "not_performed": [
+    "Full upstream test suite",
+    "Full Bitcoin mainnet historical validation",
+    "Public activation or deployment",
+    "Independent consensus security audit",
+    "Cross-platform release validation",
+    "Full fuzz campaign",
+    "Phone memory or performance benchmarks",
+    "Large-network performance or partition/rejoin campaign",
+    "Original NAZA model execution or physical nonlocal validation",
+    "Independent human reviewer exercise",
+    "Administrative or disk-snapshot rollback protection",
+    "Hardware-wallet or external-pool integration",
+    "Owner opt-in recovery implementation"
+  ],
+  "public_chain_launched": false,
+  "evidence_files": [
+    "docs/SPLIT_PROTOCOL.md",
+    "docs/SPLIT_REVIEW.md",
+    "docs/NAZA_SOURCE_REVIEW.md",
+    "docs/NAZA_CERTIFICATES.md",
+    "docs/native-split/build-validation.json",
+    "docs/native-split/build.log",
+    "docs/native-split/unit-results.xml",
+    "docs/native-split/unit.log",
+    "docs/native-split/functional-report.json",
+    "docs/native-split/integrated-report.json",
+    "docs/split-python-tests.log",
+    "docs/split-crypto-tests.log",
+    "security-dependencies.json",
+    "examples/naza-split/native-anchor-receipt.json",
+    "examples/naza-split/report.json"
+  ]
+}

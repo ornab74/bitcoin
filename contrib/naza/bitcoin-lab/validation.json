@@ -1,0 +1,448 @@
+{
+  "schema": "bitcoin-innovation-lab/validation/v5",
+  "recorded_date": "2026-12-09",
+  "phase": 5,
+  "validation_status": "passed_selected_private_regtest_recovery_gates",
+  "scope": "Owner-opt-in P2WSH immediate-owner or delayed2of3 recovery, bounded independent review and advisory intent binding on the existing private split",
+  "artifact": {
+    "archive": "naza-recovery-lab.zip",
+    "root_directory": "naza-recovery-lab",
+    "protocol_brief": "NAZA_Recovery_Protocol.md",
+    "evidence_archive": "NAZA_Recovery_Evidence.zip"
+  },
+  "upstream_release": "32.1",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "native_source": {
+    "stage": "fee",
+    "native_patches_total": 4,
+    "native_patches_added_this_phase": 0,
+    "native_build_performed_this_phase": false,
+    "unchanged_native_source_and_binaries": true,
+    "source_verification": "docs/native-recovery/source-verification.json",
+    "source_verification_sha256": "ea0482fe86609958615cb3622ecb24eb397f9df6e45f6c93962d9e4ba31c9e57",
+    "source_lock": "recovery.lock.json",
+    "source_lock_sha256": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103",
+    "locked_runtime_helper_files": 12,
+    "inherited_locks": [
+      {
+        "path": "upstream.lock.json",
+        "sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6"
+      },
+      {
+        "path": "split.lock.json",
+        "sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90"
+      },
+      {
+        "path": "psbt.lock.json",
+        "sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5"
+      },
+      {
+        "path": "fee.lock.json",
+        "sha256": "529004096313141fa9a9bee505c26e5dcfef545472e268a81a8cd97ffc6ace1f"
+      },
+      {
+        "path": "recovery.lock.json",
+        "sha256": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103"
+      }
+    ],
+    "binary_comparisons": [
+      {
+        "role": "preserved_baseline_bitcoind",
+        "bytes": 14866072,
+        "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97",
+        "matches_phase4_baseline_binary": true
+      },
+      {
+        "role": "inherited_fee_bitcoind",
+        "bytes": 19121448,
+        "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a",
+        "matches_phase4_functional_binary": true
+      },
+      {
+        "role": "inherited_fee_bitcoin-cli",
+        "bytes": 1406000,
+        "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70",
+        "matches_phase4_functional_binary": true
+      },
+      {
+        "role": "inherited_fee_bitcoin-util",
+        "bytes": 5913368,
+        "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c",
+        "matches_phase4_functional_binary": true
+      }
+    ]
+  },
+  "recovery_policy": {
+    "schema": "bitcoin-innovation-lab/owner-recovery-policy/v1",
+    "profile": "p2wsh-owner-or-delayed-2of3/v1",
+    "policy_digest": "3d755ad3f50ad4fb5cf9ac2bfb5afe5f02ca0b0d49f370b21adb38d93ee2044a",
+    "descriptor_template": "wsh(or_i(pk(OWNER),and_v(v:older(DELAY),multi(2,R1,R2,R3))))",
+    "threshold": 2,
+    "recovery_keys": 3,
+    "owner_keys": 1,
+    "block_delay_range": [
+      1,
+      65535
+    ],
+    "demo_delay_blocks": 6,
+    "new_consensus_rule": false,
+    "owner_opt_in_funding_required": true,
+    "existing_outputs_reassigned": false,
+    "mature_recovery_quorum_has_script_spending_authority": true,
+    "naza_advisory_grants_spending_authority": false,
+    "post_quantum_spending": false,
+    "dynamic_registry_rotation_changes_existing_script": false,
+    "fixed_destination_covenant": false,
+    "spending_key_independence_between_humans_demonstrated": false,
+    "branch_selection_in_final_witness": true,
+    "recovery_sequence_also_permits_owner_branch": true
+  },
+  "offline_profile": {
+    "single_input_single_output": true,
+    "transaction_version": 2,
+    "locktime": 0,
+    "owner_sequence": 4294967293,
+    "recovery_sequence": "exact policy delay_blocks",
+    "explicit_trust_inputs": [
+      "manifest_digest",
+      "policy_digest",
+      "outpoint",
+      "destination_script",
+      "requested_branch",
+      "maximum_fee_sats"
+    ],
+    "complete_fee_evidence": "full transaction-ID-bound previous transaction",
+    "missing_evidence_status": "INCOMPLETE_RECOVERY_EVIDENCE",
+    "incomplete_review_approved": false,
+    "conflicting_evidence": "refuse",
+    "known_signature_final_nonce_state": "refuse",
+    "maturity_or_branch_execution_verified_by_offline_review": false,
+    "spending_or_consensus_authority_from_review": false
+  },
+  "standard_library_tests": {
+    "executed": 227,
+    "passed": 227,
+    "failed": 0,
+    "skipped": 0,
+    "test_runtime_seconds": 19.04,
+    "process_wall_seconds": 19.2,
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "log": "docs/native-recovery/python-tests.log",
+    "result": "docs/native-recovery/python-suite-result.json",
+    "retained_phase4_cases": 193,
+    "new_phase5_cases": 34,
+    "new_case_breakdown": {
+      "recovery_policy": 22,
+      "recovery_controller": 12
+    }
+  },
+  "canonical_native_scenario": {
+    "success": true,
+    "exit_code": 0,
+    "controller_wall_seconds": 9.573,
+    "true_check_entries": 29,
+    "aggregate_completion_marker_included": true,
+    "advisory_checks_included": 2,
+    "checks": {
+      "policy_matches_native_descriptor": true,
+      "explicit_opt_in_funding": true,
+      "independent_owner_v0_review": true,
+      "owner_v0_before_delay": true,
+      "independent_owner_v2_review": true,
+      "owner_v2_before_delay": true,
+      "owner_witness_branch_selected": true,
+      "independent_recovery_v0_review": true,
+      "recovery_v0_one_signature_incomplete": true,
+      "recovery_v0_two_distinct_signers": true,
+      "independent_recovery_v2_review": true,
+      "recovery_v2_one_signature_incomplete": true,
+      "recovery_v2_two_distinct_signers": true,
+      "recovery_advisory_verified_unsigned_and_signed": true,
+      "recovery_witness_branch_selected": true,
+      "recovery_before_boundary_refused": true,
+      "recovery_at_boundary_allowed": true,
+      "owner_remains_eligible_after_recovery_maturity": true,
+      "recovery_wrong_version_refused": true,
+      "recovery_wrong_sequence_refused": true,
+      "recovery_wrong_domain_refused": true,
+      "native_recovery_spends_mined": true,
+      "reorg_evicts_immature_recovery": true,
+      "funding_reconfirmation_moves_maturity": true,
+      "reorg_before_new_boundary_refused": true,
+      "reorg_at_new_boundary_allowed": true,
+      "reindex_preserves_recovery_chain": true,
+      "recovery_advisory_separate_commitment_verified": true,
+      "all_checks_passed": true
+    },
+    "report": "docs/native-recovery/integrated-report.json",
+    "report_sha256": "8fc507c6747fdc516cb5ad5bc5d85ae801626a8ff8376f1fbb6abb5d3ab93dd6",
+    "controller_receipt": "docs/native-recovery/integrated-controller.json",
+    "controller_receipt_sha256": "6115821b74b44d40266453adef1e8a7fec87de76cc148f1a9676b48d15583105",
+    "integration_script": "integration/feature_labsplit_recovery.py",
+    "integration_script_sha256": "b9c59eb2e19e1356528b669a757fd67b23039ed42513aafe957f4c1ee848ab66",
+    "actual_mined_spending_cases": [
+      {
+        "label": "owner-v0",
+        "psbt_version": 0,
+        "requested_branch": "owner",
+        "outpoint": {
+          "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+          "vout": 0
+        },
+        "destination_script_hex": "0014deb758e8313f1f5937db8d7a268704e8d2981970",
+        "sequence": 4294967293,
+        "fee_sats": 1000,
+        "txid": "e4ba418b9cd198635dab18763603b4038e8c3432ad941d3e50ae1053fd11431b",
+        "witness_selector_hex": "01",
+        "witness_items": 3,
+        "initial_blockhash": "0cea293ad82a12cc9ba63a4f4bf2eec18029fa2dadb25a13323bebf3dc28ed9e",
+        "initial_inclusion_height": 105,
+        "final_blockhash": "7c8f888de2b3c1e7855e5a809cb27cbc0986fb4c437e33627fc8fdaf7ae90bdd",
+        "final_inclusion_height": 106,
+        "confirmations_after_reindex": 7
+      },
+      {
+        "label": "owner-v2",
+        "psbt_version": 2,
+        "requested_branch": "owner",
+        "outpoint": {
+          "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+          "vout": 1
+        },
+        "destination_script_hex": "0014845ee6bfc141fafe0d673f91f69b3b5efe121f20",
+        "sequence": 4294967293,
+        "fee_sats": 1000,
+        "txid": "c3a19b651b6f917d59e02230f07c3e7af59822054fcfeb69493df3da0e7581e5",
+        "witness_selector_hex": "01",
+        "witness_items": 3,
+        "initial_blockhash": "0cea293ad82a12cc9ba63a4f4bf2eec18029fa2dadb25a13323bebf3dc28ed9e",
+        "initial_inclusion_height": 105,
+        "final_blockhash": "7c8f888de2b3c1e7855e5a809cb27cbc0986fb4c437e33627fc8fdaf7ae90bdd",
+        "final_inclusion_height": 106,
+        "confirmations_after_reindex": 7
+      },
+      {
+        "label": "recovery-v0",
+        "psbt_version": 0,
+        "requested_branch": "recovery",
+        "outpoint": {
+          "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+          "vout": 2
+        },
+        "destination_script_hex": "00143b98fc143d92a324f2b382bfcd13c139dbea3f15",
+        "sequence": 6,
+        "fee_sats": 1000,
+        "txid": "d75a2fffc533be211243059a7dec48ce9cae727e9ce3414977041cc27a998867",
+        "witness_selector_hex": "",
+        "witness_items": 5,
+        "initial_blockhash": "0b2472f41964dd1042a49f895a5a9bad22716526ccbd0b8a78c2edc3888f024b",
+        "initial_inclusion_height": 110,
+        "final_blockhash": "205f263962d19a0625d7c00479815921b17e1185ddd76c7da39991f6338eb37c",
+        "final_inclusion_height": 111,
+        "confirmations_after_reindex": 2
+      },
+      {
+        "label": "recovery-v2",
+        "psbt_version": 2,
+        "requested_branch": "recovery",
+        "outpoint": {
+          "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+          "vout": 3
+        },
+        "destination_script_hex": "00148939a58abdb5a475ca4247d46cc56b90f8efa5aa",
+        "sequence": 6,
+        "fee_sats": 1000,
+        "txid": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4",
+        "witness_selector_hex": "",
+        "witness_items": 5,
+        "initial_blockhash": "0b2472f41964dd1042a49f895a5a9bad22716526ccbd0b8a78c2edc3888f024b",
+        "initial_inclusion_height": 110,
+        "final_blockhash": "205f263962d19a0625d7c00479815921b17e1185ddd76c7da39991f6338eb37c",
+        "final_inclusion_height": 111,
+        "confirmations_after_reindex": 2
+      },
+      {
+        "label": "reorg-recovery-v2",
+        "psbt_version": 2,
+        "requested_branch": "recovery",
+        "outpoint": {
+          "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+          "vout": 4
+        },
+        "destination_script_hex": "0014227a1dfde20ec558ffb75eca4eb1e29460f05ff9",
+        "sequence": 6,
+        "fee_sats": 1000,
+        "txid": "5ac1e1c4e8c29120244d219a054386d8673cbeebb560fdd1041fde74fee58612",
+        "witness_selector_hex": "",
+        "witness_items": 5,
+        "final_blockhash": "205f263962d19a0625d7c00479815921b17e1185ddd76c7da39991f6338eb37c",
+        "final_inclusion_height": 111,
+        "confirmations_after_reindex": 2
+      }
+    ],
+    "mature_owner_alternative": {
+      "txid": "55942eb29fb9a12a975f19bfa12d04ad975d2b4193663711a66224d53c90185d",
+      "conflicts_with": "56ab66edc932da400268c2db522ef80b81f5c7600824c2302965a26520ba83c4",
+      "outpoint": {
+        "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+        "vout": 3
+      },
+      "broadcast": false,
+      "observed_tip_height": 109
+    },
+    "funding": {
+      "txid": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+      "initial_blockhash": "05321d89814e7171e21b86af22e89e40329cd38372cbc9e0a0af72799753724d",
+      "initial_height": 104,
+      "vault_outputs": 5,
+      "vault_output_value_sats": 800000000,
+      "inherited_funds_changed_without_owner_spend": false
+    },
+    "maturity": {
+      "funding_height": 104,
+      "delay_blocks": 6,
+      "earliest_inclusion_height": 110,
+      "observed_before_tip": 108,
+      "eligible_tip": 109,
+      "candidate_height_rule": "funding_height + delay_blocks"
+    },
+    "reorganization": {
+      "invalidated_funding_block": "05321d89814e7171e21b86af22e89e40329cd38372cbc9e0a0af72799753724d",
+      "empty_replacement_block": "1e0fd0ac1fe58589c5780ef5b999351376d440a7121b137f0dc87e7a68cdbb23",
+      "funding_txid_unchanged": "e212cd5d54ae067e34dc80d342ce9a6f138cad21c1a2fe5b35c4f2232ceff179",
+      "new_funding_block": "715e7cf8972d28bb53a348efe90a9780ecd2c1ad895750b637e23b43b544fff5",
+      "new_funding_height": 105,
+      "new_earliest_inclusion_height": 111,
+      "before_new_boundary_tip": 109,
+      "eligible_new_boundary_tip": 110
+    },
+    "final_height": 112,
+    "final_tip": "1c38c7ff72919a52fef055aaa1f6a1bf0c65bd9de3cae42fe8f6d77a408c8ecf",
+    "all_owned_nodes_stopped": true,
+    "native_private_keys_exported": false
+  },
+  "advisory": {
+    "source_provenance": "SIMULATED",
+    "original_naza_model_executed": false,
+    "real_hybrid_signatures": true,
+    "reviewer_profile": "three of four, each Ed25519 and ML-DSA-65",
+    "spending_authority": false,
+    "consensus_authority": false,
+    "policy_fee_caps_branch_or_live_maturity_automatically_attested": false,
+    "unsigned_intent_digest": "1e659ac95b461bcb25b617fd27a038911b0d3cb6fa540e28befb08f322fb4db5",
+    "certificate_sha256": "c6f5ea618213627006c48dad16a95a2fca66482fc6cf4ba143fee9c5f1a249a0",
+    "anchor_txid": "c9b27fb9e390067c05cd066c762ad4c2f2fea43aeef6a7a72e4626100d5b498a",
+    "anchor_receipt": "examples/recovery-wallet/recovery-intent-advisory/anchor-receipt.json",
+    "native_merkle_and_active_chain_checked_after_reindex": true,
+    "private_reviewer_keys_saved": false
+  },
+  "independent_evidence_validation": {
+    "success": true,
+    "report": "docs/native-recovery/independent-vector-validation.json",
+    "report_sha256": "618be120531dc63749834c6c7dee2920327e89a8df0ea64a9ac203e6fb85655b",
+    "method": "integration/verify_recovery_vectors.py",
+    "method_sha256": "053860aeecb09d781f5b3be750e72be84ba0db59575cb19954f6a93a6ff8f353",
+    "summary": {
+      "containers": 19,
+      "private_v0": 6,
+      "private_v2": 13,
+      "complete_recovery_reviews": 6,
+      "unsigned_signed_pairs": 6,
+      "two_key_partial_groups": 3,
+      "raw_sweep_witness_shapes": 6,
+      "actual_hybrid_bindings": 2,
+      "public_files": 83
+    },
+    "public_copied_files": 89,
+    "all_public_copy_bytes_match": true,
+    "recorded_verification_height": 112,
+    "fresh_live_node_queries": false,
+    "owner_ecdsa_and_scripts_reexecuted": false,
+    "full_merkle_recheck": false,
+    "actual_hybrid_bindings_verified": 2
+  },
+  "public_vectors": {
+    "path": "examples/recovery-wallet",
+    "index": "examples/recovery-wallet/index.json",
+    "index_sha256": "e904430ec5aa6396cb56a958be5557d8c4d53ff84e13f8ba87c0fc286e546061",
+    "copied_public_files": 89,
+    "private_containers": 19,
+    "private_v0": 6,
+    "private_v2": 13,
+    "complete_proposal_reviews": 6,
+    "original_run_bytes_preserved": true,
+    "private_keys_or_wallet_databases_included": false
+  },
+  "historical_validation_not_rerun_this_phase": {
+    "record": "phase4-validation.json",
+    "record_sha256": "80b916f128d0707a62651cc5c0f6a8b98a6c10f8a0d92b394dee15a2889ac782",
+    "selected_native_ctest_suites": 11,
+    "cryptographic_state_tests": 30,
+    "phase4_build_and_fee_functionals": "preserved prior passing records; unchanged native byte identities compared",
+    "full_upstream_suite_claimed": false
+  },
+  "prior_phase_preservation": [
+    {
+      "source": "README.md",
+      "snapshot": "docs/PHASE4_README.md",
+      "sha256": "4710817c83f5e2f985681b17bee4218e1a707ae41729972834caf865d9d5e72d"
+    },
+    {
+      "source": "docs/VALIDATION.md",
+      "snapshot": "docs/PHASE4_VALIDATION.md",
+      "sha256": "83e30c2bc28e12cbbc233c6bcb3f5ebb1ab63995c26ad5d66d60712e907e1f9b"
+    },
+    {
+      "source": "validation.json",
+      "snapshot": "phase4-validation.json",
+      "sha256": "80b916f128d0707a62651cc5c0f6a8b98a6c10f8a0d92b394dee15a2889ac782"
+    },
+    {
+      "source": "docs/DESIGN.md",
+      "snapshot": "docs/PHASE4_DESIGN.md",
+      "sha256": "8ea28281860c3de0906953b94a69217a36fa08040573d49ce6b460961dd374e6"
+    },
+    {
+      "source": "docs/REQUIREMENTS.md",
+      "snapshot": "docs/PHASE4_REQUIREMENTS.md",
+      "sha256": "4b1110306652f70985f2a3bc251575ec2bc37398dcce0a53a102744dcddebd9d"
+    }
+  ],
+  "development_corrections": {
+    "failed_native_harness_attempts": 2,
+    "causes": [
+      "Used generateblock framework wrapper for manual block construction",
+      "Explicitly reload recipient wallet after restart before querying receipts"
+    ],
+    "native_or_consensus_code_changed": false,
+    "successful_direct_run_then_canonical_controller_run": true,
+    "logs": "docs/native-recovery/development",
+    "failed_owned_node_directories_removed_after_shutdown_check": true
+  },
+  "recording": {
+    "source": "sources/recording-source.json",
+    "duration_seconds": 2047.594667,
+    "sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+    "local_machine_transcription": true,
+    "segments": 371,
+    "heuristic_uncertainty_flags": 59,
+    "human_verified": false
+  },
+  "public_chain_launched": false,
+  "remaining_scope": [
+    "mainnet-history replay and public launch parameters",
+    "independent human recovery-key custody",
+    "hardware and external private-dialect signer interoperability",
+    "owner-opt-in post-quantum spending specification",
+    "ongoing operational recovery monitoring and key-rotation procedures",
+    "independent public consensus audit and broader network testing"
+  ]
+}

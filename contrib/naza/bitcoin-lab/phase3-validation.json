@@ -1,0 +1,445 @@
+{
+  "schema": "bitcoin-innovation-lab/psbt-wallet-validation/v1",
+  "recorded_date": "2026-12-09",
+  "phase": 3,
+  "validation_status": "completed_for_declared_private_scope",
+  "scope": "Private fork-aware PSBT v0/v2 wallets, independent intent inspection, and advisory hybrid certificates; no public deployment",
+  "artifact": {
+    "archive": "naza-psbt-wallet-lab.zip",
+    "root_directory": "naza-psbt-wallet-lab"
+  },
+  "upstream_release": "32.1",
+  "upstream_commit": "f0de87f040621468b956f01f526a43a010310501",
+  "source_integrity": {
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "tag": "v32.1",
+    "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+    "baseline_lock": "upstream.lock.json",
+    "baseline_lock_sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6",
+    "split_lock": "split.lock.json",
+    "split_lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+    "original_two_patches_and_split_lock_unchanged": true,
+    "psbt_lock": "psbt.lock.json",
+    "psbt_lock_sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5",
+    "locked_paths": 33,
+    "patches": [
+      {
+        "path": "patches/0001-private-regtest-transport.patch",
+        "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+      },
+      {
+        "path": "patches/0002-history-split-lab.patch",
+        "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+      },
+      {
+        "path": "patches/0003-fork-aware-psbt.patch",
+        "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870"
+      }
+    ],
+    "third_patch_paths": 10,
+    "third_patch_replay_verified_against_phase2": true,
+    "verified_stages": {
+      "baseline": "patched",
+      "psbt": "psbt",
+      "split": "split"
+    },
+    "independent_local_tag_signature_verification": false,
+    "build_validation": "docs/native-psbt/build-validation.json",
+    "build_validation_sha256": "f954339088693b51f968439ed2f5fd23f4500dcfc1f28659513314291f3d7372"
+  },
+  "inherited_consensus": {
+    "changed_by_phase3": false,
+    "specification": "docs/SPLIT_PROTOCOL.md",
+    "phase2_validation": "phase2-validation.json",
+    "protocol": {
+      "mode": "history-preserving-private-regtest-split",
+      "activation": "height-and-exact-parent-checkpoint",
+      "activation_height_min": 1,
+      "activation_height_max": 2147483646,
+      "configuration": [
+        "labsplitheight",
+        "labsplitanchor",
+        "labsplitchainid"
+      ],
+      "configuration_regtest_only": true,
+      "configuration_all_or_none": true,
+      "all_postactivation_transactions_including_coinbase_require_domain": true,
+      "preactivation_domain_forbidden": true,
+      "wire_flag": 2,
+      "wire_flag_is_private_convention": true,
+      "standardized_bitcoin_extension": false,
+      "domain_in_base_serialization_and_txid": true,
+      "signature_tag": "BitcoinInnovationLab/HistorySplit/Sig/v1",
+      "signature_versions": [
+        "BASE",
+        "WITNESS_V0",
+        "TAPROOT",
+        "TAPSCRIPT"
+      ],
+      "legacy_single_one_wrapped_not_rejected": true,
+      "inherited_utxos": "unchanged",
+      "new_genesis": false,
+      "new_monetary_policy_premine_or_airdrop": false,
+      "consensus_authority": "full-node validation and inherited proof of work",
+      "naza_authority": "advisory-only",
+      "signature_free_inherited_paths_have_universal_semantic_replay_protection": false
+    }
+  },
+  "wallet_protocol": {
+    "private_magic_hex": "6c707362ff",
+    "standard_bitcoin_psbt_interoperability_claimed": false,
+    "supported_private_versions": [
+      0,
+      2
+    ],
+    "historical_standard_versions": [
+      0,
+      2
+    ],
+    "global_context_key_hex": "fc14426974636f696e496e6e6f766174696f6e4c616201",
+    "context_bytes": 69,
+    "context_format_version": 1,
+    "context_fields": [
+      "activation_height",
+      "anchor_hash",
+      "chain_id"
+    ],
+    "domain_preserved_in_unsigned_and_final_transaction": true,
+    "signing_context": "Independently configured full tuple, observed next-block eligibility, and active checkpoint ancestry",
+    "chain_snapshot_guarantees_future_tip": false,
+    "guarded_operations": [
+      "createpsbt",
+      "walletcreatefundedpsbt",
+      "converttopsbt",
+      "walletprocesspsbt",
+      "descriptorprocesspsbt",
+      "utxoupdatepsbt",
+      "finalizepsbt"
+    ],
+    "offline_structural_operations": [
+      "decodepsbt",
+      "analyzepsbt",
+      "combinepsbt",
+      "joinpsbts"
+    ],
+    "private_join": "Unsigned v0 only; partial/final/Taproot signatures and MuSig2 nonce or partial-signature state refused",
+    "combine_full_context_equality_before_mutation": true,
+    "v2_combine_unique_id_normalizes_sequences": true,
+    "unsigned_intent_identity_includes_actual_sequences": true,
+    "private_final_fields_script_verified_before_complete_extraction": true,
+    "active_automatic_send_and_fee_bump_paths": "explicitly-refused",
+    "external_signer_private_wallet_signing": "explicitly-refused",
+    "raw_manual_signing_policy_changed": false,
+    "naza_spending_authority": false,
+    "naza_consensus_authority": false
+  },
+  "standard_library_tests": {
+    "executed": 156,
+    "passed": 156,
+    "failed": 0,
+    "skipped": 0,
+    "test_runtime_seconds": 10.457,
+    "process_wall_seconds": 10.632,
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "log": "docs/psbt-python-tests.log",
+    "breakdown": {
+      "retained_phase2": 113,
+      "independent_psbt_inspector": 29,
+      "psbt_controller": 14
+    }
+  },
+  "cryptographic_state_tests": {
+    "executed": 30,
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "test_runtime_seconds": 0.49,
+    "process_wall_seconds": 0.605,
+    "command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "security_tests",
+      "-v"
+    ],
+    "log": "docs/psbt-crypto-tests.log",
+    "breakdown": {
+      "retained_certificate_state": 24,
+      "intent_advisory": 6
+    },
+    "real_signatures": true,
+    "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+    "dependencies": {
+      "cffi": "2.1.1",
+      "cryptography": "51.0.1",
+      "pycparser": "3.12"
+    }
+  },
+  "native_build": {
+    "executed": true,
+    "success": true,
+    "final_exit_code": 0,
+    "successful_attempt_wall_seconds": 512.825,
+    "jobs": 3,
+    "gui": false,
+    "ipc": false,
+    "wallet": true,
+    "tests_enabled": true,
+    "details": "docs/native-psbt/build-validation.json",
+    "log": "docs/native-psbt/build.log",
+    "aggregate_log_retains_earlier_failed_attempts": true,
+    "baseline_binary_recovered_byte_exact_not_rebuilt_this_turn": true,
+    "full_tests_on_original_build_binaries": true,
+    "distribution_copy_startup_checks_are_separate": true
+  },
+  "native_unit_suites": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "names": [
+      "mempool_tests",
+      "miner_tests",
+      "psbt_tests",
+      "script_tests",
+      "serialize_tests",
+      "sighash_tests",
+      "labsplit_tests",
+      "transaction_tests",
+      "txvalidationcache_tests",
+      "psbt_wallet_tests"
+    ],
+    "labsplit_cases": 12,
+    "new_phase3_labsplit_cases": 5,
+    "wall_seconds": 4.287,
+    "report": "docs/native-psbt/unit-results.xml",
+    "log": "docs/native-psbt/unit.log",
+    "full_upstream_suite": false
+  },
+  "native_functional_scenarios": {
+    "counting_note": "Counts are recorded checks including aggregate markers inside partially overlapping scenarios; not 44 independent cases",
+    "wallet_with_naza": {
+      "success": true,
+      "recorded_checks": 24,
+      "checks": {
+        "historical_standard_psbt_v0_v2_preserved": true,
+        "active_height_and_anchor_signing_policy": true,
+        "inherited_legacy_psbt_signed_and_mined": true,
+        "baseline_rejects_private_container_magic": true,
+        "native_wallet_segwit-v0_fund_sign_finalize": true,
+        "hybrid_advisory_survives_owner_signatures_without_authority": true,
+        "native_wallet_taproot-v2_fund_sign_finalize": true,
+        "raw_conversion_preserves_domain_v0_v2": true,
+        "two_wallet_multisig_v0_combine_finalize": true,
+        "two_wallet_multisig_v2_combine_finalize": true,
+        "wrong_height_anchor_chain_and_mixed_context_rejected": true,
+        "context_removal_and_magic_downgrade_rejected": true,
+        "contradictory_utxo_metadata_rejected": true,
+        "unsigned_join_retains_context_and_refuses_signed_or_mixed": true,
+        "invalid_final_script_cannot_extract_complete_transaction": true,
+        "unsupported_automatic_wallet_paths_fail_explicitly": true,
+        "separate_psbt_commits_unsigned_intent_advisory_certificate": true,
+        "all_psbt_wallet_transactions_mined": true,
+        "reorg_across_activation_rechecks_signing_context": true,
+        "psbt_spends_survive_reindex_and_restart": true,
+        "independent_parser_matches_native_transaction_identities": true,
+        "hybrid_advisory_anchor_via_native_psbt": true,
+        "intent_advisory_anchor_verified_after_reorg_reindex": true,
+        "all_assertions_passed": true
+      },
+      "all_owned_nodes_stopped": true,
+      "report": "docs/native-psbt/integrated-report.json",
+      "log": "docs/native-psbt/integrated.log"
+    },
+    "inherited_consensus_regression": {
+      "success": true,
+      "recorded_checks": 20,
+      "checks": {
+        "historical_prefix_and_inherited_utxo": true,
+        "preactivation_tagged_transaction_rejected": true,
+        "activation_clears_old_mempool": true,
+        "postactivation_untagged_rejected": true,
+        "bitcoin_signature_domain_injection_rejected": true,
+        "external_template_refused": true,
+        "original_bitcoin_parser_rejects_fork_envelope": true,
+        "fork_signature_stripping_rejected": true,
+        "native_fork_coinbase_and_inherited_spend": true,
+        "naza_hybrid_certificate_commitment_and_merkle_proof": true,
+        "native_raw_wallet_segwit_v0": true,
+        "native_raw_wallet_taproot_keypath": true,
+        "psbt_domain_conversion_preserves_context": true,
+        "wrong_ancestor_branch_rejected": true,
+        "wrong_anchor_configuration_cannot_activate": true,
+        "reorg_across_activation_revalidates_mempool": true,
+        "reindex_chainstate_preserves_valid_split": true,
+        "startup_tuple_changes_and_partial_config_rejected": true,
+        "naza_anchor_verified_after_reorg_and_reindex": true,
+        "all_assertions_passed": true
+      },
+      "all_owned_nodes_stopped": true,
+      "psbt_assertion_updated_to_private_conversion_preservation": true,
+      "report": "docs/native-psbt/phase2-regression-report.json",
+      "log": "docs/native-psbt/phase2-regression.log"
+    },
+    "ordinary_rpc_psbt_compatibility": {
+      "success": true,
+      "script": "test/functional/rpc_psbt.py",
+      "fork_configured": false,
+      "full_functional_suite": false,
+      "log": "docs/native-psbt/upstream-rpc-psbt.log"
+    }
+  },
+  "independent_inspector": {
+    "focused_tests_passed": 29,
+    "max_container_bytes": 8388608,
+    "expected_manifest_digest_required": true,
+    "signature_or_consensus_validator": false,
+    "unknown_metadata_semantics_verified": false,
+    "conditional_fee_requires_all_full_previous_transactions": true,
+    "witness_only_values": "UNVERIFIED_WITNESS_UTXO",
+    "spending_authority": false,
+    "native_vectors": 9,
+    "version_counts": {
+      "0": 5,
+      "2": 4
+    },
+    "all_binary_base64_pairs_agree": true,
+    "all_fresh_reviews_match_native_checked_saved_reviews": true,
+    "separate_vector_reverification_success": true,
+    "reverification_height_source": "recorded native final_height; no fresh RPC query",
+    "fresh_nodes_or_full_merkle_verification_in_separate_check": false,
+    "report": "docs/native-psbt/independent-vector-validation.json",
+    "public_bundle": "examples/psbt-wallet"
+  },
+  "integrated_chain": {
+    "activation": {
+      "height": 104,
+      "anchor": "1e6654f3b2d682d2ed4d382f858c0434cfd85b743b76bf0cd7eb512600bac04b",
+      "chain_id": "f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd"
+    },
+    "manifest_digest": "34fe6968dce1d2cdb7d072a4db5577cf4fcb9d733e038ddb2d99726f802aa7de",
+    "inherited_psbt_spend": {
+      "txid": "83459a474aabe9d99b0116e9e972069378f321573326e2cefbba4d38c2308770",
+      "blockhash": "32a36b50d3eb5b3ee653241e2faa8506da72b5278d5aa74c8199cf15ebb3f66c",
+      "height": 104
+    },
+    "wallet_transactions": [
+      "ed93c942aea82cbc657a3baa7867b33fb9fa969cfaf778e3921d4caec0714857",
+      "61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea",
+      "69f05afd953c28ac8dbace468e2fa0ddba57e6acbcb8693b0702de2f700e24a1",
+      "bf25626d992441dc5d4a738de9348ae5113d72cd22b49b027bbcfbbd3a0b98cc",
+      "63c8606736ef4dc9d7842bb629e1fff46130018e5fbe4d55baa96e9805aa0f6c"
+    ],
+    "final_height": 105,
+    "final_tip": "5e04ca809a76e75d6f7957b6225045d01b5f8c6300a4da27545b59cc38b00a0d"
+  },
+  "intent_advisory": {
+    "success": true,
+    "source_provenance": "SIMULATED",
+    "suite": "Ed25519+ML-DSA-65-BOTH/v1",
+    "configured_key_pairs": 4,
+    "required_distinct_signers": 3,
+    "both_algorithms_required_per_signer": true,
+    "unsigned_intent_digest": "de915850700b8cc0e489765e7f38113a145fdc292d43fd60cf1061aaae30f6b6",
+    "reviewed_transaction": "61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea",
+    "funded_and_signed_intent_identical": true,
+    "exact_container_digest_changed_after_owner_signing": true,
+    "stateless_status": "AUTHENTICATED_INTENT_ADVISORY",
+    "sequence_consumed": false,
+    "spending_authority": false,
+    "consensus_authority": false,
+    "transaction_signatures_verified_by_advisory": false,
+    "chain_state_verified_by_advisory": false,
+    "certificate_sha256_exact_file_bytes_including_final_newline": "63656a44f35d7e414f11ac41eee96e70ca90c326f0ff507ea4c7776fdfd968d6",
+    "separate_anchor_transaction": "63c8606736ef4dc9d7842bb629e1fff46130018e5fbe4d55baa96e9805aa0f6c",
+    "anchor_proof_verified_natively_after_reorg_reindex": true,
+    "anchor_receipt": "examples/psbt-wallet/intent-advisory/anchor-receipt.json",
+    "private_keys_saved": false,
+    "independent_human_reviewers_demonstrated": false,
+    "original_naza_model_executed": false,
+    "physical_claim_verified": false
+  },
+  "prior_phase": {
+    "readme": "docs/PHASE2_README.md",
+    "validation_document": "docs/PHASE2_VALIDATION.md",
+    "validation_json": "phase2-validation.json",
+    "preserved_bytes": true,
+    "source_and_execution_evidence_not_relabeled_as_phase3": true,
+    "preserved_sha256": {
+      "docs/PHASE2_README.md": "d96e729c89e822e8a96e9e6f34e5f9fd97f1673f233e62c92c73abceb0b25abc",
+      "docs/PHASE2_VALIDATION.md": "7ee83bf50c86d1aead3ef125df1b0e3bd1e54cfa62dad36a0e44508d65ef76fb",
+      "phase2-validation.json": "9350eaa7a1a1de4b7f27153aca46563eaa2282c5195b68937b2e851e4533ea7d"
+    }
+  },
+  "recording": {
+    "source": "sources/recording-source.json",
+    "duration_seconds": 2047.594667,
+    "sha256": "eae531e8a9f24bf46e8d7ad9f075f9cdebe273c5221d9991a1f987c8c92790a3",
+    "local_machine_transcription": true,
+    "segments": 371,
+    "heuristic_uncertainty_flags": 59,
+    "human_verified": false
+  },
+  "not_performed": [
+    "Full upstream test suite",
+    "Full Bitcoin mainnet historical validation",
+    "Public activation or deployment",
+    "Independent consensus security audit",
+    "Cross-platform release validation",
+    "Full fuzz campaign",
+    "Phone memory or performance benchmarks",
+    "Large-network performance or partition/rejoin campaign",
+    "Original NAZA model execution or physical nonlocal validation",
+    "Independent human reviewer exercise",
+    "Administrative or disk-snapshot rollback protection",
+    "Hardware-wallet or external-pool integration",
+    "Owner opt-in recovery implementation",
+    "Standard hardware-wallet or external-signer support for private lpsb containers",
+    "Private PSBT v2 joining",
+    "Automatic active-fork send or fee-replacement workflows",
+    "Exhaustive private Tapscript wallet integration",
+    "Distributed-host multisig signing",
+    "Atomic chain-tip guarantee spanning signing and broadcast"
+  ],
+  "public_chain_launched": false,
+  "evidence_files": [
+    "docs/PSBT_PROTOCOL.md",
+    "docs/PSBT_REVIEW.md",
+    "docs/PSBT_REVIEW_TOOL.md",
+    "docs/PSBT_ADVISORY.md",
+    "docs/psbt-python-tests.log",
+    "docs/psbt-crypto-tests.log",
+    "docs/native-psbt/build-validation.json",
+    "docs/native-psbt/unit-results.xml",
+    "docs/native-psbt/integrated-report.json",
+    "docs/native-psbt/phase2-regression-report.json",
+    "docs/native-psbt/upstream-rpc-psbt.log",
+    "docs/native-psbt/independent-vector-validation.json",
+    "examples/psbt-wallet/manifest.json",
+    "examples/psbt-wallet/intent-advisory/anchor-receipt.json",
+    "docs/PSBT_IMPLEMENTATION_BRIEF.md",
+    "docs/native-psbt/packaging-validation.json",
+    "docs/native-psbt/examples-command-validation.json"
+  ],
+  "distribution_checkpoint": {
+    "filename": "naza-psbt-wallet-linux-x86_64.tar.gz",
+    "bytes": 19004574,
+    "sha256": "269959281d6e9eec817fddf12f4cf5bf80b2d9f425f050bcc6ee40c1ab920c3e",
+    "locally_built_unsigned_private_regtest": true,
+    "full_suites_repeated_on_packaged_copies": false,
+    "all_original_binaries_unchanged": true,
+    "all_owned_smoke_nodes_stopped": true,
+    "report": "docs/native-psbt/packaging-validation.json",
+    "runtime_scope": "Current Debian13/x86_64/glibc2.41 host only; shared libraries not bundled"
+  }
+}

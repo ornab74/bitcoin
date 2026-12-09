@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/bitcoin/bitcoin.git",
+  "release": "32.1",
+  "tag": "v32.1",
+  "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+  "commit": "f0de87f040621468b956f01f526a43a010310501",
+  "provenance": "Official release page plus GitHub annotated tag API and exact source file reads. GitHub reports tag verified; local GPG verification has not been performed.",
+  "patch": {
+    "path": "patches/0001-private-regtest-transport.patch",
+    "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+  },
+  "files": {
+    "src/kernel/chainparams.cpp": {
+      "upstream_sha256": "59b33fb0bcdf65a1d35f6bef01ce861d8ac77484237fd610f3a1cdaa6c879e8c",
+      "patched_sha256": "a76bea8dbef995ec04315b4d964c87a679872b2895ef5a8be87e013fc28cb189",
+      "upstream_git_blob": "a0718333709efc09de22c99d299cf90195195d71"
+    },
+    "test/functional/test_framework/messages.py": {
+      "upstream_sha256": "976c1f77654f2a172397cfc380bdc5f323b7582bd71d995c91d4be01bebe8408",
+      "patched_sha256": "1186123479c52ad2aa08a976d59415f56f24190df6c73879546ec0e88753e6bd",
+      "upstream_git_blob": "c636a29f0508aacee80ede1a295dad5e49875c3e"
+    },
+    "test/functional/feature_loadblock.py": {
+      "upstream_sha256": "64c38154e7124a25b216bc491652d13fbcf32f3d569da1015dc2056c8f5933fc",
+      "patched_sha256": "c8fa510bcd0e1dba0ba5bf0f3bcfd4e4f19ccb1c6a014a42f06547ed5efe6d81",
+      "upstream_git_blob": "417ecff5e94b1d57618f984770b6674c3f34d29f"
+    },
+    "test/functional/data/util/getchainparams-regtest.json": {
+      "upstream_sha256": "461ec3109e54b5c2e24f365c2d57729fa8223f8ac32e477c52306a1b2089320a",
+      "patched_sha256": "250a8c680195facdff262a8690a94fce46b06ff6a5f41862a54abc8973a9c298",
+      "upstream_git_blob": "1195b8bb76abe6221a868e866f62531cb2d99e4f"
+    },
+    "contrib/utxo-tools/utxo_to_sqlite.py": {
+      "upstream_sha256": "532bb3ce8c84d1448b930b7f9195e97ce604da713c5d5e58c00ceff27490e9b9",
+      "patched_sha256": "8ff9a685767c0cc483926d30448a68dcf47fcb0a0b17158d674b92ebb41cb6c4",
+      "upstream_git_blob": "56de73698c204f5f32ded03fec48ee4dc9244824"
+    },
+    "contrib/linearize/example-linearize.cfg": {
+      "upstream_sha256": "b71afff542a549e38eb149d70495d2f146df52b227df5439ec16535b25fb6e83",
+      "patched_sha256": "253d5ca6222eaa11c1964d6b4e65ad4230093c1669c590e74c89c8bf78c78d5a",
+      "upstream_git_blob": "5f566261ca6746f15edcf2cf41fb7c46525fa79e"
+    }
+  },
+  "lab": {
+    "chain": "regtest",
+    "p2p_magic_hex": "b7c31de4",
+    "default_p2p_port": 28444,
+    "configured_rpc_port": 28443,
+    "consensus_changes": false,
+    "public_network": false
+  },
+  "sources": [
+    "https://bitcoincore.org/en/releases/32.1/",
+    "https://api.github.com/repos/bitcoin/bitcoin/git/tags/94f59fa45ea443882655625f4a647608274453e2",
+    "https://github.com/bitcoin/bitcoin/blob/f0de87f040621468b956f01f526a43a010310501/doc/build-unix.md"
+  ]
+}

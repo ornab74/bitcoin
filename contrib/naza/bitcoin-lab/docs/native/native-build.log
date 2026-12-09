@@ -1,0 +1,1065 @@
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Setting build type to "RelWithDebInfo" as none was specified
+-- Performing Test CXX_SUPPORTS__WERROR
+-- Performing Test CXX_SUPPORTS__WERROR - Success
+-- Performing Test CXX_SUPPORTS__G3
+-- Performing Test CXX_SUPPORTS__G3 - Success
+-- Performing Test LINKER_SUPPORTS__G3
+-- Performing Test LINKER_SUPPORTS__G3 - Success
+-- Performing Test CXX_SUPPORTS__FTRAPV
+-- Performing Test CXX_SUPPORTS__FTRAPV - Success
+-- Performing Test LINKER_SUPPORTS__FTRAPV
+-- Performing Test LINKER_SUPPORTS__FTRAPV - Success
+-- Checking for required C++ features
+-- Checking for required C++ features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test NO_DIAGNOSTICS_BOOST_NO_CXX98_FUNCTION_BASE
+-- Performing Test NO_DIAGNOSTICS_BOOST_NO_CXX98_FUNCTION_BASE - Failed
+-- Found SQLite3: /workspace/scratch/3f81bcc178de/native-deps/usr/include (found suitable version "3.46.1", minimum required is "3.7.17")
+-- Performing Test LINKER_SUPPORTS__WL___FATAL_WARNINGS
+-- Performing Test LINKER_SUPPORTS__WL___FATAL_WARNINGS - Success
+-- Looking for O_CLOEXEC
+-- Looking for O_CLOEXEC - found
+-- Looking for fdatasync
+-- Looking for fdatasync - found
+-- Looking for fork
+-- Looking for fork - found
+-- Looking for pipe2
+-- Looking for pipe2 - found
+-- Looking for setsid
+-- Looking for setsid - found
+-- Performing Test IFADDR_LINKS_WITHOUT_LIBSOCKET
+-- Performing Test IFADDR_LINKS_WITHOUT_LIBSOCKET - Success
+-- Performing Test STD_ATOMIC_LINKS_WITHOUT_LIBATOMIC
+-- Performing Test STD_ATOMIC_LINKS_WITHOUT_LIBATOMIC - Success
+-- Looking for std::system
+-- Looking for std::system - found
+-- Performing Test STRERROR_R_CHAR_P
+-- Performing Test STRERROR_R_CHAR_P - Success
+-- Looking for malloc_info
+-- Looking for malloc_info - found
+-- Performing Test HAVE_MALLOPT_ARENA_MAX
+-- Performing Test HAVE_MALLOPT_ARENA_MAX - Success
+-- Performing Test HAVE_POSIX_FALLOCATE
+-- Performing Test HAVE_POSIX_FALLOCATE - Success
+-- Performing Test HAVE_STRONG_GETAUXVAL
+-- Performing Test HAVE_STRONG_GETAUXVAL - Success
+-- Looking for SetThreadDescription
+-- Looking for SetThreadDescription - not found
+-- Performing Test HAVE_SOCKADDR_UN
+-- Performing Test HAVE_SOCKADDR_UN - Success
+-- Performing Test HAVE_GETRANDOM
+-- Performing Test HAVE_GETRANDOM - Success
+-- Performing Test HAVE_GETENTROPY_RAND
+-- Performing Test HAVE_GETENTROPY_RAND - Success
+-- Performing Test HAVE_SYSCTL
+-- Performing Test HAVE_SYSCTL - Failed
+-- Performing Test HAVE_SYSCTL_ARND
+-- Performing Test HAVE_SYSCTL_ARND - Failed
+-- Performing Test HAVE_SSE41
+-- Performing Test HAVE_SSE41 - Success
+-- Performing Test HAVE_AVX2
+-- Performing Test HAVE_AVX2 - Success
+-- Performing Test HAVE_X86_SHANI
+-- Performing Test HAVE_X86_SHANI - Success
+-- Performing Test HAVE_ARM_SHANI
+-- Performing Test HAVE_ARM_SHANI - Failed
+-- Performing Test CXX_SUPPORTS__WALL
+-- Performing Test CXX_SUPPORTS__WALL - Success
+-- Performing Test CXX_SUPPORTS__WEXTRA
+-- Performing Test CXX_SUPPORTS__WEXTRA - Success
+-- Performing Test CXX_SUPPORTS__WGNU
+-- Performing Test CXX_SUPPORTS__WGNU - Failed
+-- Performing Test CXX_SUPPORTS__WCOVERED_SWITCH_DEFAULT
+-- Performing Test CXX_SUPPORTS__WCOVERED_SWITCH_DEFAULT - Failed
+-- Performing Test CXX_SUPPORTS__WFORMAT__WFORMAT_SECURITY
+-- Performing Test CXX_SUPPORTS__WFORMAT__WFORMAT_SECURITY - Success
+-- Performing Test CXX_SUPPORTS__WVLA
+-- Performing Test CXX_SUPPORTS__WVLA - Success
+-- Performing Test CXX_SUPPORTS__WSHADOW_FIELD
+-- Performing Test CXX_SUPPORTS__WSHADOW_FIELD - Failed
+-- Performing Test CXX_SUPPORTS__WTHREAD_SAFETY
+-- Performing Test CXX_SUPPORTS__WTHREAD_SAFETY - Failed
+-- Performing Test CXX_SUPPORTS__WTHREAD_SAFETY_POINTER
+-- Performing Test CXX_SUPPORTS__WTHREAD_SAFETY_POINTER - Failed
+-- Performing Test CXX_SUPPORTS__WLOOP_ANALYSIS
+-- Performing Test CXX_SUPPORTS__WLOOP_ANALYSIS - Failed
+-- Performing Test CXX_SUPPORTS__WREDUNDANT_DECLS
+-- Performing Test CXX_SUPPORTS__WREDUNDANT_DECLS - Success
+-- Performing Test CXX_SUPPORTS__WUNUSED_MEMBER_FUNCTION
+-- Performing Test CXX_SUPPORTS__WUNUSED_MEMBER_FUNCTION - Failed
+-- Performing Test CXX_SUPPORTS__WDATE_TIME
+-- Performing Test CXX_SUPPORTS__WDATE_TIME - Success
+-- Performing Test CXX_SUPPORTS__WCONDITIONAL_UNINITIALIZED
+-- Performing Test CXX_SUPPORTS__WCONDITIONAL_UNINITIALIZED - Failed
+-- Performing Test CXX_SUPPORTS__WDUPLICATED_BRANCHES
+-- Performing Test CXX_SUPPORTS__WDUPLICATED_BRANCHES - Success
+-- Performing Test CXX_SUPPORTS__WDUPLICATED_COND
+-- Performing Test CXX_SUPPORTS__WDUPLICATED_COND - Success
+-- Performing Test CXX_SUPPORTS__WLOGICAL_OP
+-- Performing Test CXX_SUPPORTS__WLOGICAL_OP - Success
+-- Performing Test CXX_SUPPORTS__WOVERLOADED_VIRTUAL
+-- Performing Test CXX_SUPPORTS__WOVERLOADED_VIRTUAL - Success
+-- Performing Test CXX_SUPPORTS__WSUGGEST_OVERRIDE
+-- Performing Test CXX_SUPPORTS__WSUGGEST_OVERRIDE - Success
+-- Performing Test CXX_SUPPORTS__WIMPLICIT_FALLTHROUGH
+-- Performing Test CXX_SUPPORTS__WIMPLICIT_FALLTHROUGH - Success
+-- Performing Test CXX_SUPPORTS__WUNREACHABLE_CODE
+-- Performing Test CXX_SUPPORTS__WUNREACHABLE_CODE - Success
+-- Performing Test CXX_SUPPORTS__WDOCUMENTATION
+-- Performing Test CXX_SUPPORTS__WDOCUMENTATION - Failed
+-- Performing Test CXX_SUPPORTS__WSELF_ASSIGN
+-- Performing Test CXX_SUPPORTS__WSELF_ASSIGN - Failed
+-- Performing Test CXX_SUPPORTS__WBIDI_CHARS_ANY
+-- Performing Test CXX_SUPPORTS__WBIDI_CHARS_ANY - Success
+-- Performing Test CXX_SUPPORTS__WUNDEF
+-- Performing Test CXX_SUPPORTS__WUNDEF - Success
+-- Performing Test CXX_SUPPORTS__WLEADING_WHITESPACE_SPACES
+-- Performing Test CXX_SUPPORTS__WLEADING_WHITESPACE_SPACES - Failed
+-- Performing Test CXX_SUPPORTS__WTRAILING_WHITESPACE_ANY
+-- Performing Test CXX_SUPPORTS__WTRAILING_WHITESPACE_ANY - Failed
+-- Performing Test CXX_SUPPORTS__WUNUSED_PARAMETER
+-- Performing Test CXX_SUPPORTS__WUNUSED_PARAMETER - Success
+-- Performing Test CXX_SUPPORTS__FNO_EXTENDED_IDENTIFIERS
+-- Performing Test CXX_SUPPORTS__FNO_EXTENDED_IDENTIFIERS - Success
+-- Performing Test CXX_SUPPORTS__FMACRO_PREFIX_MAP_A_B
+-- Performing Test CXX_SUPPORTS__FMACRO_PREFIX_MAP_A_B - Success
+-- Performing Test CXX_SUPPORTS__FSTACK_REUSE_NONE
+-- Performing Test CXX_SUPPORTS__FSTACK_REUSE_NONE - Success
+-- Performing Test LINKER_SUPPORTS__FSTACK_REUSE_NONE
+-- Performing Test LINKER_SUPPORTS__FSTACK_REUSE_NONE - Success
+-- Performing Test CXX_SUPPORTS__U_FORTIFY_SOURCE__D_FORTIFY_SOURCE_3_2d08
+-- Performing Test CXX_SUPPORTS__U_FORTIFY_SOURCE__D_FORTIFY_SOURCE_3_2d08 - Success
+-- Performing Test LINKER_SUPPORTS__U_FORTIFY_SOURCE__D_FORTIFY_SOURCE_3_2d08
+-- Performing Test LINKER_SUPPORTS__U_FORTIFY_SOURCE__D_FORTIFY_SOURCE_3_2d08 - Success
+-- Performing Test CXX_SUPPORTS__WSTACK_PROTECTOR
+-- Performing Test CXX_SUPPORTS__WSTACK_PROTECTOR - Success
+-- Performing Test CXX_SUPPORTS__FSTACK_PROTECTOR_ALL
+-- Performing Test CXX_SUPPORTS__FSTACK_PROTECTOR_ALL - Success
+-- Performing Test LINKER_SUPPORTS__FSTACK_PROTECTOR_ALL
+-- Performing Test LINKER_SUPPORTS__FSTACK_PROTECTOR_ALL - Success
+-- Performing Test CXX_SUPPORTS__FCF_PROTECTION_FULL
+-- Performing Test CXX_SUPPORTS__FCF_PROTECTION_FULL - Success
+-- Performing Test LINKER_SUPPORTS__FCF_PROTECTION_FULL
+-- Performing Test LINKER_SUPPORTS__FCF_PROTECTION_FULL - Success
+-- Performing Test CXX_SUPPORTS__FSTACK_CLASH_PROTECTION
+-- Performing Test CXX_SUPPORTS__FSTACK_CLASH_PROTECTION - Success
+-- Performing Test LINKER_SUPPORTS__FSTACK_CLASH_PROTECTION
+-- Performing Test LINKER_SUPPORTS__FSTACK_CLASH_PROTECTION - Success
+-- Performing Test LINKER_SUPPORTS__WL___ENABLE_RELOC_SECTION
+-- Performing Test LINKER_SUPPORTS__WL___ENABLE_RELOC_SECTION - Failed
+-- Performing Test LINKER_SUPPORTS__WL___DYNAMICBASE
+-- Performing Test LINKER_SUPPORTS__WL___DYNAMICBASE - Failed
+-- Performing Test LINKER_SUPPORTS__WL___NXCOMPAT
+-- Performing Test LINKER_SUPPORTS__WL___NXCOMPAT - Failed
+-- Performing Test LINKER_SUPPORTS__WL___HIGH_ENTROPY_VA
+-- Performing Test LINKER_SUPPORTS__WL___HIGH_ENTROPY_VA - Failed
+-- Performing Test LINKER_SUPPORTS__WL__Z_RELRO
+-- Performing Test LINKER_SUPPORTS__WL__Z_RELRO - Success
+-- Performing Test LINKER_SUPPORTS__WL__Z_NOW
+-- Performing Test LINKER_SUPPORTS__WL__Z_NOW - Success
+-- Performing Test LINKER_SUPPORTS__WL__Z_SEPARATE_CODE
+-- Performing Test LINKER_SUPPORTS__WL__Z_SEPARATE_CODE - Success
+-- Found Python3: /workspace/scratch/3f81bcc178de/native-build-tools/bin/python3 (found suitable version "3.12.16", minimum required is "3.10") found components: Interpreter
+-- Could NOT find Doxygen (missing: DOXYGEN_EXECUTABLE) 
+-- Performing Test HAVE_BUILTIN_PREFETCH
+-- Performing Test HAVE_BUILTIN_PREFETCH - Success
+-- Performing Test HAVE_MM_PREFETCH
+-- Performing Test HAVE_MM_PREFETCH - Success
+-- Performing Test HAVE_SSE42
+-- Performing Test HAVE_SSE42 - Success
+-- Performing Test HAVE_ARM64_CRC32C
+-- Performing Test HAVE_ARM64_CRC32C - Failed
+-- Looking for F_FULLFSYNC
+-- Looking for F_FULLFSYNC - not found
+-- Performing Test HAVE_CLMUL
+-- Performing Test HAVE_CLMUL - Success
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+
+Configuring secp256k1 subtree...
+-- Performing Test HAVE_X86_64_ASM
+-- Performing Test HAVE_X86_64_ASM - Success
+-- Could NOT find Valgrind (missing: Valgrind_INCLUDE_DIR Valgrind_WORKS) 
+-- Performing Test C_SUPPORTS__WALL
+-- Performing Test C_SUPPORTS__WALL - Success
+-- Performing Test C_SUPPORTS__PEDANTIC
+-- Performing Test C_SUPPORTS__PEDANTIC - Success
+-- Performing Test C_SUPPORTS__WCAST_ALIGN
+-- Performing Test C_SUPPORTS__WCAST_ALIGN - Success
+-- Performing Test C_SUPPORTS__WCAST_ALIGN_STRICT
+-- Performing Test C_SUPPORTS__WCAST_ALIGN_STRICT - Success
+-- Performing Test C_SUPPORTS__WCONDITIONAL_UNINITIALIZED
+-- Performing Test C_SUPPORTS__WCONDITIONAL_UNINITIALIZED - Failed
+-- Performing Test C_SUPPORTS__WEXTRA
+-- Performing Test C_SUPPORTS__WEXTRA - Success
+-- Performing Test C_SUPPORTS__WLEADING_WHITESPACE_SPACES
+-- Performing Test C_SUPPORTS__WLEADING_WHITESPACE_SPACES - Failed
+-- Performing Test C_SUPPORTS__WNESTED_EXTERNS
+-- Performing Test C_SUPPORTS__WNESTED_EXTERNS - Success
+-- Performing Test C_SUPPORTS__WNO_LONG_LONG
+-- Performing Test C_SUPPORTS__WNO_LONG_LONG - Success
+-- Performing Test C_SUPPORTS__WNO_OVERLENGTH_STRINGS
+-- Performing Test C_SUPPORTS__WNO_OVERLENGTH_STRINGS - Success
+-- Performing Test C_SUPPORTS__WNO_UNUSED_FUNCTION
+-- Performing Test C_SUPPORTS__WNO_UNUSED_FUNCTION - Success
+-- Performing Test C_SUPPORTS__WRESERVED_IDENTIFIER
+-- Performing Test C_SUPPORTS__WRESERVED_IDENTIFIER - Failed
+-- Performing Test C_SUPPORTS__WSHADOW
+-- Performing Test C_SUPPORTS__WSHADOW - Success
+-- Performing Test C_SUPPORTS__WSTRICT_PROTOTYPES
+-- Performing Test C_SUPPORTS__WSTRICT_PROTOTYPES - Success
+-- Performing Test C_SUPPORTS__WTRAILING_WHITESPACE_ANY
+-- Performing Test C_SUPPORTS__WTRAILING_WHITESPACE_ANY - Failed
+-- Performing Test C_SUPPORTS__WUNDEF
+-- Performing Test C_SUPPORTS__WUNDEF - Success
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for sys/wait.h
+-- Looking for sys/wait.h - found
+-- Looking for unistd.h
+-- Looking for unistd.h - found
+
+
+secp256k1 configure summary
+===========================
+Build artifacts:
+  library type ........................ Static
+Optional modules:
+  ECDH ................................ OFF
+  ECDSA pubkey recovery ............... ON
+  extrakeys ........................... ON
+  schnorrsig .......................... ON
+  musig ............................... ON
+  ElligatorSwift ...................... ON
+  Silent Payments ..................... ON
+Parameters:
+  ecmult window size .................. 15
+  ecmult gen table size ............... 86 KiB
+Optional features:
+  assembly ............................ x86_64
+  external callbacks .................. OFF
+Optional binaries:
+  benchmark ........................... OFF
+  noverify_tests ...................... ON
+  tests ............................... ON
+  exhaustive tests .................... ON
+  ctime_tests ......................... OFF
+  examples ............................ OFF
+
+Cross compiling ....................... FALSE
+API visibility attributes ............. OFF
+Valgrind .............................. OFF
+Preprocessor defined macros ........... ECMULT_WINDOW_SIZE=15 COMB_BLOCKS=43 COMB_TEETH=6 USE_ASM_X86_64=1
+C compiler ............................ GNU 14.2.0, /usr/bin/cc
+CFLAGS ................................ 
+Compile options ....................... -Wall -pedantic -Wcast-align -Wcast-align=strict -Wextra -Wnested-externs -Wno-long-long -Wno-overlength-strings -Wno-unused-function -Wshadow -Wstrict-prototypes -Wundef
+Build type:
+ - CMAKE_BUILD_TYPE ................... RelWithDebInfo
+ - CFLAGS ............................. -O2 -g 
+ - LDFLAGS for executables ............ 
+ - LDFLAGS for shared libraries ....... 
+
+
+
+Configure summary
+=================
+Executables:
+  bitcoin ............................. ON
+  bitcoind ............................ ON
+  bitcoin-node (multiprocess) ......... OFF
+  bitcoin-qt (GUI) .................... OFF
+  bitcoin-gui (GUI, multiprocess) ..... OFF
+  bitcoin-cli ......................... ON
+  bitcoin-tx .......................... ON
+  bitcoin-util ........................ ON
+  bitcoin-wallet ...................... ON
+  bitcoin-chainstate (experimental) ... OFF
+  libbitcoinkernel (experimental) ..... OFF
+  kernel-test (experimental) .......... OFF
+Optional features:
+  wallet support ...................... ON
+  external signer ..................... ON
+  ZeroMQ .............................. OFF
+  IPC ................................. OFF
+  Embedded ASMap ...................... ON
+  USDT tracing ........................ OFF
+  QR code (GUI) ....................... OFF
+  DBus (GUI) .......................... OFF
+Tests:
+  test_bitcoin ........................ ON
+  test_bitcoin-qt ..................... OFF
+  bench_bitcoin ....................... OFF
+  fuzz binary ......................... OFF
+
+Cross compiling ....................... FALSE
+C++ compiler .......................... GNU 14.2.0, /usr/bin/c++
+CMAKE_BUILD_TYPE ...................... RelWithDebInfo
+Preprocessor defined macros ........... 
+C++ compiler flags .................... -O2 -g -std=c++20 -fPIC -fno-extended-identifiers -fmacro-prefix-map=/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/src=. -fstack-reuse=none -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -Wstack-protector -fstack-protector-all -fcf-protection=full -fstack-clash-protection -Wall -Wextra -Wformat -Wformat-security -Wvla -Wredundant-decls -Wdate-time -Wduplicated-branches -Wduplicated-cond -Wlogical-op -Woverloaded-virtual -Wsuggest-override -Wimplicit-fallthrough -Wunreachable-code -Wbidi-chars=any -Wundef -Wno-unused-parameter
+Linker flags .......................... -O2 -g -fstack-reuse=none -fstack-protector-all -fcf-protection=full -fstack-clash-protection -Wl,-z,relro -Wl,-z,now -Wl,-z,separate-code -fPIE -pie
+
+NOTE: The summary above may not exactly match the final applied build flags
+      if any additional CMAKE_* or environment variables have been modified.
+      To see the exact flags applied, build with the --verbose option.
+
+Treat compiler warnings as errors ..... OFF
+Use ccache for compiling .............. OFF
+
+
+-- Configuring done (10.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: jobserver mkfifo: /tmp/GMfifo1660: No such file or directory
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[  0%] Generating bitcoin-build-info.h
+[  1%] Building CXX object src/univalue/CMakeFiles/univalue.dir/lib/univalue.cpp.o
+[  1%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/arith_uint256.cpp.o
+[  1%] Built target generate_build_info
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[  1%] Building C object src/secp256k1/src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult.c.o
+[  1%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/consensus/merkle.cpp.o
+[  1%] Building C object src/secp256k1/src/CMakeFiles/secp256k1_precomputed.dir/precomputed_ecmult_gen.c.o
+[  1%] Built target secp256k1_precomputed
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[  2%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/aes.cpp.o
+[  2%] Building CXX object src/univalue/CMakeFiles/univalue.dir/lib/univalue_get.cpp.o
+[  2%] Building CXX object src/univalue/CMakeFiles/univalue.dir/lib/univalue_read.cpp.o
+[  2%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/chacha20.cpp.o
+[  2%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/consensus/tx_check.cpp.o
+[  2%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/chacha20poly1305.cpp.o
+[  2%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/hex_base.cpp.o
+[  2%] Building CXX object src/univalue/CMakeFiles/univalue.dir/lib/univalue_write.cpp.o
+[  2%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/hkdf_sha256_32.cpp.o
+[  2%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/hmac_sha256.cpp.o
+[  3%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/hmac_sha512.cpp.o
+[  4%] Linking CXX static library libunivalue.a
+[  4%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/muhash.cpp.o
+[  4%] Built target univalue
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[  4%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/asmap.cpp.o
+[  4%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/hash.cpp.o
+[  4%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/poly1305.cpp.o
+[  4%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/ripemd160.cpp.o
+[  4%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha1.cpp.o
+[  4%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/primitives/block.cpp.o
+[  4%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha256.cpp.o
+[  4%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/batchpriority.cpp.o
+[  5%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha256_sse4.cpp.o
+[  5%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha3.cpp.o
+[  5%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha512.cpp.o
+[  5%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/primitives/transaction.cpp.o
+[  5%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/siphash.cpp.o
+[  5%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/bip32.cpp.o
+[  5%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/__/support/cleanse.cpp.o
+[  5%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/__/support/lockedpool.cpp.o
+[  5%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/bytevectorhash.cpp.o
+[  6%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha256_sse41.cpp.o
+[  7%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/pubkey.cpp.o
+[  7%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/chaintype.cpp.o
+[  8%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/check.cpp.o
+[  8%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/script/interpreter.cpp.o
+[  8%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/exec.cpp.o
+[  8%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/exception.cpp.o
+[  8%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha256_avx2.cpp.o
+[  8%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/fees.cpp.o
+[  8%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/feefrac.cpp.o
+[  8%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/fs.cpp.o
+[  8%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/script/script.cpp.o
+[  8%] Building CXX object src/crypto/CMakeFiles/bitcoin_crypto.dir/sha256_x86_shani.cpp.o
+[  9%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/fs_helpers.cpp.o
+[  9%] Linking CXX static library ../../lib/libbitcoin_crypto.a
+[  9%] Built target bitcoin_crypto
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[  9%] Building CXX object src/CMakeFiles/crc32c.dir/crc32c/src/crc32c.cc.o
+[  9%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/script/script_error.cpp.o
+[  9%] Building CXX object src/CMakeFiles/crc32c.dir/crc32c/src/crc32c_portable.cc.o
+[ 10%] Building CXX object src/CMakeFiles/crc32c.dir/crc32c/src/crc32c_sse42.cc.o
+[ 10%] Building CXX object src/CMakeFiles/bitcoin_consensus.dir/uint256.cpp.o
+[ 10%] Linking CXX static library libcrc32c.a
+[ 10%] Built target crc32c
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 10%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/builder.cc.o
+[ 10%] Linking CXX static library ../lib/libbitcoin_consensus.a
+[ 10%] Built target bitcoin_consensus
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 11%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/minisketch.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_impl.cc.o
+[ 12%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_1byte.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_2bytes.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_3bytes.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_4bytes.cpp.o
+[ 12%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/hasher.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_5bytes.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_6bytes.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_7bytes.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/generic_8bytes.cpp.o
+[ 13%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/moneystr.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_1byte.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_2bytes.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_3bytes.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_4bytes.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/db_iter.cc.o
+[ 14%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/rbf.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/dbformat.cc.o
+[ 14%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_5bytes.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_6bytes.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_7bytes.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/minisketch.dir/minisketch/src/fields/clmul_8bytes.cpp.o
+[ 15%] Linking CXX static library libminisketch.a
+[ 15%] Built target minisketch
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 16%] Generating node/data/ip_asn.dat.h
+[ 16%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/filename.cc.o
+[ 16%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/readwritefile.cpp.o
+[ 16%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_reader.cc.o
+[ 16%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/serfloat.cpp.o
+[ 17%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/signalinterrupt.cpp.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 17%] Building CXX object src/CMakeFiles/bitcoin_node.dir/addrdb.cpp.o
+[ 17%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/sock.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/log_writer.cc.o
+[ 18%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/memtable.cc.o
+[ 18%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/repair.cc.o
+[ 18%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/strencodings.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/table_cache.cc.o
+[ 18%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_edit.cc.o
+[ 18%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/string.cpp.o
+[ 18%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/syserror.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/version_set.cc.o
+[ 18%] Building CXX object src/CMakeFiles/bitcoin_node.dir/addrman.cpp.o
+[ 18%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/thread.cpp.o
+[ 19%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/threadinterrupt.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/db/write_batch.cc.o
+[ 19%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/threadnames.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/block.cc.o
+[ 20%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/time.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/block_builder.cc.o
+[ 20%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/filter_block.cc.o
+[ 20%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/format.cc.o
+[ 20%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/tokenpipe.cpp.o
+[ 20%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/__/logging.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/iterator.cc.o
+[ 20%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/merger.cc.o
+[ 21%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table.cc.o
+[ 21%] Building CXX object src/CMakeFiles/bitcoin_node.dir/banman.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/table_builder.cc.o
+[ 21%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/table/two_level_iterator.cc.o
+[ 21%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/arena.cc.o
+[ 21%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/bloom.cc.o
+[ 21%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/cache.cc.o
+[ 21%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/__/random.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/coding.cc.o
+[ 22%] Building CXX object src/CMakeFiles/bitcoin_node.dir/bip324.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/comparator.cc.o
+[ 22%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/crc32c.cc.o
+[ 22%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env.cc.o
+[ 23%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/__/randomenv.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/bitcoin_node.dir/blockencodings.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/env_posix.cc.o
+[ 23%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/__/streams.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/filter_policy.cc.o
+[ 24%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/hash.cc.o
+[ 24%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/logging.cc.o
+[ 24%] Building CXX object src/util/CMakeFiles/bitcoin_util.dir/__/sync.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/options.cc.o
+[ 24%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/util/status.cc.o
+[ 24%] Linking CXX static library ../../lib/libbitcoin_util.a
+[ 24%] Built target bitcoin_util
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 24%] Building CXX object src/CMakeFiles/bitcoin_ipc.dir/ipc/stub.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/leveldb.dir/leveldb/helpers/memenv/memenv.cc.o
+[ 24%] Linking CXX static library ../lib/libbitcoin_ipc.a
+[ 24%] Built target bitcoin_ipc
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 24%] Building CXX object src/CMakeFiles/bitcoin_cli.dir/compat/stdin.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/bitcoin_cli.dir/rpc/client.cpp.o
+[ 24%] Linking CXX static library libleveldb.a
+[ 24%] Built target leveldb
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 24%] Generating test/round7.json.h
+[ 24%] Generating test/fail1.json.h
+[ 24%] Generating test/fail10.json.h
+[ 25%] Generating test/fail11.json.h
+[ 25%] Generating test/fail12.json.h
+[ 25%] Generating test/fail13.json.h
+[ 25%] Generating test/fail14.json.h
+[ 25%] Generating test/fail15.json.h
+[ 25%] Generating test/fail16.json.h
+[ 26%] Generating test/fail17.json.h
+[ 26%] Generating test/fail18.json.h
+[ 26%] Generating test/fail19.json.h
+[ 26%] Generating test/fail2.json.h
+[ 26%] Generating test/fail20.json.h
+[ 26%] Generating test/fail21.json.h
+[ 27%] Generating test/fail22.json.h
+[ 27%] Generating test/fail23.json.h
+[ 27%] Generating test/fail24.json.h
+[ 27%] Generating test/fail25.json.h
+[ 27%] Generating test/fail26.json.h
+[ 27%] Generating test/fail27.json.h
+[ 28%] Generating test/fail28.json.h
+[ 28%] Generating test/fail29.json.h
+[ 28%] Generating test/fail3.json.h
+[ 28%] Generating test/fail30.json.h
+[ 28%] Generating test/fail31.json.h
+[ 28%] Generating test/fail32.json.h
+[ 29%] Generating test/fail33.json.h
+[ 29%] Generating test/fail34.json.h
+[ 29%] Generating test/fail35.json.h
+[ 29%] Generating test/fail36.json.h
+[ 29%] Generating test/fail37.json.h
+[ 29%] Generating test/fail38.json.h
+[ 30%] Generating test/fail39.json.h
+[ 30%] Generating test/fail4.json.h
+[ 30%] Generating test/fail40.json.h
+[ 30%] Generating test/fail41.json.h
+[ 30%] Generating test/fail42.json.h
+[ 30%] Generating test/fail44.json.h
+[ 31%] Generating test/fail45.json.h
+[ 31%] Generating test/fail5.json.h
+[ 32%] Building CXX object src/CMakeFiles/bitcoin_node.dir/blockfilter.cpp.o
+[ 32%] Generating test/fail6.json.h
+[ 32%] Generating test/fail7.json.h
+[ 32%] Generating test/fail8.json.h
+[ 32%] Generating test/fail9.json.h
+[ 33%] Generating test/pass1.json.h
+[ 33%] Generating test/pass2.json.h
+[ 33%] Generating test/pass3.json.h
+[ 33%] Generating test/pass4.json.h
+[ 33%] Generating test/round1.json.h
+[ 33%] Generating test/round2.json.h
+[ 34%] Generating test/round3.json.h
+[ 34%] Generating test/round4.json.h
+[ 34%] Generating test/round5.json.h
+[ 34%] Generating test/round6.json.h
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 34%] Building CXX object src/univalue/CMakeFiles/unitester.dir/test/unitester.cpp.o
+[ 34%] Linking CXX static library ../lib/libbitcoin_cli.a
+[ 34%] Built target bitcoin_cli
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 34%] Building CXX object src/univalue/CMakeFiles/object.dir/test/object.cpp.o
+[ 35%] Linking CXX executable unitester
+[ 35%] Built target unitester
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 35%] Building C object src/secp256k1/src/CMakeFiles/noverify_tests.dir/tests.c.o
+[ 35%] Linking CXX executable object
+[ 35%] Built target object
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 35%] Building C object src/secp256k1/src/CMakeFiles/tests.dir/tests.c.o
+[ 35%] Building CXX object src/CMakeFiles/bitcoin_node.dir/consensus/tx_verify.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/bitcoin_node.dir/dbwrapper.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/bitcoin_node.dir/deploymentstatus.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/bitcoin_node.dir/flatfile.cpp.o
+[ 35%] Linking C executable ../bin/tests
+[ 35%] Built target tests
+[ 35%] Building CXX object src/CMakeFiles/bitcoin_node.dir/headerssync.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_node.dir/httprpc.cpp.o
+[ 36%] Linking C executable ../bin/noverify_tests
+[ 36%] Built target noverify_tests
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_node.dir/httpserver.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_node.dir/i2p.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/base.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/blockfilterindex.cpp.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 36%] Building C object src/secp256k1/src/CMakeFiles/exhaustive_tests.dir/tests_exhaustive.c.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 36%] Building CXX object src/test/util/CMakeFiles/test_util.dir/blockfilter.cpp.o
+[ 36%] Linking C executable ../bin/exhaustive_tests
+[ 36%] Built target exhaustive_tests
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/coinstatsindex.cpp.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 36%] Building CXX object src/CMakeFiles/bitcoin_clientversion.dir/clientversion.cpp.o
+[ 37%] Linking CXX static library ../lib/libbitcoin_clientversion.a
+[ 37%] Built target bitcoin_clientversion
+[ 38%] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/txindex.cpp.o
+[ 38%] Building CXX object src/test/util/CMakeFiles/test_util.dir/coins.cpp.o
+[ 38%] Building CXX object src/test/util/CMakeFiles/test_util.dir/coverage.cpp.o
+[ 39%] Building CXX object src/test/util/CMakeFiles/test_util.dir/json.cpp.o
+[ 39%] Building CXX object src/test/util/CMakeFiles/test_util.dir/logging.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/bitcoin_node.dir/index/txospenderindex.cpp.o
+[ 39%] Building CXX object src/test/util/CMakeFiles/test_util.dir/mining.cpp.o
+[ 39%] Building CXX object src/test/util/CMakeFiles/test_util.dir/net.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/bitcoin_node.dir/init.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/chain.cpp.o
+[ 39%] Building CXX object src/test/util/CMakeFiles/test_util.dir/random.cpp.o
+[ 39%] Building CXX object src/test/util/CMakeFiles/test_util.dir/script.cpp.o
+[ 40%] Building CXX object src/test/util/CMakeFiles/test_util.dir/setup_common.cpp.o
+[ 40%] Building CXX object src/test/util/CMakeFiles/test_util.dir/time.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/checks.cpp.o
+[ 40%] Building CXX object src/test/util/CMakeFiles/test_util.dir/transaction_utils.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/coinstats.cpp.o
+[ 40%] Building CXX object src/test/util/CMakeFiles/test_util.dir/txmempool.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/context.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/cs_main.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/disconnected_transactions.cpp.o
+[ 41%] Building CXX object src/test/util/CMakeFiles/test_util.dir/validation.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/bitcoin_node.dir/kernel/mempool_removal_reason.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/bitcoin_node.dir/mapport.cpp.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 41%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/coincontrol.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/bitcoin_node.dir/net.cpp.o
+[ 43%] Building CXX object src/test/util/CMakeFiles/test_util.dir/__/__/wallet/test/util.cpp.o
+[ 43%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/coinselection.cpp.o
+[ 44%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/context.cpp.o
+[ 44%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/crypter.cpp.o
+[ 44%] Linking CXX static library ../../../lib/libtest_util.a
+[ 44%] Built target test_util
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 44%] Building CXX object src/CMakeFiles/bitcoin_common.dir/addresstype.cpp.o
+[ 44%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/db.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/bitcoin_common.dir/base58.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/bitcoin_common.dir/bech32.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/bitcoin_common.dir/chain.cpp.o
+[ 44%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/dump.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/bitcoin_common.dir/chainparams.cpp.o
+[ 44%] Building CXX object src/CMakeFiles/bitcoin_node.dir/net_processing.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/bitcoin_common.dir/chainparamsbase.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/bitcoin_common.dir/coins.cpp.o
+[ 45%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/export.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/args.cpp.o
+[ 45%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/external_signer_scriptpubkeyman.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/bloom.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/config.cpp.o
+[ 46%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/feebumper.cpp.o
+[ 46%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/init.cpp.o
+[ 46%] Building CXX object src/CMakeFiles/bitcoin_node.dir/netgroup.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/interfaces.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/abort.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/license_info.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/messages.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/blockmanager_args.cpp.o
+[ 47%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/fees.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/netif.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/pcp.cpp.o
+[ 47%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/interfaces.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/blockstorage.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/run_command.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/settings.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/signmessage.cpp.o
+[ 48%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/load.cpp.o
+[ 48%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/system.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/caches.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/bitcoin_common.dir/common/url.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/bitcoin_common.dir/compressor.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/chainstate.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/bitcoin_common.dir/core_io.cpp.o
+[ 49%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/migrate.cpp.o
+[ 49%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/receive.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/chainstatemanager_args.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/bitcoin_common.dir/deploymentinfo.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/bitcoin_common.dir/external_signer.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/coin.cpp.o
+[ 51%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/addresses.cpp.o
+[ 51%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/coins_view_args.cpp.o
+[ 51%] Building CXX object src/CMakeFiles/bitcoin_common.dir/init/common.cpp.o
+[ 51%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/connection_types.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/context.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_common.dir/kernel/chainparams.cpp.o
+[ 52%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/backup.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/database_args.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_common.dir/key.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/eviction.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_common.dir/key_io.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/interface_ui.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_common.dir/merkleblock.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/interfaces.cpp.o
+[ 53%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/coins.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_common.dir/musig.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_common.dir/net_permissions.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_common.dir/net_types.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_common.dir/netaddress.cpp.o
+[ 53%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/encrypt.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/kernel_notifications.cpp.o
+[ 53%] Building CXX object src/CMakeFiles/bitcoin_common.dir/netbase.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mempool_args.cpp.o
+[ 54%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/signmessage.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_common.dir/outputtype.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mempool_persist.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_common.dir/policy/feerate.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_common.dir/policy/policy.cpp.o
+[ 55%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/spend.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_common.dir/pow.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mempool_persist_args.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_common.dir/protocol.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_common.dir/psbt.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/miner.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mining_args.cpp.o
+[ 55%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/mini_miner.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/bitcoin_common.dir/rpc/rawtransaction_util.cpp.o
+[ 57%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/transactions.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/minisketchwrapper.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/peerman_args.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_common.dir/rpc/request.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/psbt.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_common.dir/rpc/util.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/timeoffsets.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/transaction.cpp.o
+[ 58%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/util.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_common.dir/scheduler.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/descriptor.cpp.o
+[ 58%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/rpc/wallet.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/txdownloadman_impl.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/txorphanage.cpp.o
+[ 59%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/scriptpubkeyman.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/txreconciliation.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/miniscript.cpp.o
+[ 59%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/utxo_snapshot.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/parsing.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/sign.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/bitcoin_node.dir/node/warnings.cpp.o
+[ 60%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/spend.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/bitcoin_node.dir/noui.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/ephemeral_policy.cpp.o
+[ 61%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/fees/block_policy_estimator.cpp.o
+[ 61%] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/signingprovider.cpp.o
+[ 61%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/fees/estimator_args.cpp.o
+[ 62%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/sqlite.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/bitcoin_common.dir/script/solver.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/fees/estimator_man.cpp.o
+[ 62%] Linking CXX static library ../lib/libbitcoin_common.a
+[ 62%] Built target bitcoin_common
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 62%] Building C object src/secp256k1/src/CMakeFiles/secp256k1.dir/secp256k1.c.o
+[ 62%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/fees/mempool_estimator.cpp.o
+[ 62%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/transaction.cpp.o
+[ 63%] Linking C static library ../lib/libsecp256k1.a
+[ 63%] Built target secp256k1
+[ 63%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/wallet.cpp.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 63%] Building CXX object src/CMakeFiles/bitcoin.dir/bitcoin.cpp.o
+[ 63%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/packages.cpp.o
+[ 63%] Linking CXX executable ../bin/bitcoin
+[ 63%] Built target bitcoin
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 63%] Building CXX object src/CMakeFiles/bitcoin-cli.dir/bitcoin-cli.cpp.o
+[ 63%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/rbf.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/settings.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/bitcoin_node.dir/policy/truc_policy.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/bitcoin-cli.dir/init/basic.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/bitcoin_node.dir/private_broadcast.cpp.o
+[ 64%] Linking CXX executable ../bin/bitcoin-cli
+[ 64%] Built target bitcoin-cli
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 65%] Building CXX object src/CMakeFiles/bitcoin-tx.dir/bitcoin-tx.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rest.cpp.o
+[ 65%] Linking CXX executable ../bin/bitcoin-tx
+[ 65%] Built target bitcoin-tx
+[ 65%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/blockchain.cpp.o
+[ 65%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/walletdb.cpp.o
+[ 65%] Building CXX object src/wallet/CMakeFiles/bitcoin_wallet.dir/walletutil.cpp.o
+[ 65%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/external_signer.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/fees.cpp.o
+[ 66%] Linking CXX static library ../../lib/libbitcoin_wallet.a
+[ 66%] Built target bitcoin_wallet
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 66%] Building CXX object src/CMakeFiles/bitcoin-util.dir/bitcoin-util.cpp.o
+[ 66%] Linking CXX executable ../bin/bitcoin-util
+[ 66%] Built target bitcoin-util
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 66%] Building CXX object src/CMakeFiles/bitcoin-wallet.dir/bitcoin-wallet.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/mempool.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/bitcoin-wallet.dir/init/bitcoin-wallet.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/mining.cpp.o
+[ 67%] Building CXX object src/CMakeFiles/bitcoin-wallet.dir/wallet/wallettool.cpp.o
+[ 67%] Linking CXX executable ../bin/bitcoin-wallet
+[ 67%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/net.cpp.o
+[ 67%] Built target bitcoin-wallet
+[ 67%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/node.cpp.o
+[ 67%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/output_script.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/rawtransaction.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/server.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/server_util.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/signmessage.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/bitcoin_node.dir/rpc/txoutproof.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/bitcoin_node.dir/script/sigcache.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/bitcoin_node.dir/signet.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/bitcoin_node.dir/torcontrol.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/bitcoin_node.dir/txdb.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/bitcoin_node.dir/txgraph.cpp.o
+[ 69%] Building CXX object src/CMakeFiles/bitcoin_node.dir/txmempool.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/bitcoin_node.dir/txrequest.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/bitcoin_node.dir/validation.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/bitcoin_node.dir/validationinterface.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/bitcoin_node.dir/versionbits.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/bitcoin_node.dir/wallet/init.cpp.o
+[ 70%] Linking CXX static library ../lib/libbitcoin_node.a
+[ 70%] Built target bitcoin_node
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 71%] Generating data/tx_valid.json.h
+[ 71%] Generating data/asmap.raw.h
+[ 72%] Building CXX object src/CMakeFiles/bitcoind.dir/bitcoind.cpp.o
+[ 72%] Generating data/base58_encode_decode.json.h
+[ 72%] Generating data/bip341_wallet_vectors.json.h
+[ 72%] Generating data/blockfilters.json.h
+[ 73%] Generating data/key_io_invalid.json.h
+[ 73%] Generating data/key_io_valid.json.h
+[ 73%] Generating data/script_tests.json.h
+[ 73%] Generating data/sighash.json.h
+[ 73%] Generating data/siphash.json.h
+[ 73%] Generating data/tx_invalid.json.h
+[ 73%] Building CXX object src/CMakeFiles/bitcoind.dir/init/bitcoind.cpp.o
+gmake: TMPDIR value /tmp: No such file or directory
+gmake: using default temporary directory '/tmp'
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/main.cpp.o
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/addrman_tests.cpp.o
+[ 73%] Linking CXX executable ../bin/bitcoind
+[ 73%] Built target bitcoind
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/allocator_tests.cpp.o
+[ 73%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/amount_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/argsman_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/arith_uint256_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/banman_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/base32_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/base58_tests.cpp.o
+[ 74%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/base64_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/baseindex_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bech32_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bip32_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bip324_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockchain_tests.cpp.o
+[ 75%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockencodings_tests.cpp.o
+[ 76%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockfilter_index_tests.cpp.o
+[ 76%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockfilter_tests.cpp.o
+[ 76%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockmanager_tests.cpp.o
+[ 76%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/blockpolicyestimator_tests.cpp.o
+[ 76%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bloom_tests.cpp.o
+[ 76%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bswap_tests.cpp.o
+[ 77%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/btcsignals_tests.cpp.o
+[ 77%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/caches_tests.cpp.o
+[ 77%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/chain_tests.cpp.o
+[ 77%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/chainstate_write_tests.cpp.o
+[ 77%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/checkqueue_tests.cpp.o
+[ 77%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/cluster_linearize_tests.cpp.o
+[ 78%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coins_tests.cpp.o
+[ 78%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coinscachepair_tests.cpp.o
+[ 78%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coinstatsindex_tests.cpp.o
+[ 78%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/coinsviewoverlay_tests.cpp.o
+[ 78%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/common_url_tests.cpp.o
+[ 78%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/compress_tests.cpp.o
+[ 79%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/crypto_tests.cpp.o
+[ 79%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/cuckoocache_tests.cpp.o
+[ 79%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/dbwrapper_tests.cpp.o
+[ 79%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/denialofservice_tests.cpp.o
+[ 79%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/descriptor_tests.cpp.o
+[ 80%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/disconnected_transactions.cpp.o
+[ 80%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/fees_util_tests.cpp.o
+[ 80%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/feefrac_tests.cpp.o
+[ 80%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/feerounder_tests.cpp.o
+[ 80%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/flatfile_tests.cpp.o
+[ 80%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/fs_tests.cpp.o
+[ 81%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/getarg_tests.cpp.o
+[ 81%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/hash_tests.cpp.o
+[ 81%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/headers_sync_chainwork_tests.cpp.o
+[ 81%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/httpserver_tests.cpp.o
+[ 81%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/i2p_tests.cpp.o
+[ 81%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/interfaces_tests.cpp.o
+[ 82%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/key_io_tests.cpp.o
+[ 82%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/key_tests.cpp.o
+[ 82%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/logging_tests.cpp.o
+[ 82%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/mempool_tests.cpp.o
+[ 82%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/mempool_fee_estimator_tests.cpp.o
+[ 82%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/merkle_tests.cpp.o
+[ 83%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/merkleblock_tests.cpp.o
+[ 83%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/miner_tests.cpp.o
+[ 83%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/miniminer_tests.cpp.o
+[ 83%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/miniscript_tests.cpp.o
+[ 83%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/minisketch_tests.cpp.o
+[ 83%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/multisig_tests.cpp.o
+[ 84%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/bip328_tests.cpp.o
+[ 84%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/net_peer_connection_tests.cpp.o
+[ 84%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/net_peer_eviction_tests.cpp.o
+[ 84%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/net_tests.cpp.o
+[ 84%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/netbase_tests.cpp.o
+[ 84%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/node_init_tests.cpp.o
+[ 85%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/node_warnings_tests.cpp.o
+[ 85%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/orphanage_tests.cpp.o
+[ 85%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/pcp_tests.cpp.o
+[ 85%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/peerman_tests.cpp.o
+[ 85%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/pmt_tests.cpp.o
+[ 85%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/pool_tests.cpp.o
+[ 86%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/pow_tests.cpp.o
+[ 86%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/prevector_tests.cpp.o
+[ 86%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/private_broadcast_tests.cpp.o
+[ 86%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/psbt_tests.cpp.o
+[ 86%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/random_tests.cpp.o
+[ 86%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/rbf_tests.cpp.o
+[ 87%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/rest_tests.cpp.o
+[ 87%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/result_tests.cpp.o
+[ 87%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/reverselock_tests.cpp.o
+[ 87%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/rpc_tests.cpp.o
+[ 87%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/sanity_tests.cpp.o
+[ 87%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/scheduler_tests.cpp.o
+[ 88%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_assets_tests.cpp.o
+[ 88%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_p2sh_tests.cpp.o
+[ 88%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_parse_tests.cpp.o
+[ 88%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_segwit_tests.cpp.o
+[ 88%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_standard_tests.cpp.o
+[ 88%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/script_tests.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/scriptnum_tests.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/serfloat_tests.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/serialize_tests.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/settings_tests.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/sighash_tests.cpp.o
+[ 89%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/sigopcount_tests.cpp.o
+[ 90%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/skiplist_tests.cpp.o
+[ 90%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/sock_tests.cpp.o
+[ 90%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/span_tests.cpp.o
+[ 90%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/streams_tests.cpp.o
+[ 90%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/sync_tests.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/system_ram_tests.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/system_tests.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/testnet4_miner_tests.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/threadpool_tests.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/timeoffsets_tests.cpp.o
+[ 91%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/torcontrol_tests.cpp.o
+[ 92%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/transaction_tests.cpp.o
+[ 92%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/translation_tests.cpp.o
+[ 92%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txdownload_tests.cpp.o
+[ 92%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txgraph_tests.cpp.o
+[ 92%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txindex_tests.cpp.o
+[ 92%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txospenderindex_tests.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txpackage_tests.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txreconciliation_tests.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txrequest_tests.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txvalidation_tests.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/txvalidationcache_tests.cpp.o
+[ 93%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/uint256_tests.cpp.o
+[ 94%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/util_check_tests.cpp.o
+[ 94%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/util_expected_tests.cpp.o
+[ 94%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/util_string_tests.cpp.o
+[ 94%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/util_tests.cpp.o
+[ 94%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/util_threadnames_tests.cpp.o
+[ 94%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/util_trace_tests.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_block_tests.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_chainstate_tests.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_chainstatemanager_tests.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_flush_tests.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validation_tests.cpp.o
+[ 95%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/validationinterface_tests.cpp.o
+[ 96%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/versionbits_tests.cpp.o
+[ 96%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/init_test_fixture.cpp.o
+[ 96%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_test_fixture.cpp.o
+[ 96%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/db_tests.cpp.o
+[ 96%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/coinselector_tests.cpp.o
+[ 96%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/coinselection_tests.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/feebumper_tests.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/group_outputs_tests.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/init_tests.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/ismine_tests.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/psbt_wallet_tests.cpp.o
+[ 97%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/scriptpubkeyman_tests.cpp.o
+[ 98%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/spend_tests.cpp.o
+[ 98%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_crypto_tests.cpp.o
+[ 98%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_rpc_tests.cpp.o
+[ 98%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_tests.cpp.o
+[ 98%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/wallet_transaction_tests.cpp.o
+[ 98%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/walletdb_tests.cpp.o
+[100%] Building CXX object src/test/CMakeFiles/test_bitcoin.dir/__/wallet/test/walletload_tests.cpp.o
+[100%] Linking CXX executable ../../bin/test_bitcoin
+[100%] Built target test_bitcoin
+{
+  "built": true,
+  "binary_directory": "/workspace/scratch/3f81bcc178de/bitcoin-fork-starter/.work/bitcoin/build/bin"
+}

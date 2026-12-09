@@ -1,0 +1,38 @@
+{
+  "source": "ornab74/naza",
+  "ref": "cda555bd99d41266518ddb4a532f3a56dc52a90b",
+  "files": [
+    {
+      "path": "naza_rotation/node.py",
+      "blob": "f23623c3c5767a48149d7e65c3a29e69eaea9b5c"
+    },
+    {
+      "path": "naza_rotation/simulator.py",
+      "blob": "de67834b34a80b040e62f2a50fecb18b2d3e86af"
+    },
+    {
+      "path": "naza_rotation/ssh.py",
+      "blob": "10ad57da56852e51726a86a81bdbdbe3e8bee752"
+    },
+    {
+      "path": "tests/loopback_rotation.py",
+      "blob": "c9267f824f2350429086ca5634719a2aee3ffae0"
+    },
+    {
+      "path": "tests/test_rotation_cli.py",
+      "blob": "a3e23b41d9a953ef7e6190a1c90fc194aa2c6e64"
+    },
+    {
+      "path": "tests/test_rotation_controller.py",
+      "blob": "7662f301860ab95efc0e7ba7309d2c24c2a40455"
+    },
+    {
+      "path": "tests/test_rotation_node.py",
+      "blob": "db04e74f9bea551b6f67451558fc43aa81bb1ef1"
+    },
+    {
+      "path": "tests/test_rotation_ssh.py",
+      "blob": "85b099d63ecbdf4000805cd0db55aceec9051ce3"
+    }
+  ]
+}

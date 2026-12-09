@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="11"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="4"
+	timestamp="2026-12-09T05:10:38"
+	>
+	<testcase name="mempool_tests" classname="mempool_tests" time="0.211449" status="run">
+		<properties/>
+		<system-out>Running 5 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because d...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="miner_tests" classname="miner_tests" time="1.41021" status="run">
+		<properties/>
+		<system-out>Running 1 test case...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because di...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="psbt_tests" classname="psbt_tests" time="0.131626" status="run">
+		<properties/>
+		<system-out>Running 9 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because d...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="script_tests" classname="script_tests" time="1.90338" status="run">
+		<properties/>
+		<system-out>Running 21 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="serialize_tests" classname="serialize_tests" time="0.175789" status="run">
+		<properties/>
+		<system-out>Running 15 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="sighash_tests" classname="sighash_tests" time="0.274803" status="run">
+		<properties/>
+		<system-out>Running 3 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because d...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="labsplit_tests" classname="labsplit_tests" time="0.126798" status="run">
+		<properties/>
+		<system-out>Running 12 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="transaction_tests" classname="transaction_tests" time="2.23895" status="run">
+		<properties/>
+		<system-out>Running 16 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because ...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="txvalidationcache_tests" classname="txvalidationcache_tests" time="1.01875" status="run">
+		<properties/>
+		<system-out>Running 2 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because d...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="feebumper_tests" classname="feebumper_tests" time="0.166116" status="run">
+		<properties/>
+		<system-out>Running 3 test cases...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because d...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="psbt_wallet_tests" classname="psbt_wallet_tests" time="0.348887" status="run">
+		<properties/>
+		<system-out>Running 1 test case...
+[NON-XML-CHAR-0x1B][1;34;49mEntering test module "Bitcoin Core Test Suite"
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/addrman_tests.cpp(53): Test suite "addrman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/allocator_tests.cpp(18): Test suite "allocator_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/amount_tests.cpp(12): Test suite "amount_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/argsman_tests.cpp(25): Test suite "argsman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/arith_uint256_tests.cpp(19): Test suite "arith_uint256_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/banman_tests.cpp(16): Test suite "banman_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base32_tests.cpp(14): Test suite "base32_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base58_tests.cpp(22): Test suite "base58_tests" is skipped because disabled
+[NON-XML-CHAR-0x1B][0;39;49m[NON-XML-CHAR-0x1B][1;33;49m./test/base64_tests.cpp(14): Test suite "base64_tests" is skipped because di...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,508 @@
+{
+  "baseline": {
+    "executables": [
+      {
+        "bytes": 14866072,
+        "name": "bitcoind",
+        "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+      },
+      {
+        "bytes": 1246328,
+        "name": "bitcoin-cli",
+        "sha256": "813a213fd990fe87b6e02dab26c5c6fb01eb1ed049fabd47ef12606535562300"
+      }
+    ],
+    "origin": "Recovered byte-exact prior saved history-split binary checkpoint; not rebuilt in this turn",
+    "recovered_archive_sha256": "680dbe763c1f55bfdf825d38c1086adc2981af029eb34dd207eefbd546f17542",
+    "source_verify": {
+      "commit": "f0de87f040621468b956f01f526a43a010310501",
+      "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin",
+      "state": "patched"
+    }
+  },
+  "build": {
+    "aggregate_log_note": "Initial complete build reached unit compilation but two new test constants required constexpr. Only those test declarations changed. The resumed build succeeded; bitcoind, bitcoin-cli and bitcoin-util hashes exactly match the binaries used for all successful native functionals. Both build attempts are retained.",
+    "command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+      "--build",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+      "--parallel",
+      "3"
+    ],
+    "configure_command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/cmake",
+      "-S",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee",
+      "-B",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+      "-DBUILD_GUI=OFF",
+      "-DENABLE_IPC=OFF",
+      "-DBUILD_TESTS=ON",
+      "-DBUILD_DAEMON=ON",
+      "-DBUILD_CLI=ON",
+      "-DENABLE_WALLET=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O2 -g0",
+      "-DCMAKE_PREFIX_PATH=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr",
+      "-DBoost_DIR=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0",
+      "-DSQLite3_INCLUDE_DIR=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/include",
+      "-DSQLite3_LIBRARY=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu/libsqlite3.so"
+    ],
+    "environment": {
+      "TMPDIR": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/test-tmp",
+      "architecture": "x86_64",
+      "boost": "1.83.0",
+      "cmake": "cmake version 3.31.6",
+      "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+      "cpp_standard": 20,
+      "dependency_packages": [
+        {
+          "bytes": 10588968,
+          "exact_package_hash_verified_in_current_build": true,
+          "name": "libboost1.83-dev",
+          "sha256": "1f11fc6fb2ffe9378a0f0ebc8f2fd9223fb958b4a40bb9381c67a8857d947ca3",
+          "url": "https://deb.debian.org/debian/pool/main/b/boost1.83/libboost1.83-dev_1.83.0-4.2_amd64.deb",
+          "version": "1.83.0-4.2"
+        },
+        {
+          "bytes": 914584,
+          "exact_package_hash_verified_in_current_build": true,
+          "name": "libsqlite3-0",
+          "sha256": "0a459adaffd901109f7811ab65f58e7a957b4907d05539cf3d1184efdcde0468",
+          "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-0_3.46.1-7+deb13u2_amd64.deb",
+          "version": "3.46.1-7+deb13u2"
+        },
+        {
+          "bytes": 1109400,
+          "exact_package_hash_verified_in_current_build": true,
+          "name": "libsqlite3-dev",
+          "sha256": "56e1945d52292b506c1f0bcb77543fea289ccee857c478dcddded40226e1594d",
+          "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb",
+          "version": "3.46.1-7+deb13u2"
+        }
+      ],
+      "dependency_prefix": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "sqlite": "3.46.1"
+    },
+    "final_exit_code": 0,
+    "functional_binaries_unchanged_after_test_fix": true,
+    "functional_binary_identities": [
+      {
+        "bytes": 19121448,
+        "name": "bitcoind",
+        "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a"
+      },
+      {
+        "bytes": 1406000,
+        "name": "bitcoin-cli",
+        "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+      },
+      {
+        "bytes": 5913368,
+        "name": "bitcoin-util",
+        "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c"
+      }
+    ],
+    "native_executables": [
+      {
+        "bytes": 951496,
+        "name": "bitcoin",
+        "sha256": "8ac702cbb5a217dbc2025af876f5dfdf50939ddc0e3d16dd95a54fb962c07e5f"
+      },
+      {
+        "bytes": 1406000,
+        "name": "bitcoin-cli",
+        "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+      },
+      {
+        "bytes": 6364448,
+        "name": "bitcoin-tx",
+        "sha256": "274e3e4737390583a026825f1aae372c2815114ba9dc12ff895288a451684300"
+      },
+      {
+        "bytes": 5913368,
+        "name": "bitcoin-util",
+        "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c"
+      },
+      {
+        "bytes": 10259136,
+        "name": "bitcoin-wallet",
+        "sha256": "8d38d04862f0a1abe82a48c6354ce3911fe3bd2e175e766b373f69d3935ecda7"
+      },
+      {
+        "bytes": 19121448,
+        "name": "bitcoind",
+        "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a"
+      },
+      {
+        "bytes": 36261592,
+        "name": "test_bitcoin",
+        "sha256": "e07c447e9d3b72acb3cdf525b655a0a6672b50897138d7c7aee8739be13b6640"
+      }
+    ],
+    "selected_cache_values": {
+      "BUILD_CLI": "ON",
+      "BUILD_DAEMON": "ON",
+      "BUILD_GUI": "OFF",
+      "BUILD_TESTS": "ON",
+      "BUILD_UTIL": "ON",
+      "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+      "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+      "CMAKE_CXX_FLAGS": "",
+      "CMAKE_CXX_FLAGS_RELWITHDEBINFO": "-O2 -g0",
+      "ENABLE_IPC": "OFF",
+      "ENABLE_WALLET": "ON",
+      "WITH_USDT": "OFF",
+      "WITH_ZMQ": "OFF"
+    },
+    "success": true,
+    "successful_attempt_wall_seconds": 38.6,
+    "test_only_fix": "const uint256 -> constexpr uint256 in two new unit fixtures; no production/functional source changes",
+    "total_compiler_wall_seconds": 747.8
+  },
+  "evidence_files": [
+    {
+      "bytes": 313,
+      "path": "build-attempt-1-result.json",
+      "sha256": "a41face50ca6b7616dfc15f3207ee9e4dcc5be29e6f1135eb297338bb515a350"
+    },
+    {
+      "bytes": 51511,
+      "path": "build-attempt-1.log",
+      "sha256": "37063f95446ee47fb93f7010a4d31d8a38b2403f6128aa81636315eeb082cf40"
+    },
+    {
+      "bytes": 2163,
+      "path": "build-attempt-2.log",
+      "sha256": "e9884440fd6ec137c2c17fc52bd2d2ac33c2b2b5d7a3b1e609531942e0f9774a"
+    },
+    {
+      "bytes": 209,
+      "path": "build-command.json",
+      "sha256": "012c0406e495ab2df0dcfe863befd4c4374254d1814f2a7008a800abeed40bc0"
+    },
+    {
+      "bytes": 435,
+      "path": "build-result.json",
+      "sha256": "e9f800c28698c8d86980f7930939dfe761bc75cf4fd6cb181356804834ebf114"
+    },
+    {
+      "bytes": 53793,
+      "path": "build.log",
+      "sha256": "8e08fca6a7877c025c973800fe489f23a8f84190a79a496589d0ca3044f1930d"
+    },
+    {
+      "bytes": 967,
+      "path": "configure-command.json",
+      "sha256": "ceb09ab352ffc34cd26b7b27843e549a8292cf2a033a363d016fb7d2a308c9ca"
+    },
+    {
+      "bytes": 1064,
+      "path": "configure-result.json",
+      "sha256": "61c866e332c87bc7a8d447b8bb20cd4adf62ecb2ff76a80ceead455eccf9b660"
+    },
+    {
+      "bytes": 15867,
+      "path": "configure.log",
+      "sha256": "59e45fe18dc04866402df4e8903a0603dd271b7509235fc7fde9e78c1a5adc1d"
+    },
+    {
+      "bytes": 516,
+      "path": "functional-binaries-unchanged.json",
+      "sha256": "14302665e0c32135a233b3bd6919ae2d29595ca90893c824f2485de8f456fbd3"
+    },
+    {
+      "bytes": 419,
+      "path": "functional-binary-identities.json",
+      "sha256": "93f185ae1faf8f95eb1f395135752e6c5a3914fd4abe4c62f977854cfd4bd208"
+    },
+    {
+      "bytes": 18544,
+      "path": "independent-vector-validation.json",
+      "sha256": "09b239c10c9086548c535c205a7f34c3437d2cbf9560432c42676db1e7bf1e25"
+    },
+    {
+      "bytes": 846,
+      "path": "integrated-command.json",
+      "sha256": "f94039a3d88167e2a40ce34d50ad97b6d881cda5999ee198ae474aee005d0165"
+    },
+    {
+      "bytes": 37641,
+      "path": "integrated-report.json",
+      "sha256": "0dc526cce1369943885103ad8b0f00b724b403ec41fd4327a13ecba2694a1700"
+    },
+    {
+      "bytes": 926,
+      "path": "integrated-result.json",
+      "sha256": "8f2c75e2c3e8c555bf131508e214af8eed4912adfeb62e5821196c5f97304c01"
+    },
+    {
+      "bytes": 542,
+      "path": "integrated.log",
+      "sha256": "5f63f4e9058783578eb03dc480e30e10a1459022e16df16b7e892549f970dce0"
+    },
+    {
+      "bytes": 1357,
+      "path": "patch-export.json",
+      "sha256": "1b880bdef32b179078428d70874f0b00615140618f8fc627186c318c4c696b35"
+    },
+    {
+      "bytes": 888,
+      "path": "psbt-regression-command.json",
+      "sha256": "22c8b9fb0740360c877bb66df50a60daebdb0a893edcae03ab2151cb9167c08b"
+    },
+    {
+      "bytes": 14870,
+      "path": "psbt-regression-report.json",
+      "sha256": "2977f2381932396740f33199f6dac55e50a68729cafeb87e0ce804563be5eed6"
+    },
+    {
+      "bytes": 970,
+      "path": "psbt-regression-result.json",
+      "sha256": "475af53f1ea04f877ac9d11902caec525ca8fba817f77efc4ad0312f0a03a0ca"
+    },
+    {
+      "bytes": 673,
+      "path": "psbt-regression.log",
+      "sha256": "1b44070a9692ad680794d39c76c0035e13451947d08db436484d89e105cb2b4c"
+    },
+    {
+      "bytes": 540,
+      "path": "unit-command.json",
+      "sha256": "4e8deae13c954ba68822ed3e3282a26cb5ac9cf7f7262399665484ff8d650dab"
+    },
+    {
+      "bytes": 643,
+      "path": "unit-result.json",
+      "sha256": "1c1b5449aa8aec0ec084811d683eabfa6a6ce2a9f896fa0bf2a5daca66745ec9"
+    },
+    {
+      "bytes": 17864,
+      "path": "unit-results.xml",
+      "sha256": "ef76f4d37958cfc14e95fe126710fd17e748681a08a49aed44a484b83961bd63"
+    },
+    {
+      "bytes": 1454,
+      "path": "unit.log",
+      "sha256": "70e1a6984c77a2a293356f234acf1020001e46f0160b4e00a32d662657eabd4d"
+    },
+    {
+      "bytes": 479,
+      "path": "upstream-wallet-bumpfee-command.json",
+      "sha256": "9007b97bcafe5604d074778eb3fc142d3e12067ebae6cd7b8836d63b0d4c6910"
+    },
+    {
+      "bytes": 554,
+      "path": "upstream-wallet-bumpfee-result.json",
+      "sha256": "bc7c731e30f1dc522b8b8daa1a0f364ed3db130a3d58eff42c691c1dcb5f6edb"
+    },
+    {
+      "bytes": 4317,
+      "path": "upstream-wallet-bumpfee.log",
+      "sha256": "82bfc27bb5e2dd8d6c263516e4e11124745bf42bbd2840c42b0fcab7fb79a009"
+    }
+  ],
+  "evidence_paths": {
+    "activation_advisory": "../../examples/fee-wallet/activation-advisory",
+    "note": "Raw reports preserve original execution paths. Temporary nodes, wallets and caches are excluded. Main-run public files are mapped below. Regression reports are retained as execution records; their transient per-run vectors are not duplicated.",
+    "original_intent_advisory": "../../examples/fee-wallet/original-intent-advisory",
+    "replacement_intent_advisory": "../../examples/fee-wallet/replacement-intent-advisory",
+    "vectors": "../../examples/fee-wallet"
+  },
+  "functional_tests": [
+    {
+      "all_owned_nodes_stopped": true,
+      "check_entries": 22,
+      "check_entries_include_aggregate": true,
+      "log": "integrated.log",
+      "name": "feature_labsplit_fee.py",
+      "naza_real_crypto_enabled": true,
+      "report": "integrated-report.json",
+      "result": "integrated-result.json",
+      "success": true
+    },
+    {
+      "configuration": "ordinary unconfigured regtest",
+      "log": "upstream-wallet-bumpfee.log",
+      "name": "wallet_bumpfee.py",
+      "result": "upstream-wallet-bumpfee-result.json",
+      "scope": "Upstream compatibility scenario",
+      "success": true
+    },
+    {
+      "all_owned_nodes_stopped": true,
+      "check_entries": 24,
+      "check_entries_include_aggregate": true,
+      "log": "psbt-regression.log",
+      "name": "feature_labsplit_psbt.py",
+      "naza_real_crypto_enabled": true,
+      "report": "psbt-regression-report.json",
+      "result": "psbt-regression-result.json",
+      "success": true
+    }
+  ],
+  "independent_vectors": {
+    "actual_hybrid_verifications": 4,
+    "count": 16,
+    "fee_comparisons": 3,
+    "portable_directory": "../../examples/fee-wallet",
+    "report": "independent-vector-validation.json",
+    "review_container_enrichment": "full exact locally validated funding transaction; same unsigned intent",
+    "separate_original_and_fresh_demo_registries": true,
+    "success": true,
+    "taproot_native_proposal_evidence": "witness-only; absolute fee unavailable",
+    "versions": {
+      "0": 10,
+      "2": 6
+    }
+  },
+  "limitations": [
+    "Private regtest only; no public chain or real-fund exercise",
+    "Fee proposal is a bounded wallet policy and changes no consensus rules",
+    "All nodes and signer wallets were local; original and refreshed reviewer registries were separately generated local demos",
+    "NAZA payloads simulated; original model not executed; actual hybrid signatures confer no spending/consensus authority",
+    "Fresh unsigned proposal does not imply universal mathematical invalidation of all historical sighash modes",
+    "Observed chain/mempool checks cannot guarantee later signing/broadcast state",
+    "Offline fee review does not prove change ownership, unspent status, signatures, final size/fee rate or native replacement admission",
+    "Selected native suites and three functionals; no exhaustive consensus/full upstream test run",
+    "Full tests on original fresh binaries; distribution copies receive separate startup checks",
+    "Pinned source identities; no independent GPG tag verification, reproducible-binary comparison, certified module or signed public release claimed"
+  ],
+  "python_suites": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "python-tests.log",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 193 tests in 20.767s",
+        "",
+        "OK"
+      ],
+      "wall_seconds": 20.932
+    },
+    {
+      "command": [
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "security_tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "crypto-tests.log",
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 30 tests in 0.458s",
+        "",
+        "OK"
+      ],
+      "wall_seconds": 0.602
+    }
+  ],
+  "recorded_at_utc": "2026-12-09T10:12:01.278718+00:00",
+  "schema": "bitcoin-innovation-lab/fee-native-build-validation/v1",
+  "scope": "Actual locally built bounded unsigned private-regtest fee replacement PSBT increment; no new consensus rules; unsigned research checkpoint",
+  "source": {
+    "baseline_lock_sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "file_hashes_count": 36,
+    "fourth_patch_paths": 5,
+    "lock_file": "fee.lock.json",
+    "lock_sha256": "529004096313141fa9a9bee505c26e5dcfef545472e268a81a8cd97ffc6ace1f",
+    "patches": [
+      {
+        "path": "patches/0001-private-regtest-transport.patch",
+        "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+      },
+      {
+        "path": "patches/0002-history-split-lab.patch",
+        "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+      },
+      {
+        "path": "patches/0003-fork-aware-psbt.patch",
+        "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870"
+      },
+      {
+        "path": "patches/0004-private-psbt-fee-replacement.patch",
+        "sha256": "49a677350d09055ec6c610d3422163514e09fc91c2922e62aead54470c96fa0e"
+      }
+    ],
+    "previous_lock_sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5",
+    "release": "32.1",
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "sequential_patch_export_verified": true,
+    "split_lock_sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+    "stage_checks": {
+      "baseline": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin",
+        "state": "patched"
+      },
+      "fee": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee",
+        "state": "fee"
+      },
+      "psbt": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-psbt",
+        "state": "psbt"
+      },
+      "split": {
+        "commit": "f0de87f040621468b956f01f526a43a010310501",
+        "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-split",
+        "state": "split"
+      }
+    },
+    "tag": "v32.1",
+    "tag_object": "94f59fa45ea443882655625f4a647608274453e2",
+    "worktree": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee"
+  },
+  "unit_tests": {
+    "command": [
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/ctest",
+      "--test-dir",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build",
+      "--output-on-failure",
+      "--output-junit",
+      "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/fee-native/unit-results.xml",
+      "--parallel",
+      "2",
+      "-R",
+      "^(labsplit_tests|feebumper_tests|psbt_tests|psbt_wallet_tests|sighash_tests|transaction_tests|txvalidationcache_tests|serialize_tests|script_tests|mempool_tests|miner_tests)$"
+    ],
+    "complete_upstream_test_suite_run": false,
+    "feebumper_cases": 3,
+    "labsplit_cases": 12,
+    "new_feebumper_cases": 2,
+    "selected_suites_passed": 11,
+    "success": true,
+    "suites": [
+      "mempool_tests",
+      "miner_tests",
+      "psbt_tests",
+      "script_tests",
+      "serialize_tests",
+      "sighash_tests",
+      "labsplit_tests",
+      "transaction_tests",
+      "txvalidationcache_tests",
+      "feebumper_tests",
+      "psbt_wallet_tests"
+    ],
+    "wall_seconds": 4.354
+  }
+}

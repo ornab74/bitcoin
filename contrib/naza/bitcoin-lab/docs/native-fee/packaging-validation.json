@@ -1,0 +1,1288 @@
+{
+  "all_original_binaries_unchanged": true,
+  "all_owned_smoke_nodes_stopped": true,
+  "archive": {
+    "bytes": 19019501,
+    "filename": "naza-fee-wallet-linux-x86_64.tar.gz",
+    "path": "/workspace/scratch/3f81bcc178de/naza-fee-wallet-linux-x86_64.tar.gz",
+    "sha256": "823af9fe360b5a3127adeeadf9f2093cf923ddaa95dd8db3cf00ead2431aa68e"
+  },
+  "archive_member_hashes_verified": true,
+  "archive_members": [
+    {
+      "bytes": 42659,
+      "path": "naza-fee-wallet-linux-x86_64/BUILD-METADATA.json",
+      "sha256": "42a5bd67f2d0944bfdd2db307e23e0597525388a3ef9d368fc7de5c247a16f61"
+    },
+    {
+      "bytes": 1142,
+      "path": "naza-fee-wallet-linux-x86_64/COPYING",
+      "sha256": "b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc"
+    },
+    {
+      "bytes": 4049,
+      "path": "naza-fee-wallet-linux-x86_64/README.md",
+      "sha256": "5cc5a89e218221fa293095c7127fa9e245367cafd8b1ed44afe0dcccba51a063"
+    },
+    {
+      "bytes": 1571,
+      "path": "naza-fee-wallet-linux-x86_64/SHA256SUMS",
+      "sha256": "453aa9301c088824e2463da41e119152e808c4cd36757213161edd79ae4c72a2"
+    },
+    {
+      "bytes": 1246328,
+      "path": "naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli",
+      "sha256": "813a213fd990fe87b6e02dab26c5c6fb01eb1ed049fabd47ef12606535562300"
+    },
+    {
+      "bytes": 14866072,
+      "path": "naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind",
+      "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+    },
+    {
+      "bytes": 1246328,
+      "path": "naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli",
+      "sha256": "cc1f1b829d2653ce88bb91fb825037684d3c0e0008734e5fc075f463c2faad0d"
+    },
+    {
+      "bytes": 3233080,
+      "path": "naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util",
+      "sha256": "cb48abf0c81449f2bd0377cb4effcfa46d43eb4cc0d7fe3fd26427fb6bba6f4a"
+    },
+    {
+      "bytes": 14898904,
+      "path": "naza-fee-wallet-linux-x86_64/fee/bin/bitcoind",
+      "sha256": "a972e9d6c9cdf9d06a1c2d4506cc6c3b99a21215270a8d4a7b8ef93d22e5cd4e"
+    },
+    {
+      "bytes": 2620,
+      "path": "naza-fee-wallet-linux-x86_64/patches/0001-private-regtest-transport.patch",
+      "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216"
+    },
+    {
+      "bytes": 60769,
+      "path": "naza-fee-wallet-linux-x86_64/patches/0002-history-split-lab.patch",
+      "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50"
+    },
+    {
+      "bytes": 62996,
+      "path": "naza-fee-wallet-linux-x86_64/patches/0003-fork-aware-psbt.patch",
+      "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870"
+    },
+    {
+      "bytes": 42341,
+      "path": "naza-fee-wallet-linux-x86_64/patches/0004-private-psbt-fee-replacement.patch",
+      "sha256": "49a677350d09055ec6c610d3422163514e09fc91c2922e62aead54470c96fa0e"
+    },
+    {
+      "bytes": 18942,
+      "path": "naza-fee-wallet-linux-x86_64/provenance/build-validation.json",
+      "sha256": "8a1eace022929bbb760da4407ea63e364bf5463893dc1e0d1f3bd71eea0f448d"
+    },
+    {
+      "bytes": 18346,
+      "path": "naza-fee-wallet-linux-x86_64/provenance/fee.lock.json",
+      "sha256": "529004096313141fa9a9bee505c26e5dcfef545472e268a81a8cd97ffc6ace1f"
+    },
+    {
+      "bytes": 13982,
+      "path": "naza-fee-wallet-linux-x86_64/provenance/psbt.lock.json",
+      "sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5"
+    },
+    {
+      "bytes": 9181,
+      "path": "naza-fee-wallet-linux-x86_64/provenance/split.lock.json",
+      "sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90"
+    },
+    {
+      "bytes": 2929,
+      "path": "naza-fee-wallet-linux-x86_64/provenance/upstream.lock.json",
+      "sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6"
+    }
+  ],
+  "archive_regular_file_count": 18,
+  "binaries": [
+    {
+      "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "elf_machine": "x86_64",
+      "help_exit_code": 0,
+      "kind": "fee",
+      "loader_missing_libraries": [],
+      "needed_libraries": [
+        "libsqlite3.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "original": {
+        "bytes": 19121448,
+        "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a"
+      },
+      "original_path": ".work/bitcoin-fee/build/bin/bitcoind",
+      "original_rpath_or_runpath": [
+        "0x000000000000001d (RUNPATH)            Library runpath: [/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/native-deps/usr/lib/x86_64-linux-gnu:]"
+      ],
+      "original_unchanged_after_packaging": true,
+      "packaged": {
+        "bytes": 14898904,
+        "sha256": "a972e9d6c9cdf9d06a1c2d4506cc6c3b99a21215270a8d4a7b8ef93d22e5cd4e"
+      },
+      "packaged_rpath_or_runpath": [],
+      "path": "fee/bin/bitcoind",
+      "required_abi_symbol_versions": [
+        "CXXABI_1.3",
+        "CXXABI_1.3.11",
+        "CXXABI_1.3.13",
+        "CXXABI_1.3.15",
+        "CXXABI_1.3.2",
+        "CXXABI_1.3.3",
+        "CXXABI_1.3.5",
+        "CXXABI_1.3.8",
+        "CXXABI_1.3.9",
+        "GLIBCXX_3.4",
+        "GLIBCXX_3.4.11",
+        "GLIBCXX_3.4.14",
+        "GLIBCXX_3.4.15",
+        "GLIBCXX_3.4.17",
+        "GLIBCXX_3.4.18",
+        "GLIBCXX_3.4.19",
+        "GLIBCXX_3.4.20",
+        "GLIBCXX_3.4.21",
+        "GLIBCXX_3.4.22",
+        "GLIBCXX_3.4.26",
+        "GLIBCXX_3.4.29",
+        "GLIBCXX_3.4.30",
+        "GLIBCXX_3.4.31",
+        "GLIBCXX_3.4.32",
+        "GLIBCXX_3.4.5",
+        "GLIBCXX_3.4.9",
+        "GLIBC_2.10",
+        "GLIBC_2.14",
+        "GLIBC_2.16",
+        "GLIBC_2.17",
+        "GLIBC_2.2.5",
+        "GLIBC_2.25",
+        "GLIBC_2.27",
+        "GLIBC_2.29",
+        "GLIBC_2.3",
+        "GLIBC_2.3.4",
+        "GLIBC_2.32",
+        "GLIBC_2.33",
+        "GLIBC_2.34",
+        "GLIBC_2.4",
+        "GLIBC_2.9"
+      ],
+      "resolved_libraries": [
+        {
+          "bytes": 1571096,
+          "name": "libsqlite3.so.0",
+          "resolved_path": "/lib/x86_64-linux-gnu/libsqlite3.so.0",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        },
+        {
+          "bytes": 2497768,
+          "name": "libstdc++.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        },
+        {
+          "bytes": 977112,
+          "name": "libm.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "bytes": 182856,
+          "name": "libgcc_s.so.1",
+          "resolved_path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+        },
+        {
+          "bytes": 1995216,
+          "name": "libc.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        }
+      ],
+      "split_options_present": true,
+      "transformations": [
+        "patchelf --remove-rpath",
+        "strip --strip-unneeded"
+      ],
+      "version_exit_code": 0,
+      "version_output": "Bitcoin Core daemon version v32.1.0 bitcoind\nCopyright (C) 2009-2026 The Bitcoin Core developers\n\nPlease contribute if you find Bitcoin Core useful. Visit\n<https://bitcoincore.org/> for further information about the software.\nThe source code is available from <https://github.com/bitcoin/bitcoin>.\n\nThis is experimental software.\nDistributed under the MIT software license, see the accompanying file COPYING\nor <https://opensource.org/license/MIT>"
+    },
+    {
+      "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "elf_machine": "x86_64",
+      "help_exit_code": 0,
+      "kind": "fee",
+      "loader_missing_libraries": [],
+      "needed_libraries": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "original": {
+        "bytes": 1406000,
+        "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+      },
+      "original_path": ".work/bitcoin-fee/build/bin/bitcoin-cli",
+      "original_rpath_or_runpath": [],
+      "original_unchanged_after_packaging": true,
+      "packaged": {
+        "bytes": 1246328,
+        "sha256": "cc1f1b829d2653ce88bb91fb825037684d3c0e0008734e5fc075f463c2faad0d"
+      },
+      "packaged_rpath_or_runpath": [],
+      "path": "fee/bin/bitcoin-cli",
+      "required_abi_symbol_versions": [
+        "CXXABI_1.3",
+        "CXXABI_1.3.15",
+        "CXXABI_1.3.9",
+        "GLIBCXX_3.4",
+        "GLIBCXX_3.4.11",
+        "GLIBCXX_3.4.14",
+        "GLIBCXX_3.4.15",
+        "GLIBCXX_3.4.17",
+        "GLIBCXX_3.4.18",
+        "GLIBCXX_3.4.19",
+        "GLIBCXX_3.4.20",
+        "GLIBCXX_3.4.21",
+        "GLIBCXX_3.4.26",
+        "GLIBCXX_3.4.29",
+        "GLIBCXX_3.4.31",
+        "GLIBCXX_3.4.32",
+        "GLIBCXX_3.4.5",
+        "GLIBCXX_3.4.9",
+        "GLIBC_2.14",
+        "GLIBC_2.16",
+        "GLIBC_2.17",
+        "GLIBC_2.2.5",
+        "GLIBC_2.25",
+        "GLIBC_2.3",
+        "GLIBC_2.3.4",
+        "GLIBC_2.32",
+        "GLIBC_2.33",
+        "GLIBC_2.34",
+        "GLIBC_2.4"
+      ],
+      "resolved_libraries": [
+        {
+          "bytes": 2497768,
+          "name": "libstdc++.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        },
+        {
+          "bytes": 977112,
+          "name": "libm.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "bytes": 182856,
+          "name": "libgcc_s.so.1",
+          "resolved_path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+        },
+        {
+          "bytes": 1995216,
+          "name": "libc.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        }
+      ],
+      "split_options_present": null,
+      "transformations": [
+        "strip --strip-unneeded"
+      ],
+      "version_exit_code": 0,
+      "version_output": "Bitcoin Core RPC client version v32.1.0\nCopyright (C) 2009-2026 The Bitcoin Core developers\n\nPlease contribute if you find Bitcoin Core useful. Visit\n<https://bitcoincore.org/> for further information about the software.\nThe source code is available from <https://github.com/bitcoin/bitcoin>.\n\nThis is experimental software.\nDistributed under the MIT software license, see the accompanying file COPYING\nor <https://opensource.org/license/MIT>"
+    },
+    {
+      "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "elf_machine": "x86_64",
+      "help_exit_code": 0,
+      "kind": "fee",
+      "loader_missing_libraries": [],
+      "needed_libraries": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "original": {
+        "bytes": 5913368,
+        "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c"
+      },
+      "original_path": ".work/bitcoin-fee/build/bin/bitcoin-util",
+      "original_rpath_or_runpath": [],
+      "original_unchanged_after_packaging": true,
+      "packaged": {
+        "bytes": 3233080,
+        "sha256": "cb48abf0c81449f2bd0377cb4effcfa46d43eb4cc0d7fe3fd26427fb6bba6f4a"
+      },
+      "packaged_rpath_or_runpath": [],
+      "path": "fee/bin/bitcoin-util",
+      "required_abi_symbol_versions": [
+        "CXXABI_1.3",
+        "CXXABI_1.3.15",
+        "CXXABI_1.3.9",
+        "GLIBCXX_3.4",
+        "GLIBCXX_3.4.11",
+        "GLIBCXX_3.4.14",
+        "GLIBCXX_3.4.15",
+        "GLIBCXX_3.4.17",
+        "GLIBCXX_3.4.18",
+        "GLIBCXX_3.4.19",
+        "GLIBCXX_3.4.20",
+        "GLIBCXX_3.4.21",
+        "GLIBCXX_3.4.22",
+        "GLIBCXX_3.4.26",
+        "GLIBCXX_3.4.29",
+        "GLIBCXX_3.4.31",
+        "GLIBCXX_3.4.32",
+        "GLIBCXX_3.4.5",
+        "GLIBCXX_3.4.9",
+        "GLIBC_2.14",
+        "GLIBC_2.16",
+        "GLIBC_2.17",
+        "GLIBC_2.2.5",
+        "GLIBC_2.25",
+        "GLIBC_2.3",
+        "GLIBC_2.3.4",
+        "GLIBC_2.32",
+        "GLIBC_2.33",
+        "GLIBC_2.34",
+        "GLIBC_2.4"
+      ],
+      "resolved_libraries": [
+        {
+          "bytes": 2497768,
+          "name": "libstdc++.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        },
+        {
+          "bytes": 977112,
+          "name": "libm.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "bytes": 182856,
+          "name": "libgcc_s.so.1",
+          "resolved_path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+        },
+        {
+          "bytes": 1995216,
+          "name": "libc.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        }
+      ],
+      "split_options_present": null,
+      "transformations": [
+        "strip --strip-unneeded"
+      ],
+      "version_exit_code": 0,
+      "version_output": "Bitcoin Core bitcoin-util utility version v32.1.0\nCopyright (C) 2009-2026 The Bitcoin Core developers\n\nPlease contribute if you find Bitcoin Core useful. Visit\n<https://bitcoincore.org/> for further information about the software.\nThe source code is available from <https://github.com/bitcoin/bitcoin>.\n\nThis is experimental software.\nDistributed under the MIT software license, see the accompanying file COPYING\nor <https://opensource.org/license/MIT>"
+    },
+    {
+      "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "elf_machine": "x86_64",
+      "help_exit_code": 0,
+      "kind": "baseline",
+      "loader_missing_libraries": [],
+      "needed_libraries": [
+        "libsqlite3.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "original": {
+        "bytes": 14866072,
+        "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+      },
+      "original_path": ".work/bitcoin/build/bin/bitcoind",
+      "original_rpath_or_runpath": [],
+      "original_unchanged_after_packaging": true,
+      "packaged": {
+        "bytes": 14866072,
+        "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+      },
+      "packaged_rpath_or_runpath": [],
+      "path": "baseline/bin/bitcoind",
+      "required_abi_symbol_versions": [
+        "CXXABI_1.3",
+        "CXXABI_1.3.11",
+        "CXXABI_1.3.13",
+        "CXXABI_1.3.15",
+        "CXXABI_1.3.2",
+        "CXXABI_1.3.3",
+        "CXXABI_1.3.5",
+        "CXXABI_1.3.8",
+        "CXXABI_1.3.9",
+        "GLIBCXX_3.4",
+        "GLIBCXX_3.4.11",
+        "GLIBCXX_3.4.14",
+        "GLIBCXX_3.4.15",
+        "GLIBCXX_3.4.17",
+        "GLIBCXX_3.4.18",
+        "GLIBCXX_3.4.19",
+        "GLIBCXX_3.4.20",
+        "GLIBCXX_3.4.21",
+        "GLIBCXX_3.4.22",
+        "GLIBCXX_3.4.26",
+        "GLIBCXX_3.4.29",
+        "GLIBCXX_3.4.30",
+        "GLIBCXX_3.4.31",
+        "GLIBCXX_3.4.32",
+        "GLIBCXX_3.4.5",
+        "GLIBCXX_3.4.9",
+        "GLIBC_2.10",
+        "GLIBC_2.14",
+        "GLIBC_2.16",
+        "GLIBC_2.17",
+        "GLIBC_2.2.5",
+        "GLIBC_2.25",
+        "GLIBC_2.27",
+        "GLIBC_2.29",
+        "GLIBC_2.3",
+        "GLIBC_2.3.4",
+        "GLIBC_2.32",
+        "GLIBC_2.33",
+        "GLIBC_2.34",
+        "GLIBC_2.4",
+        "GLIBC_2.9"
+      ],
+      "resolved_libraries": [
+        {
+          "bytes": 1571096,
+          "name": "libsqlite3.so.0",
+          "resolved_path": "/lib/x86_64-linux-gnu/libsqlite3.so.0",
+          "sha256": "317d80bf5d592f98a71e14d2330591d6a339f631f37c5977835af748a1f26715"
+        },
+        {
+          "bytes": 2497768,
+          "name": "libstdc++.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        },
+        {
+          "bytes": 977112,
+          "name": "libm.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "bytes": 182856,
+          "name": "libgcc_s.so.1",
+          "resolved_path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+        },
+        {
+          "bytes": 1995216,
+          "name": "libc.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        }
+      ],
+      "split_options_present": false,
+      "transformations": [
+        "strip --strip-unneeded"
+      ],
+      "version_exit_code": 0,
+      "version_output": "Bitcoin Core daemon version v32.1.0 bitcoind\nCopyright (C) 2009-2026 The Bitcoin Core developers\n\nPlease contribute if you find Bitcoin Core useful. Visit\n<https://bitcoincore.org/> for further information about the software.\nThe source code is available from <https://github.com/bitcoin/bitcoin>.\n\nThis is experimental software.\nDistributed under the MIT software license, see the accompanying file COPYING\nor <https://opensource.org/license/MIT>"
+    },
+    {
+      "elf_interpreter": "/lib64/ld-linux-x86-64.so.2",
+      "elf_machine": "x86_64",
+      "help_exit_code": 0,
+      "kind": "baseline",
+      "loader_missing_libraries": [],
+      "needed_libraries": [
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "original": {
+        "bytes": 1246328,
+        "sha256": "813a213fd990fe87b6e02dab26c5c6fb01eb1ed049fabd47ef12606535562300"
+      },
+      "original_path": ".work/bitcoin/build/bin/bitcoin-cli",
+      "original_rpath_or_runpath": [],
+      "original_unchanged_after_packaging": true,
+      "packaged": {
+        "bytes": 1246328,
+        "sha256": "813a213fd990fe87b6e02dab26c5c6fb01eb1ed049fabd47ef12606535562300"
+      },
+      "packaged_rpath_or_runpath": [],
+      "path": "baseline/bin/bitcoin-cli",
+      "required_abi_symbol_versions": [
+        "CXXABI_1.3",
+        "CXXABI_1.3.15",
+        "CXXABI_1.3.9",
+        "GLIBCXX_3.4",
+        "GLIBCXX_3.4.11",
+        "GLIBCXX_3.4.14",
+        "GLIBCXX_3.4.15",
+        "GLIBCXX_3.4.17",
+        "GLIBCXX_3.4.18",
+        "GLIBCXX_3.4.19",
+        "GLIBCXX_3.4.20",
+        "GLIBCXX_3.4.21",
+        "GLIBCXX_3.4.26",
+        "GLIBCXX_3.4.29",
+        "GLIBCXX_3.4.31",
+        "GLIBCXX_3.4.32",
+        "GLIBCXX_3.4.5",
+        "GLIBCXX_3.4.9",
+        "GLIBC_2.14",
+        "GLIBC_2.16",
+        "GLIBC_2.17",
+        "GLIBC_2.2.5",
+        "GLIBC_2.25",
+        "GLIBC_2.3",
+        "GLIBC_2.3.4",
+        "GLIBC_2.32",
+        "GLIBC_2.33",
+        "GLIBC_2.34",
+        "GLIBC_2.4"
+      ],
+      "resolved_libraries": [
+        {
+          "bytes": 2497768,
+          "name": "libstdc++.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+        },
+        {
+          "bytes": 977112,
+          "name": "libm.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+        },
+        {
+          "bytes": 182856,
+          "name": "libgcc_s.so.1",
+          "resolved_path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+        },
+        {
+          "bytes": 1995216,
+          "name": "libc.so.6",
+          "resolved_path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+        }
+      ],
+      "split_options_present": null,
+      "transformations": [
+        "strip --strip-unneeded"
+      ],
+      "version_exit_code": 0,
+      "version_output": "Bitcoin Core RPC client version v32.1.0\nCopyright (C) 2009-2026 The Bitcoin Core developers\n\nPlease contribute if you find Bitcoin Core useful. Visit\n<https://bitcoincore.org/> for further information about the software.\nThe source code is available from <https://github.com/bitcoin/bitcoin>.\n\nThis is experimental software.\nDistributed under the MIT software license, see the accompanying file COPYING\nor <https://opensource.org/license/MIT>"
+    }
+  ],
+  "build_validation": {
+    "sha256": "8a1eace022929bbb760da4407ea63e364bf5463893dc1e0d1f3bd71eea0f448d",
+    "source_path": "docs/native-fee/build-validation.json"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/patchelf",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/strip",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/build-env/bin/patchelf",
+        "--remove-rpath",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/strip",
+        "--strip-unneeded",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-hW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version-info",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-lW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind",
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind",
+        "-help",
+        "-help-debug"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/strip",
+        "--strip-unneeded",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-hW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version-info",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-lW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli",
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli",
+        "-help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/strip",
+        "--strip-unneeded",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-hW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version-info",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-lW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util",
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util",
+        "-help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/strip",
+        "--strip-unneeded",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-hW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version-info",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-lW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind",
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind",
+        "-help",
+        "-help-debug"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/strip",
+        "--strip-unneeded",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-dW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-hW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "--version-info",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/readelf",
+        "-lW",
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli",
+        "-version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli",
+        "-help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-util",
+        "-regtest",
+        "getchainparams"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli",
+        "-regtest",
+        "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-fee-xpgy2x78",
+        "-rpcconnect=127.0.0.1",
+        "-rpcport=51335",
+        "-rpcclienttimeout=15",
+        "-rpcwait",
+        "-rpcwaittimeout=15",
+        "getblockchaininfo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli",
+        "-regtest",
+        "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-fee-xpgy2x78",
+        "-rpcconnect=127.0.0.1",
+        "-rpcport=51335",
+        "-rpcclienttimeout=15",
+        "getnetworkinfo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoin-cli",
+        "-regtest",
+        "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-fee-xpgy2x78",
+        "-rpcconnect=127.0.0.1",
+        "-rpcport=51335",
+        "-rpcclienttimeout=15",
+        "stop"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli",
+        "-regtest",
+        "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-baseline-8jjl7if7",
+        "-rpcconnect=127.0.0.1",
+        "-rpcport=35927",
+        "-rpcclienttimeout=15",
+        "-rpcwait",
+        "-rpcwaittimeout=15",
+        "getblockchaininfo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli",
+        "-regtest",
+        "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-baseline-8jjl7if7",
+        "-rpcconnect=127.0.0.1",
+        "-rpcport=35927",
+        "-rpcclienttimeout=15",
+        "getnetworkinfo"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoin-cli",
+        "-regtest",
+        "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-baseline-8jjl7if7",
+        "-rpcconnect=127.0.0.1",
+        "-rpcport=35927",
+        "-rpcclienttimeout=15",
+        "stop"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "copy_checks": {
+    "all_passed": true,
+    "isolated_startups": [
+      {
+        "binary": "fee/bin/bitcoind",
+        "blocks": 0,
+        "chain": "regtest",
+        "connections": 0,
+        "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+        "graceful_stop_exit_code": 0,
+        "networkactive": false,
+        "owned_node_stopped": true,
+        "split_context_enabled": true,
+        "startup_argv": [
+          "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/fee/bin/bitcoind",
+          "-regtest",
+          "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-fee-xpgy2x78",
+          "-server=1",
+          "-listen=0",
+          "-connect=0",
+          "-dnsseed=0",
+          "-fixedseeds=0",
+          "-discover=0",
+          "-listenonion=0",
+          "-natpmp=0",
+          "-networkactive=0",
+          "-disablewallet=1",
+          "-rpcbind=127.0.0.1",
+          "-rpcallowip=127.0.0.1",
+          "-rpcport=51335",
+          "-printtoconsole=0",
+          "-labsplitheight=1",
+          "-labsplitanchor=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+          "-labsplitchainid=1111111111111111111111111111111111111111111111111111111111111111"
+        ],
+        "success": true,
+        "temporary_datadir_removed": true,
+        "wallets_disabled": true
+      },
+      {
+        "binary": "baseline/bin/bitcoind",
+        "blocks": 0,
+        "chain": "regtest",
+        "connections": 0,
+        "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+        "graceful_stop_exit_code": 0,
+        "networkactive": false,
+        "owned_node_stopped": true,
+        "split_context_enabled": false,
+        "startup_argv": [
+          "/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/naza-fee-wallet-linux-x86_64/baseline/bin/bitcoind",
+          "-regtest",
+          "-datadir=/workspace/scratch/3f81bcc178de/fee-binary-checkpoint/checkpoint-smoke-baseline-8jjl7if7",
+          "-server=1",
+          "-listen=0",
+          "-connect=0",
+          "-dnsseed=0",
+          "-fixedseeds=0",
+          "-discover=0",
+          "-listenonion=0",
+          "-natpmp=0",
+          "-networkactive=0",
+          "-disablewallet=1",
+          "-rpcbind=127.0.0.1",
+          "-rpcallowip=127.0.0.1",
+          "-rpcport=35927",
+          "-printtoconsole=0"
+        ],
+        "success": true,
+        "temporary_datadir_removed": true,
+        "wallets_disabled": true
+      }
+    ],
+    "regtest_parameters": {
+      "addresses": {
+        "bech32_hrp": "bcrt"
+      },
+      "chain": "regtest",
+      "genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "net": {
+        "default_port": 28444,
+        "dns_seeds": [
+          "dummySeed.invalid."
+        ],
+        "magic": "b7c31de4"
+      },
+      "pow": {
+        "limit": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "subsidy_halving_interval": 150,
+      "test_chain": true
+    }
+  },
+  "limitations": [
+    "Locally built unsigned private-regtest research checkpoint; no public chain launch or real-fund exercise.",
+    "The fee-workflow binaries were freshly compiled; baseline binaries were recovered byte-for-byte from the prior saved checkpoint and were not rebuilt in this turn.",
+    "Full reported native tests ran on the original fresh fee-workflow build executables. Packaged copies were stripped and any fee-workflow build RPATH/RUNPATH was removed; only loader, version, help/options, chain-parameter, and isolated startup/shutdown checks were run on copies.",
+    "These are dynamically linked Linux x86_64 binaries tested only on the recorded Debian 13/glibc 2.41 host. Runtime libraries are not bundled; no portability across all Linux distributions, older glibc/libstdc++, musl systems, or other architectures is claimed.",
+    "Source, annotated tag object, patch, lock, and artifact hashes are pinned. No independent GPG tag verification, code signature, reproducible-build proof, release audit, or signed-release status is claimed.",
+    "The binary defaults remain upstream defaults: always explicitly select -regtest and an owned data directory for this lab. Private fork operation additionally requires the independently trusted H/F/C activation context.",
+    "Private lpsb version 0/2 containers require these fork-aware tools. Unchanged Bitcoin PSBT wallets and hardware wallets are not claimed compatible.",
+    "NAZA advisory signatures do not authorize spending, alter consensus, or replace owner ECDSA/Schnorr transaction signatures. The demonstrated NAZA payload was simulated; the original model was not executed."
+  ],
+  "packaging_environment": {
+    "LD_LIBRARY_PATH_and_LD_PRELOAD_removed_for_checks": true,
+    "machine": "x86_64",
+    "os_release": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "packaging_harness_note": "Reuses the prior checked local packaging workflow; regtest parameters are compared to the pinned dummySeed.invalid., private magic and port. Only distribution copies are transformed.",
+  "packaging_tools": {
+    "ldd": "ldd (Debian GLIBC 2.41-12+deb13u5) 2.41",
+    "patchelf": {
+      "bytes": 482846,
+      "distribution_version": "0.17.2.4",
+      "executable_version": "patchelf 0.17.2",
+      "filename": "patchelf-0.17.2.4-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl",
+      "installed_executable_sha256": "f2a22996ad184a5329cdc98a2bf7df5badda683894ab9a64c969ac951a05d772",
+      "metadata_source": "https://pypi.org/pypi/patchelf/0.17.2.4/json",
+      "name": "patchelf",
+      "schema": "bitcoin-innovation-lab/packaging-tool-provenance/v1",
+      "sha256": "d9b35ebfada70c02679ad036407d9724ffe1255122ba4ac5e4be5868618a5689",
+      "verified_against_official_release_metadata": true
+    },
+    "readelf": "GNU readelf (GNU Binutils for Debian) 2.44",
+    "strip": "GNU strip (GNU Binutils for Debian) 2.44"
+  },
+  "recorded_at_utc": "2026-12-09T10:12:39.684842+00:00",
+  "schema": "bitcoin-innovation-lab/fee-packaging-validation/v1",
+  "secrets_wallets_caches_excluded": true,
+  "sha256sums_payload_count": 17,
+  "source": {
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "release": "32.1",
+    "repository": "https://github.com/bitcoin/bitcoin.git",
+    "tag": "v32.1",
+    "tag_object": "94f59fa45ea443882655625f4a647608274453e2"
+  },
+  "source_inputs": [
+    {
+      "bytes": 2929,
+      "path": "provenance/upstream.lock.json",
+      "sha256": "fb2d0fbc0df0ebeefc6ab121686ad46220c8501eb92efbd223161927ec049bd6",
+      "source_path": "upstream.lock.json"
+    },
+    {
+      "bytes": 9181,
+      "path": "provenance/split.lock.json",
+      "sha256": "21c42a96aa1bcb60a323f21e646ced7619b0ae5ebfbd90679678739da20f8f90",
+      "source_path": "split.lock.json"
+    },
+    {
+      "bytes": 13982,
+      "path": "provenance/psbt.lock.json",
+      "sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5",
+      "source_path": "psbt.lock.json"
+    },
+    {
+      "bytes": 18346,
+      "path": "provenance/fee.lock.json",
+      "sha256": "529004096313141fa9a9bee505c26e5dcfef545472e268a81a8cd97ffc6ace1f",
+      "source_path": "fee.lock.json"
+    },
+    {
+      "bytes": 2620,
+      "path": "patches/0001-private-regtest-transport.patch",
+      "sha256": "a0228095ff965778ce276d789e51c8423c68235fbe7539fc2674ffdda8802216",
+      "source_path": "patches/0001-private-regtest-transport.patch"
+    },
+    {
+      "bytes": 60769,
+      "path": "patches/0002-history-split-lab.patch",
+      "sha256": "9c3e3452dfcdcdb130e193ad6b9674cbcfe546227154d8ce54f1ad66b2eccb50",
+      "source_path": "patches/0002-history-split-lab.patch"
+    },
+    {
+      "bytes": 62996,
+      "path": "patches/0003-fork-aware-psbt.patch",
+      "sha256": "1afe70623987e15204d0290687a7e0f83a0e591a1e8705e9e55031ad4201c870",
+      "source_path": "patches/0003-fork-aware-psbt.patch"
+    },
+    {
+      "bytes": 42341,
+      "path": "patches/0004-private-psbt-fee-replacement.patch",
+      "sha256": "49a677350d09055ec6c610d3422163514e09fc91c2922e62aead54470c96fa0e",
+      "source_path": "patches/0004-private-psbt-fee-replacement.patch"
+    },
+    {
+      "bytes": 18942,
+      "path": "provenance/build-validation.json",
+      "sha256": "8a1eace022929bbb760da4407ea63e364bf5463893dc1e0d1f3bd71eea0f448d",
+      "source_path": "docs/native-fee/build-validation.json"
+    }
+  ],
+  "status": "passed",
+  "test_provenance": {
+    "complete_upstream_test_suite_run": false,
+    "full_tests_ran_on_original_fee_binaries": true,
+    "full_tests_rerun_on_packaged_copies": false,
+    "functional_scenarios": [
+      {
+        "name": "feature_labsplit_fee.py",
+        "success": true
+      },
+      {
+        "name": "wallet_bumpfee.py",
+        "success": true
+      },
+      {
+        "name": "feature_labsplit_psbt.py",
+        "success": true
+      }
+    ],
+    "independently_reviewed_private_vectors": 16,
+    "selected_native_suites": 11
+  }
+}

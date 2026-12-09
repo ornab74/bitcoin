@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 19.2,
+  "tests": 227,
+  "test_seconds": 19.04,
+  "passed": true,
+  "log": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/python-tests.log",
+  "source_lock_sha256": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103"
+}

@@ -1,0 +1,1224 @@
+diff --git a/src/chainparams.cpp b/src/chainparams.cpp
+index bab4384..68c7613 100644
+--- a/src/chainparams.cpp
++++ b/src/chainparams.cpp
+@@ -117,6 +117,23 @@ void ReadSigNetArgs(const ArgsManager& args, CChainParams::SigNetOptions& option
+ 
+ void ReadRegTestArgs(const ArgsManager& args, CChainParams::RegTestOptions& options)
+ {
++    const bool height_set = args.IsArgSet("-labsplitheight");
++    const bool anchor_set = args.IsArgSet("-labsplitanchor");
++    const bool domain_set = args.IsArgSet("-labsplitchainid");
++    if (height_set || anchor_set || domain_set) {
++        if (!(height_set && anchor_set && domain_set)) throw std::runtime_error("Lab split requires height, anchor, and chain ID together");
++        for (const auto* arg : {"-labsplitheight", "-labsplitanchor", "-labsplitchainid"}) {
++            if (args.GetArgs(arg).size() != 1) throw std::runtime_error("Lab split parameters must occur exactly once");
++        }
++        const auto height = ToIntegral<int32_t>(args.GetArg("-labsplitheight", ""));
++        const auto anchor = args.GetArg("-labsplitanchor", "");
++        const auto domain = args.GetArg("-labsplitchainid", "");
++        if (!height || *height < 1 || *height >= std::numeric_limits<int>::max()) throw std::runtime_error("Invalid lab split height");
++        if (anchor.size() != 64 || !IsHex(anchor) || domain.size() != 64 || !IsHex(domain)) throw std::runtime_error("Lab split hashes must be exactly 64 hex characters");
++        Consensus::LabSplitParams split{*height, uint256::FromHex(anchor).value(), uint256::FromHex(domain).value()};
++        if (split.anchor.IsNull() || split.chain_id.IsNull()) throw std::runtime_error("Lab split hashes must be nonzero");
++        options.lab_split = split;
++    }
+     if (auto value = args.GetBoolArg("-fastprune")) options.fastprune = *value;
+     if (HasTestOption(args, "bip94")) options.enforce_bip94 = true;
+ 
+diff --git a/src/consensus/labsplit.h b/src/consensus/labsplit.h
+new file mode 100644
+index 0000000..5c123e0
+--- /dev/null
++++ b/src/consensus/labsplit.h
+@@ -0,0 +1,30 @@
++// Copyright (c) 2026 The Bitcoin Innovation Lab contributors
++// Distributed under the MIT software license, see the accompanying COPYING.
++#ifndef BITCOIN_CONSENSUS_LABSPLIT_H
++#define BITCOIN_CONSENSUS_LABSPLIT_H
++
++#include <chain.h>
++#include <consensus/params.h>
++#include <primitives/transaction.h>
++
++inline bool LabSplitActive(const Consensus::Params& params, int height)
++{
++    return params.lab_split && height >= params.lab_split->height;
++}
++
++inline bool LabSplitDomainValid(const CTransaction& tx, const Consensus::Params& params, int height)
++{
++    if (!LabSplitActive(params, height)) return tx.split_domain.IsNull();
++    return tx.split_domain == params.lab_split->chain_id;
++}
++
++inline bool LabSplitAncestorValid(const Consensus::Params& params, const CBlockIndex* prev)
++{
++    const int height = prev ? prev->nHeight + 1 : 0;
++    if (!LabSplitActive(params, height)) return true;
++    if (!prev) return false;
++    const CBlockIndex* anchor = prev->GetAncestor(params.lab_split->height - 1);
++    return anchor && anchor->GetBlockHash() == params.lab_split->anchor;
++}
++
++#endif // BITCOIN_CONSENSUS_LABSPLIT_H
+diff --git a/src/consensus/params.h b/src/consensus/params.h
+index 99096e0..65c28b3 100644
+--- a/src/consensus/params.h
++++ b/src/consensus/params.h
+@@ -14,6 +14,7 @@
+ #include <cstdint>
+ #include <limits>
+ #include <map>
++#include <optional>
+ #include <vector>
+ 
+ namespace Consensus {
+@@ -85,7 +86,14 @@ struct BIP9Deployment {
+ /**
+  * Parameters that influence chain consensus.
+  */
++struct LabSplitParams {
++    int height;
++    uint256 anchor;
++    uint256 chain_id;
++};
++
+ struct Params {
++    std::optional<LabSplitParams> lab_split;
+     uint256 hashGenesisBlock;
+     int nSubsidyHalvingInterval;
+     /**
+diff --git a/src/core_io.cpp b/src/core_io.cpp
+index cbaf241..2d4b856 100644
+--- a/src/core_io.cpp
++++ b/src/core_io.cpp
+@@ -188,11 +188,23 @@ static bool DecodeTx(CMutableTransaction& tx, const std::vector<unsigned char>&
+         return true;
+     }
+ 
++    // Support the domain-bearing base form when a caller explicitly excludes witnesses.
++    if (try_no_witness && !try_witness) {
++        SpanReader ssData{tx_data};
++        try {
++            ssData >> TX_NO_WITNESS(tx_extended);
++            if (ssData.empty() && !tx_extended.split_domain.IsNull()) {
++                tx = std::move(tx_extended);
++                return true;
++            }
++        } catch (const std::exception&) {}
++    }
++
+     // Try decoding with legacy serialization, and remember if the result successfully consumes the entire input.
+     if (try_no_witness) {
+         SpanReader ssData{tx_data};
+         try {
+-            ssData >> TX_NO_WITNESS(tx_legacy);
++            ssData >> TX_LEGACY_NO_WITNESS(tx_legacy);
+             if (ssData.empty()) ok_legacy = true;
+         } catch (const std::exception&) {
+             // Fall through.
+@@ -436,6 +448,7 @@ void TxToUniv(const CTransaction& tx, const uint256& block_hash, UniValue& entry
+     entry.pushKV("txid", tx.GetHash().GetHex());
+     entry.pushKV("hash", tx.GetWitnessHash().GetHex());
+     entry.pushKV("version", tx.version);
++    if (!tx.split_domain.IsNull()) entry.pushKV("split_domain", tx.split_domain.GetHex());
+     entry.pushKV("size", tx.ComputeTotalSize());
+     entry.pushKV("vsize", (GetTransactionWeight(tx) + WITNESS_SCALE_FACTOR - 1) / WITNESS_SCALE_FACTOR);
+     entry.pushKV("weight", GetTransactionWeight(tx));
+diff --git a/src/init.cpp b/src/init.cpp
+index f3b9ea1..9e335d1 100644
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -499,6 +499,9 @@ void SetupServerArgs(ArgsManager& argsman, bool can_listen_ipc)
+         "-choosedatadir", "-lang=<lang>", "-min", "-resetguisettings", "-splash", "-uiplatform"};
+ 
+     argsman.AddArg("-version", "Print version and exit", ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
++    argsman.AddArg("-labsplitheight=<n>", "Private regtest split activation height (requires anchor and chain ID)", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
++    argsman.AddArg("-labsplitanchor=<hex>", "Private regtest split block hash at height H-1", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
++    argsman.AddArg("-labsplitchainid=<hex>", "Private regtest split 32-byte nonzero domain", ArgsManager::ALLOW_ANY | ArgsManager::DEBUG_ONLY, OptionsCategory::DEBUG_TEST);
+ #if HAVE_SYSTEM
+     argsman.AddArg("-alertnotify=<cmd>", "Execute command when an alert is raised (%s in cmd is replaced by message)", ArgsManager::ALLOW_ANY, OptionsCategory::OPTIONS);
+ #endif
+@@ -1182,6 +1185,11 @@ bool AppInitParameterInteraction(const ArgsManager& args)
+         }
+     }
+ 
++    if (chainparams.GetChainType() != ChainType::REGTEST &&
++        (args.IsArgSet("-labsplitheight") || args.IsArgSet("-labsplitanchor") || args.IsArgSet("-labsplitchainid"))) {
++        return InitError(Untranslated("Lab split options are restricted to regtest"));
++    }
++
+     // Prevent setting deployment parameters on mainnet.
+     if (chainparams.GetChainType() == ChainType::MAIN) {
+         if (args.IsArgSet("-testactivationheight")) {
+@@ -1264,6 +1272,37 @@ bool AppInitSanityChecks(const kernel::Context& kernel)
+     return LockDirectories(true);
+ }
+ 
++static bool CheckLabSplitMarker()
++{
++    const auto& split = Params().GetConsensus().lab_split;
++    const fs::path marker = gArgs.GetDataDirNet() / "labsplit-context";
++    try {
++        if (fs::is_symlink(marker)) return InitError(Untranslated("Lab split context marker cannot be a symlink"));
++        const std::string expected = split ? strprintf("history-split-v1\n%d\n%s\n%s\n", split->height, split->anchor.GetHex(), split->chain_id.GetHex()) : "disabled\n";
++        if (fs::exists(marker)) {
++            if (fs::file_size(marker) > 512) return InitError(Untranslated("Invalid lab split context marker"));
++            std::ifstream file{marker.std_path(), std::ios::binary};
++            const std::string saved{std::istreambuf_iterator<char>{file}, std::istreambuf_iterator<char>{}};
++            if (!file || saved != expected) return InitError(Untranslated("Lab split context differs from the datadir marker"));
++        } else if (split) {
++            if (fs::exists(gArgs.GetDataDirNet() / "chainstate") || fs::exists(gArgs.GetDataDirNet() / "blocks" / "index")) {
++                return InitError(Untranslated("First lab split startup requires a fresh datadir; import historical blocks afterward"));
++            }
++            const fs::path pending = gArgs.GetDataDirNet() / "labsplit-context.new";
++            if (fs::exists(pending) || fs::is_symlink(pending)) return InitError(Untranslated("Inspect existing lab split context temporary file"));
++            std::ofstream file{pending.std_path(), std::ios::binary | std::ios::trunc};
++            file << expected;
++            file.flush();
++            if (!file) return InitError(Untranslated("Could not write lab split context marker"));
++            file.close();
++            fs::rename(pending, marker);
++        }
++    } catch (const std::exception& e) {
++        return InitError(Untranslated(strprintf("Lab split context marker failure: %s", e.what())));
++    }
++    return true;
++}
++
+ bool AppInitLockDirectories()
+ {
+     // After daemonization get the directory locks again and hold on to them until exit
+@@ -1273,7 +1312,7 @@ bool AppInitLockDirectories()
+         // Detailed error printed inside LockDirectory
+         return false;
+     }
+-    return true;
++    return CheckLabSplitMarker();
+ }
+ 
+ bool AppInitInterfaces(NodeContext& node)
+diff --git a/src/kernel/chainparams.cpp b/src/kernel/chainparams.cpp
+index 010ca9f..ae413d5 100644
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -589,6 +589,7 @@ class CRegTestParams : public CChainParams
+ public:
+     explicit CRegTestParams(const RegTestOptions& opts)
+     {
++        consensus.lab_split = opts.lab_split;
+         m_chain_type = ChainType::REGTEST;
+         consensus.signet_blocks = false;
+         consensus.signet_challenge.clear();
+@@ -617,7 +618,7 @@ public:
+         consensus.nMinimumChainWork = uint256{};
+         consensus.defaultAssumeValid = uint256{};
+ 
+-        // Private Innovation Lab transport identity; consensus remains regtest.
++        // Private Innovation Lab baseline and split modes share this transport identity.
+         pchMessageStart[0] = 0xb7;
+         pchMessageStart[1] = 0xc3;
+         pchMessageStart[2] = 0x1d;
+diff --git a/src/kernel/chainparams.h b/src/kernel/chainparams.h
+index 2c85b8e..fd27eef 100644
+--- a/src/kernel/chainparams.h
++++ b/src/kernel/chainparams.h
+@@ -155,6 +155,7 @@ public:
+      */
+     struct RegTestOptions {
+         DeploymentOptions dep_opts{};
++        std::optional<Consensus::LabSplitParams> lab_split;
+         bool fastprune{false};
+         bool enforce_bip94{false};
+     };
+diff --git a/src/node/miner.cpp b/src/node/miner.cpp
+index 358df02..c1b8904 100644
+--- a/src/node/miner.cpp
++++ b/src/node/miner.cpp
+@@ -11,6 +11,7 @@
+ #include <consensus/amount.h>
+ #include <consensus/consensus.h>
+ #include <consensus/merkle.h>
++#include <consensus/labsplit.h>
+ #include <consensus/params.h>
+ #include <consensus/tx_verify.h>
+ #include <consensus/validation.h>
+@@ -172,6 +173,9 @@ std::unique_ptr<CBlockTemplate> BlockAssembler::CreateNewBlock()
+ 
+     // Create coinbase transaction.
+     CMutableTransaction coinbaseTx;
++    if (LabSplitActive(chainparams.GetConsensus(), nHeight)) {
++        coinbaseTx.split_domain = chainparams.GetConsensus().lab_split->chain_id;
++    }
+ 
+     // Construct coinbase transaction struct in parallel
+     CoinbaseTx& coinbase_tx{pblocktemplate->m_coinbase_tx};
+diff --git a/src/primitives/transaction.cpp b/src/primitives/transaction.cpp
+index 894dfdc..8c5d0ea 100644
+--- a/src/primitives/transaction.cpp
++++ b/src/primitives/transaction.cpp
+@@ -64,7 +64,7 @@ std::string CTxOut::ToString() const
+ }
+ 
+ CMutableTransaction::CMutableTransaction() : version{CTransaction::CURRENT_VERSION}, nLockTime{0} {}
+-CMutableTransaction::CMutableTransaction(const CTransaction& tx) : vin(tx.vin), vout(tx.vout), version{tx.version}, nLockTime{tx.nLockTime} {}
++CMutableTransaction::CMutableTransaction(const CTransaction& tx) : vin(tx.vin), vout(tx.vout), version{tx.version}, nLockTime{tx.nLockTime}, split_domain{tx.split_domain} {}
+ 
+ Txid CMutableTransaction::GetHash() const
+ {
+@@ -92,8 +92,8 @@ Wtxid CTransaction::ComputeWitnessHash() const
+     return Wtxid::FromUint256((HashWriter{} << TX_WITH_WITNESS(*this)).GetHash());
+ }
+ 
+-CTransaction::CTransaction(const CMutableTransaction& tx) : vin(tx.vin), vout(tx.vout), version{tx.version}, nLockTime{tx.nLockTime}, m_has_witness{ComputeHasWitness()}, hash{ComputeHash()}, m_witness_hash{ComputeWitnessHash()} {}
+-CTransaction::CTransaction(CMutableTransaction&& tx) : vin(std::move(tx.vin)), vout(std::move(tx.vout)), version{tx.version}, nLockTime{tx.nLockTime}, m_has_witness{ComputeHasWitness()}, hash{ComputeHash()}, m_witness_hash{ComputeWitnessHash()} {}
++CTransaction::CTransaction(const CMutableTransaction& tx) : vin(tx.vin), vout(tx.vout), version{tx.version}, nLockTime{tx.nLockTime}, split_domain{tx.split_domain}, m_has_witness{ComputeHasWitness()}, hash{ComputeHash()}, m_witness_hash{ComputeWitnessHash()} {}
++CTransaction::CTransaction(CMutableTransaction&& tx) : vin(std::move(tx.vin)), vout(std::move(tx.vout)), version{tx.version}, nLockTime{tx.nLockTime}, split_domain{tx.split_domain}, m_has_witness{ComputeHasWitness()}, hash{ComputeHash()}, m_witness_hash{ComputeWitnessHash()} {}
+ 
+ CAmount CTransaction::GetValueOut() const
+ {
+diff --git a/src/primitives/transaction.h b/src/primitives/transaction.h
+index f1bd8fe..62e9e21 100644
+--- a/src/primitives/transaction.h
++++ b/src/primitives/transaction.h
+@@ -176,10 +176,13 @@ struct CMutableTransaction;
+ 
+ struct TransactionSerParams {
+     const bool allow_witness;
++    const bool allow_domain{true};
+     SER_PARAMS_OPFUNC
+ };
+ inline constexpr TransactionSerParams TX_WITH_WITNESS{.allow_witness = true};
+ inline constexpr TransactionSerParams TX_NO_WITNESS{.allow_witness = false};
++// Read incomplete legacy transactions without interpreting an empty vin as flags.
++inline constexpr TransactionSerParams TX_LEGACY_NO_WITNESS{.allow_witness = false, .allow_domain = false};
+ 
+ /**
+  * Basic transaction serialization format:
+@@ -204,12 +207,13 @@ void UnserializeTransaction(TxType& tx, Stream& s, const TransactionSerParams& p
+     const bool fAllowWitness = params.allow_witness;
+ 
+     s >> tx.version;
++    tx.split_domain.SetNull();
+     unsigned char flags = 0;
+     tx.vin.clear();
+     tx.vout.clear();
+     /* Try to read the vin. In case the dummy is there, this will be read as an empty vector. */
+     s >> tx.vin;
+-    if (tx.vin.size() == 0 && fAllowWitness) {
++    if (tx.vin.size() == 0 && (fAllowWitness || params.allow_domain)) {
+         /* We read a dummy or an empty vin. */
+         s >> flags;
+         if (flags != 0) {
+@@ -231,6 +235,11 @@ void UnserializeTransaction(TxType& tx, Stream& s, const TransactionSerParams& p
+             throw std::ios_base::failure("Superfluous witness record");
+         }
+     }
++    if ((flags & 2) && params.allow_domain) {
++        flags ^= 2;
++        s >> tx.split_domain;
++        if (tx.split_domain.IsNull()) throw std::ios_base::failure("Null lab split domain");
++    }
+     if (flags) {
+         /* Unknown flag in the serialization */
+         throw std::ios_base::failure("Unknown transaction optional data");
+@@ -245,6 +254,7 @@ void SerializeTransaction(const TxType& tx, Stream& s, const TransactionSerParam
+ 
+     s << tx.version;
+     unsigned char flags = 0;
++    if (!tx.split_domain.IsNull()) flags |= 2;
+     // Consistency check
+     if (fAllowWitness) {
+         /* Check whether witnesses need to be serialized. */
+@@ -265,6 +275,7 @@ void SerializeTransaction(const TxType& tx, Stream& s, const TransactionSerParam
+             s << tx.vin[i].scriptWitness.stack;
+         }
+     }
++    if (flags & 2) s << tx.split_domain;
+     s << tx.nLockTime;
+ }
+ 
+@@ -298,6 +309,7 @@ public:
+     const std::vector<CTxOut> vout;
+     const uint32_t version;
+     const uint32_t nLockTime;
++    const uint256 split_domain;
+ 
+ private:
+     /** Memory only. */
+@@ -353,6 +365,7 @@ public:
+     {
+         return nLockTime == other.nLockTime &&
+             version == other.version &&
++            split_domain == other.split_domain &&
+             vout == other.vout &&
+             std::ranges::equal(vin, other.vin, [&opts](const CTxIn& self, const CTxIn& other) {
+                 return self.prevout == other.prevout &&
+@@ -374,6 +387,7 @@ struct CMutableTransaction
+     std::vector<CTxOut> vout;
+     uint32_t version;
+     uint32_t nLockTime;
++    uint256 split_domain;
+ 
+     explicit CMutableTransaction();
+     explicit CMutableTransaction(const CTransaction& tx);
+diff --git a/src/psbt.cpp b/src/psbt.cpp
+index 51fb195..c590c5f 100644
+--- a/src/psbt.cpp
++++ b/src/psbt.cpp
+@@ -21,6 +21,7 @@ using common::PSBTError;
+ PartiallySignedTransaction::PartiallySignedTransaction(const CMutableTransaction& tx, uint32_t version) : m_version(version)
+ {
+     assert(m_version == 0 || m_version == 2);
++    if (!tx.split_domain.IsNull()) throw std::ios_base::failure("Lab split domain PSBT conversion is unsupported; use the raw transaction workflow");
+ 
+     tx_version = tx.version;
+     fallback_locktime = tx.nLockTime;
+diff --git a/src/psbt.h b/src/psbt.h
+index 467dffb..c1e48ee 100644
+--- a/src/psbt.h
++++ b/src/psbt.h
+@@ -1398,7 +1398,20 @@ public:
+                     ExpectedKeySize("Global Unsigned TX", key, 1);
+                     // Set the stream to serialize with non-witness since this should always be non-witness
+                     tx.emplace();
+-                    UnserializeFromVector(s, TX_NO_WITNESS(*tx));
++                    std::vector<unsigned char> raw_unsigned;
++                    s >> raw_unsigned;
++                    bool decoded = false;
++                    try {
++                        SpanReader domain_reader{raw_unsigned};
++                        domain_reader >> TX_NO_WITNESS(*tx);
++                        decoded = domain_reader.empty();
++                    } catch (const std::ios_base::failure&) {}
++                    if (decoded && !tx->split_domain.IsNull()) throw std::ios_base::failure("Lab split domain PSBT conversion is unsupported");
++                    if (!decoded) {
++                        SpanReader legacy_reader{raw_unsigned};
++                        legacy_reader >> TX_LEGACY_NO_WITNESS(*tx);
++                        if (!legacy_reader.empty()) throw std::ios_base::failure("Unexpected unsigned transaction trailing data");
++                    }
+                     // Make sure that all scriptSigs and scriptWitnesses are empty
+                     for (const CTxIn& txin : tx->vin) {
+                         if (!txin.scriptSig.empty() || !txin.scriptWitness.IsNull()) {
+diff --git a/src/rpc/mining.cpp b/src/rpc/mining.cpp
+index fac63f7..f62c991 100644
+--- a/src/rpc/mining.cpp
++++ b/src/rpc/mining.cpp
+@@ -739,6 +739,9 @@ static RPCMethod getblocktemplate()
+ {
+     NodeContext& node = EnsureAnyNodeContext(request.context);
+     ChainstateManager& chainman = EnsureChainman(node);
++    if (chainman.GetConsensus().lab_split) {
++        throw JSONRPCError(RPC_MISC_ERROR, "Lab split getblocktemplate is unsupported; use internal regtest generation");
++    }
+     Mining& miner = EnsureMining(node);
+ 
+     std::string strMode = "template";
+diff --git a/src/rpc/rawtransaction_util.cpp b/src/rpc/rawtransaction_util.cpp
+index aa1a8e2..bf10037 100644
+--- a/src/rpc/rawtransaction_util.cpp
++++ b/src/rpc/rawtransaction_util.cpp
+@@ -424,6 +424,7 @@ std::vector<RPCResult> TxDoc(const TxDocOptions& opts)
+         {RPCResult::Type::NUM, "vsize", "The virtual transaction size (differs from size for witness transactions)"},
+         {RPCResult::Type::NUM, "weight", "The transaction's weight (between vsize*4-3 and vsize*4)"},
+         {RPCResult::Type::NUM, "version", "The version"},
++        {RPCResult::Type::STR_HEX, "split_domain", /*optional=*/true, "Private history-split transaction domain"},
+         {RPCResult::Type::NUM_TIME, "locktime", "The lock time"},
+         {RPCResult::Type::ARR, "vin", "",
+         {
+diff --git a/src/script/interpreter.cpp b/src/script/interpreter.cpp
+index 98b16ec..4b0f2c3 100644
+--- a/src/script/interpreter.cpp
++++ b/src/script/interpreter.cpp
+@@ -1489,6 +1489,13 @@ static bool HandleMissingData(MissingDataBehavior mdb)
+     assert(!"Unknown MissingDataBehavior value");
+ }
+ 
++template<typename T>
++static uint256 LabSplitSignatureHash(const T& tx, SigVersion sigversion, const uint256& base_hash)
++{
++    if (tx.split_domain.IsNull()) return base_hash;
++    return (TaggedHash("BitcoinInnovationLab/HistorySplit/Sig/v1") << tx.split_domain << static_cast<uint8_t>(sigversion) << base_hash).GetSHA256();
++}
++
+ template<typename T>
+ bool SignatureHashSchnorr(uint256& hash_out, ScriptExecutionData& execdata, const T& tx_to, uint32_t in_pos, uint8_t hash_type, SigVersion sigversion, const PrecomputedTransactionData& cache, MissingDataBehavior mdb)
+ {
+@@ -1575,7 +1582,7 @@ bool SignatureHashSchnorr(uint256& hash_out, ScriptExecutionData& execdata, cons
+         ss << execdata.m_codeseparator_pos;
+     }
+ 
+-    hash_out = ss.GetSHA256();
++    hash_out = LabSplitSignatureHash(tx_to, sigversion, ss.GetSHA256());
+     return true;
+ }
+ 
+@@ -1616,7 +1623,7 @@ uint256 SignatureHash(const CScript& scriptCode, const T& txTo, unsigned int nIn
+         if ((nHashType & 0x1f) == SIGHASH_SINGLE) {
+             if (nIn >= txTo.vout.size()) {
+                 //  nOut out of range
+-                return uint256::ONE;
++                return LabSplitSignatureHash(txTo, sigversion, uint256::ONE);
+             }
+         }
+     }
+@@ -1627,7 +1634,7 @@ uint256 SignatureHash(const CScript& scriptCode, const T& txTo, unsigned int nIn
+     if (sighash_cache && sighash_cache->Load(nHashType, scriptCode, ss)) {
+         // Add sighash type and hash.
+         ss << nHashType;
+-        return ss.GetHash();
++        return LabSplitSignatureHash(txTo, sigversion, ss.GetHash());
+     }
+ 
+     if (sigversion == SigVersion::WITNESS_V0) {
+@@ -1683,7 +1690,7 @@ uint256 SignatureHash(const CScript& scriptCode, const T& txTo, unsigned int nIn
+ 
+     // Add sighash type and hash.
+     ss << nHashType;
+-    return ss.GetHash();
++    return LabSplitSignatureHash(txTo, sigversion, ss.GetHash());
+ }
+ 
+ template <class T>
+diff --git a/src/test/CMakeLists.txt b/src/test/CMakeLists.txt
+index 5d75d70..89cfd08 100644
+--- a/src/test/CMakeLists.txt
++++ b/src/test/CMakeLists.txt
+@@ -103,6 +103,7 @@ add_executable(test_bitcoin
+   serialize_tests.cpp
+   settings_tests.cpp
+   sighash_tests.cpp
++  labsplit_tests.cpp
+   sigopcount_tests.cpp
+   skiplist_tests.cpp
+   sock_tests.cpp
+diff --git a/src/test/labsplit_tests.cpp b/src/test/labsplit_tests.cpp
+new file mode 100644
+index 0000000..597182b
+--- /dev/null
++++ b/src/test/labsplit_tests.cpp
+@@ -0,0 +1,169 @@
++// Copyright (c) 2026 The Bitcoin Innovation Lab contributors
++// Distributed under the MIT software license, see the accompanying COPYING.
++#include <consensus/labsplit.h>
++#include <consensus/validation.h>
++#include <hash.h>
++#include <psbt.h>
++#include <script/interpreter.h>
++#include <script/script.h>
++#include <streams.h>
++#include <test/util/setup_common.h>
++#include <boost/test/unit_test.hpp>
++
++namespace {
++const uint256 DOMAIN{"72ac0cbf6254aa893347d27393edeb10af28b14fc4184ae874be032192ac7850"};
++CMutableTransaction ExampleTx()
++{
++    CMutableTransaction tx;
++    tx.vin.emplace_back(COutPoint{Txid::FromUint256(uint256::ONE), 0}, CScript{}, 0xfffffffe);
++    tx.vout.emplace_back(1000, CScript{} << OP_TRUE);
++    return tx;
++}
++uint256 ExpectedDomain(const uint256& base, SigVersion version)
++{
++    return (TaggedHash("BitcoinInnovationLab/HistorySplit/Sig/v1") << DOMAIN << static_cast<uint8_t>(version) << base).GetSHA256();
++}
++}
++
++BOOST_FIXTURE_TEST_SUITE(labsplit_tests, BasicTestingSetup)
++
++BOOST_AUTO_TEST_CASE(base_serialization_and_identity)
++{
++    CMutableTransaction plain = ExampleTx();
++    CMutableTransaction domain = plain;
++    domain.split_domain = DOMAIN;
++    for (const auto params : {TX_NO_WITNESS, TX_WITH_WITNESS}) {
++        DataStream stream;
++        stream << params(domain);
++        CMutableTransaction decoded;
++        stream >> params(decoded);
++        BOOST_CHECK(stream.empty());
++        BOOST_CHECK(decoded.split_domain == DOMAIN);
++        BOOST_CHECK(CTransaction(decoded).Equals(CTransaction(domain)));
++    }
++    const CTransaction immutable{domain};
++    BOOST_CHECK(immutable.GetHash() != CTransaction(plain).GetHash());
++    BOOST_CHECK(immutable.GetWitnessHash() != CTransaction(plain).GetWitnessHash());
++    BOOST_CHECK(CMutableTransaction(immutable).split_domain == DOMAIN);
++    BOOST_CHECK_EQUAL(GetTransactionWeight(immutable) - GetTransactionWeight(CTransaction(plain)), 34 * 4);
++    BOOST_CHECK(!immutable.Equals(CTransaction(plain)));
++}
++
++BOOST_AUTO_TEST_CASE(reject_null_and_unknown_envelopes)
++{
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    DataStream encoded;
++    encoded << TX_WITH_WITNESS(tx);
++    std::vector<std::byte> bytes(encoded.begin(), encoded.end());
++    std::fill(bytes.end() - 36, bytes.end() - 4, std::byte{0});
++    SpanReader null_reader{bytes};
++    CMutableTransaction decoded;
++    BOOST_CHECK_THROW(null_reader >> TX_WITH_WITNESS(decoded), std::ios_base::failure);
++    bytes[5] = std::byte{4};
++    SpanReader unknown_reader{bytes};
++    BOOST_CHECK_THROW(unknown_reader >> TX_WITH_WITNESS(decoded), std::ios_base::failure);
++}
++
++BOOST_AUTO_TEST_CASE(ecdsa_modes_cache_and_single_one)
++{
++    const CScript script{CScript{} << OP_TRUE};
++    const auto plain = ExampleTx();
++    auto domain = plain;
++    domain.split_domain = DOMAIN;
++    for (const auto version : {SigVersion::BASE, SigVersion::WITNESS_V0}) {
++        for (const int hash_type : std::array<int, 6>{SIGHASH_ALL, SIGHASH_NONE, SIGHASH_SINGLE,
++                                   SIGHASH_ALL | SIGHASH_ANYONECANPAY,
++                                   SIGHASH_NONE | SIGHASH_ANYONECANPAY,
++                                   SIGHASH_SINGLE | SIGHASH_ANYONECANPAY}) {
++            const auto base = SignatureHash(script, plain, 0, hash_type, 2000, version);
++            SigHashCache cache;
++            const auto fork = SignatureHash(script, domain, 0, hash_type, 2000, version, nullptr, &cache);
++            BOOST_CHECK(fork == ExpectedDomain(base, version));
++            BOOST_CHECK(fork != base);
++            BOOST_CHECK(SignatureHash(script, domain, 0, hash_type, 2000, version, nullptr, &cache) == fork);
++        }
++    }
++    auto no_output = plain;
++    no_output.vout.clear();
++    BOOST_CHECK(SignatureHash(script, no_output, 0, SIGHASH_SINGLE, 2000, SigVersion::BASE) == uint256::ONE);
++    no_output.split_domain = DOMAIN;
++    BOOST_CHECK_EQUAL(ExpectedDomain(uint256::ONE, SigVersion::BASE).GetHex(), "052f7b1edee575264327bb20e2b5dc97018665362006f36266c0d429762ac791");
++    BOOST_CHECK(SignatureHash(script, no_output, 0, SIGHASH_SINGLE, 2000, SigVersion::BASE) == ExpectedDomain(uint256::ONE, SigVersion::BASE));
++}
++
++BOOST_AUTO_TEST_CASE(schnorr_key_and_script_modes)
++{
++    const auto plain = ExampleTx();
++    auto domain = plain;
++    domain.split_domain = DOMAIN;
++    PrecomputedTransactionData base_cache, domain_cache;
++    base_cache.Init(plain, {CTxOut{2000, CScript{} << OP_TRUE}}, true);
++    domain_cache.Init(domain, {CTxOut{2000, CScript{} << OP_TRUE}}, true);
++    for (const auto version : {SigVersion::TAPROOT, SigVersion::TAPSCRIPT}) {
++        for (const uint8_t hash_type : {0, 1, 2, 3, 0x81, 0x82, 0x83}) {
++            ScriptExecutionData execution;
++            execution.m_annex_init = true;
++            execution.m_annex_present = false;
++            execution.m_tapleaf_hash_init = true;
++            execution.m_tapleaf_hash = uint256::ONE;
++            execution.m_codeseparator_pos_init = true;
++            execution.m_codeseparator_pos = 0xffffffff;
++            uint256 base, fork;
++            BOOST_REQUIRE(SignatureHashSchnorr(base, execution, plain, 0, hash_type, version, base_cache, MissingDataBehavior::FAIL));
++            BOOST_REQUIRE(SignatureHashSchnorr(fork, execution, domain, 0, hash_type, version, domain_cache, MissingDataBehavior::FAIL));
++            BOOST_CHECK(fork == ExpectedDomain(base, version));
++            BOOST_CHECK(fork != base);
++        }
++    }
++}
++
++BOOST_AUTO_TEST_CASE(activation_and_anchor)
++{
++    auto plain = ExampleTx();
++    auto domain = plain;
++    domain.split_domain = DOMAIN;
++    Consensus::Params params{};
++    params.lab_split = Consensus::LabSplitParams{2, uint256::ONE, DOMAIN};
++    BOOST_CHECK(LabSplitDomainValid(CTransaction(plain), params, 1));
++    BOOST_CHECK(!LabSplitDomainValid(CTransaction(domain), params, 1));
++    BOOST_CHECK(!LabSplitDomainValid(CTransaction(plain), params, 2));
++    BOOST_CHECK(LabSplitDomainValid(CTransaction(domain), params, 2));
++    uint256 hash = uint256::ONE;
++    CBlockIndex anchor;
++    anchor.nHeight = 1;
++    anchor.phashBlock = &hash;
++    BOOST_CHECK(LabSplitAncestorValid(params, &anchor));
++    hash = DOMAIN;
++    BOOST_CHECK(!LabSplitAncestorValid(params, &anchor));
++    anchor.nHeight = 0;
++    BOOST_CHECK(LabSplitAncestorValid(params, &anchor));
++}
++
++BOOST_AUTO_TEST_CASE(reject_domain_psbt_conversion)
++{
++    auto tx = ExampleTx();
++    tx.split_domain = DOMAIN;
++    BOOST_CHECK_THROW(PartiallySignedTransaction(tx, 0), std::ios_base::failure);
++    BOOST_CHECK_THROW(PartiallySignedTransaction(tx, 2), std::ios_base::failure);
++}
++
++BOOST_AUTO_TEST_CASE(legacy_empty_input_psbt_roundtrip)
++{
++    for (const uint32_t version : {0, 2}) {
++        CMutableTransaction tx;
++        tx.vout.emplace_back(1000, CScript{} << OP_TRUE);
++        tx.vout.emplace_back(2000, CScript{} << OP_TRUE);
++        PartiallySignedTransaction original(tx, version);
++        DataStream stream;
++        stream << original;
++        PartiallySignedTransaction decoded(deserialize, stream);
++        BOOST_CHECK(stream.empty());
++        const auto restored = decoded.GetUnsignedTx();
++        BOOST_REQUIRE(restored.has_value());
++        BOOST_CHECK(CTransaction(*restored).Equals(CTransaction(tx)));
++        BOOST_CHECK(restored->split_domain.IsNull());
++    }
++}
++
++BOOST_AUTO_TEST_SUITE_END()
+diff --git a/src/validation.cpp b/src/validation.cpp
+index c85a3af..c0213e0 100644
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -14,6 +14,7 @@
+ #include <consensus/amount.h>
+ #include <consensus/consensus.h>
+ #include <consensus/merkle.h>
++#include <consensus/labsplit.h>
+ #include <consensus/tx_check.h>
+ #include <consensus/tx_verify.h>
+ #include <consensus/validation.h>
+@@ -353,6 +354,9 @@ void Chainstate::MaybeUpdateMempoolForReorg(
+         AssertLockHeld(::cs_main);
+         const CTransaction& tx = it->GetTx();
+ 
++        if (!LabSplitDomainValid(tx, m_chainman.GetConsensus(), m_chain.Height() + 1) ||
++            !LabSplitAncestorValid(m_chainman.GetConsensus(), m_chain.Tip())) return true;
++
+         // The transaction must be final.
+         if (!CheckFinalTxAtTip(*Assert(m_chain.Tip()), tx)) return true;
+ 
+@@ -796,6 +800,14 @@ bool MemPoolAccept::PreChecks(ATMPArgs& args, Workspace& ws)
+         return false; // state filled in by CheckTransaction
+     }
+ 
++    const auto& split_params = m_active_chainstate.m_chainman.GetConsensus();
++    if (!LabSplitDomainValid(tx, split_params, m_active_chainstate.m_chain.Height() + 1)) {
++        return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-labsplit-domain");
++    }
++    if (!LabSplitAncestorValid(split_params, m_active_chainstate.m_chain.Tip())) {
++        return state.Invalid(TxValidationResult::TX_CONSENSUS, "bad-labsplit-anchor");
++    }
++
+     // Coinbase is only valid in a block, not as a loose transaction
+     if (tx.IsCoinBase())
+         return state.Invalid(TxValidationResult::TX_CONSENSUS, "coinbase");
+@@ -2327,6 +2339,16 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state,
+         return false;
+     }
+ 
++    // Re-enforce split rules during connection, including -reindex-chainstate.
++    if (!LabSplitAncestorValid(params.GetConsensus(), pindex->pprev)) {
++        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-anchor");
++    }
++    for (const auto& tx : block.vtx) {
++        if (!LabSplitDomainValid(*tx, params.GetConsensus(), pindex->nHeight)) {
++            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-domain");
++        }
++    }
++
+     // verify that the view's current state corresponds to the previous block
+     uint256 hashPrevBlock = pindex->pprev == nullptr ? uint256() : pindex->pprev->GetBlockHash();
+     assert(hashPrevBlock == view.GetBestBlock());
+@@ -3084,6 +3106,13 @@ bool Chainstate::ConnectTip(
+     }
+     // Update m_chain & related variables.
+     m_chain.SetTip(*pindexNew);
++    if (m_mempool && m_chainman.GetConsensus().lab_split) {
++        // Activation can change next-block eligibility even without a reorg.
++        m_mempool->removeForReorg(m_chain, [&](CTxMemPool::txiter it) {
++            return !LabSplitDomainValid(it->GetTx(), m_chainman.GetConsensus(), m_chain.Height() + 1) ||
++                   !LabSplitAncestorValid(m_chainman.GetConsensus(), m_chain.Tip());
++        });
++    }
+     m_chainman.UpdateIBDStatus();
+     // Not fired while IBD is active. removeForBlock() above still runs.
+     if (m_mempool && m_chainman.m_options.signals && !m_chainman.IsInitialBlockDownload()) {
+@@ -4087,6 +4116,9 @@ arith_uint256 CalculateClaimedHeadersWork(std::span<const CBlockHeader> headers)
+  */
+ static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidationState& state, const ChainstateManager& chainman, const CBlockIndex* pindexPrev) EXCLUSIVE_LOCKS_REQUIRED(::cs_main)
+ {
++    if (!LabSplitAncestorValid(chainman.GetConsensus(), pindexPrev)) {
++        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-anchor");
++    }
+     AssertLockHeld(::cs_main);
+     assert(pindexPrev != nullptr);
+     const int nHeight = pindexPrev->nHeight + 1;
+@@ -4137,6 +4169,14 @@ static bool ContextualCheckBlockHeader(const CBlockHeader& block, BlockValidatio
+ static bool ContextualCheckBlock(const CBlock& block, BlockValidationState& state, const ChainstateManager& chainman, const CBlockIndex* pindexPrev)
+ {
+     const int nHeight = pindexPrev == nullptr ? 0 : pindexPrev->nHeight + 1;
++    if (!LabSplitAncestorValid(chainman.GetConsensus(), pindexPrev)) {
++        return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-anchor");
++    }
++    for (const auto& tx : block.vtx) {
++        if (!LabSplitDomainValid(*tx, chainman.GetConsensus(), nHeight)) {
++            return state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-labsplit-domain");
++        }
++    }
+ 
+     // Enforce BIP113 (Median Time Past).
+     bool enforce_locktime_median_time_past{false};
+diff --git a/src/wallet/coincontrol.h b/src/wallet/coincontrol.h
+index 0ed51f1..6d23bb5 100644
+--- a/src/wallet/coincontrol.h
++++ b/src/wallet/coincontrol.h
+@@ -113,6 +113,7 @@ public:
+     FlatSigningProvider m_external_provider;
+     //! Version
+     uint32_t m_version = DEFAULT_WALLET_TX_VERSION;
++    uint256 m_split_domain;
+     //! Locktime
+     std::optional<uint32_t> m_locktime;
+     //! Caps weight of resulting tx
+diff --git a/src/wallet/spend.cpp b/src/wallet/spend.cpp
+index cf5be44..a729034 100644
+--- a/src/wallet/spend.cpp
++++ b/src/wallet/spend.cpp
+@@ -152,8 +152,10 @@ TxSize CalculateMaximumSignedTxSize(const CTransaction &tx, const CWallet *walle
+         if (desc) return IsSegwit(*desc);
+         return false;
+     });
+-    // Segwit marker and flag
+-    if (is_segwit) weight += 2;
++    // A split domain and its marker/flags are base bytes, including for witness transactions.
++    if (!tx.split_domain.IsNull()) weight += 34 * WITNESS_SCALE_FACTOR;
++    // An ordinary witness transaction discounts its marker and flag.
++    if (is_segwit && tx.split_domain.IsNull()) weight += 2;
+ 
+     // Add the size of the transaction outputs.
+     for (const auto& txo : tx.vout) weight += GetSerializeSize(txo) * WITNESS_SCALE_FACTOR;
+@@ -1070,6 +1072,7 @@ static util::Result<CreatedTransactionResult> CreateTransactionInternal(
+     CMutableTransaction txNew; // The resulting transaction that we make
+ 
+     txNew.version = coin_control.m_version;
++    txNew.split_domain = coin_control.m_split_domain;
+ 
+     CoinSelectionParams coin_selection_params{rng_fast}; // Parameters for coin selection, init with dummy
+     coin_selection_params.m_avoid_partial_spends = coin_control.m_avoid_partial_spends;
+@@ -1084,6 +1087,7 @@ static util::Result<CreatedTransactionResult> CreateTransactionInternal(
+     coin_selection_params.m_long_term_feerate = wallet.m_consolidate_feerate;
+     // Static vsize overhead + outputs vsize. 4 nVersion, 4 nLocktime, 1 input count, 1 witness overhead (dummy, flag, stack size)
+     coin_selection_params.tx_noinputs_size = 10 + GetSizeOfCompactSize(vecSend.size()); // bytes for output count
++    if (!txNew.split_domain.IsNull()) coin_selection_params.tx_noinputs_size += 34;
+ 
+     CAmount recipients_sum = 0;
+     const OutputType change_type = wallet.TransactionChangeType(coin_control.m_change_type ? *coin_control.m_change_type : wallet.m_default_change_type, vecSend);
+@@ -1504,6 +1508,7 @@ util::Result<CreatedTransactionResult> FundTransaction(CWallet& wallet, const CM
+ 
+     // Set the user desired version
+     coinControl.m_version = tx.version;
++    coinControl.m_split_domain = tx.split_domain;
+ 
+     // Acquire the locks to prevent races to the new locked unspents between the
+     // CreateTransaction call and LockCoin calls (when lockUnspents is true).
+diff --git a/test/functional/feature_labsplit.py b/test/functional/feature_labsplit.py
+new file mode 100644
+index 0000000..38f488a
+--- /dev/null
++++ b/test/functional/feature_labsplit.py
+@@ -0,0 +1,266 @@
++#!/usr/bin/env python3
++# Copyright (c) 2026 The Bitcoin Innovation Lab contributors
++# Distributed under the MIT software license, see the accompanying COPYING.
++"""Exercise a history-preserving split using three owned loopback-only nodes.
++
++Node zero MUST be the original baseline daemon, supplied explicitly. Public
++networks, user wallets and production keys are outside this functional test.
++"""
++import json
++import sys
++import hashlib
++import subprocess
++from pathlib import Path
++
++from test_framework.address import address_to_scriptpubkey
++from test_framework.authproxy import JSONRPCException
++from test_framework.messages import CTransaction, CTxOut, COIN, tx_from_hex
++from test_framework.script import CScript, OP_RETURN
++from test_framework.test_framework import BitcoinTestFramework
++from test_framework.test_node import ErrorMatch
++from test_framework.util import assert_equal, assert_raises_rpc_error
++from test_framework.wallet import MiniWallet, MiniWalletMode
++
++
++HEIGHT = 104
++
++
++class LabSplitTest(BitcoinTestFramework):
++    def set_test_params(self):
++        self.num_nodes = 3
++        self.setup_clean_chain = True
++        self.common = ["-connect=0", "-dnsseed=0", "-discover=0", "-assumevalid=0", "-fallbackfee=0.0002"]
++        self.extra_args = [self.common[:] for _ in range(3)]
++        self.results = {"schema": 1, "scope": "actual isolated regtest history split", "checks": {}, "success": False}
++
++    def add_options(self, parser):
++        parser.add_argument("--baseline-bitcoind", required=True)
++        parser.add_argument("--report", required=True)
++        parser.add_argument("--project-root", required=True)
++        parser.add_argument("--naza-python")
++
++    def skip_test_if_missing_module(self):
++        self.skip_if_no_wallet()
++
++    def record(self, name, value=True):
++        self.results["checks"][name] = value
++        Path(self.options.report).write_text(json.dumps(self.results, indent=2) + "\n")
++
++    def setup_network(self):
++        self.add_nodes(self.num_nodes, self.extra_args)
++        self.nodes[0].args[0] = str(Path(self.options.baseline_bitcoind).resolve())
++        self.start_node(0)
++        self.base_wallet = MiniWallet(self.nodes[0], mode=MiniWalletMode.RAW_P2PK)
++        self.generate(self.base_wallet, HEIGHT - 1, sync_fun=self.no_op)
++        self.anchor = self.nodes[0].getblockhash(HEIGHT - 1)
++        sys.path.insert(0, str(Path(self.options.project_root).resolve(strict=True)))
++        from split_manifest import make_manifest
++        manifest = make_manifest(HEIGHT, self.anchor, nonce="31" * 32)
++        self.domain = manifest["chain_id"]
++        self.results["manifest"] = manifest
++        self.naza_payload = None
++        if self.options.naza_python:
++            report_path = Path(self.options.report)
++            manifest_path = report_path.with_name(report_path.stem + "-manifest.json")
++            bundle_path = report_path.with_name(report_path.stem + "-naza")
++            manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
++            process = subprocess.run([self.options.naza_python,
++                                      str(Path(self.options.project_root) / "naza_attest.py"), "demo",
++                                      "--manifest", str(manifest_path), "--output-dir", str(bundle_path)],
++                                     check=True, capture_output=True, text=True, timeout=120)
++            crypto_report = json.loads((bundle_path / "report.json").read_text())
++            assert_equal(crypto_report["success"], True)
++            certificate_hash = hashlib.sha256((bundle_path / "certificate.json").read_bytes()).digest()
++            self.naza_payload = b"NZAR" + certificate_hash
++            self.results["naza"] = {"public_bundle": str(bundle_path), "certificate_sha256": certificate_hash.hex(),
++                                    "crypto_report": crypto_report, "source_provenance": "SIMULATED",
++                                    "physical_claim_verified": False}
++
++        self.split_args = self.common + [f"-labsplitheight={HEIGHT}", f"-labsplitanchor={self.anchor}", f"-labsplitchainid={self.domain}"]
++        self.wrong_args = self.common + [f"-labsplitheight={HEIGHT}", f"-labsplitanchor={'11' * 32}", f"-labsplitchainid={self.domain}"]
++        self.nodes[1].extra_args = self.split_args
++        self.nodes[2].extra_args = self.wrong_args
++        self.start_node(1)
++        self.start_node(2)
++        for height in range(1, HEIGHT - 1):
++            raw = self.nodes[0].getblock(self.nodes[0].getblockhash(height), 0)
++            assert_equal(self.nodes[1].submitblock(raw), None)
++            assert_equal(self.nodes[2].submitblock(raw), None)
++        self.results["activation"] = {"height": HEIGHT, "anchor": self.anchor, "chain_id": self.domain}
++        self.results["baseline_binary"] = str(Path(self.options.baseline_bitcoind).resolve())
++
++    def shutdown(self):
++        # This lab stops its owned nodes even if an assertion fails.
++        try:
++            self.stop_nodes()
++            self.results["cleanup"] = {"all_owned_nodes_stopped": all(not node.running for node in self.nodes)}
++        except Exception as exc:
++            self.results["success"] = False
++            self.results["cleanup"] = {"error": str(exc), "all_owned_nodes_stopped": False}
++            for node in self.nodes:
++                if node.process is not None and node.process.poll() is None:
++                    node.process.kill()
++                    node.process.wait(timeout=10)
++                    node.running = False
++        Path(self.options.report).write_text(json.dumps(self.results, indent=2) + "\n")
++        return super().shutdown()
++
++    def run_test(self):
++        base, split, wrong = self.nodes
++        self.log.info("Check inherited history and pre-activation mempool eligibility")
++        assert_equal(split.getblockcount(), HEIGHT - 2)
++        assert_equal(split.getbestblockhash(), base.getblockhash(HEIGHT - 2))
++        self.results["shared_prefix"] = {"height": HEIGHT - 2, "hash": split.getbestblockhash()}
++        first_coinbase = base.getblock(base.getblockhash(1), 2)["tx"][0]["txid"]
++        old_tx = self.base_wallet.create_self_transfer(utxo_to_spend=self.base_wallet.get_utxo(txid=first_coinbase, vout=0))["tx"]
++        old_hex = old_tx.serialize().hex()
++        outpoint = old_tx.vin[0].prevout
++        prior_coin = base.gettxout(f"{outpoint.hash:064x}", outpoint.n)
++        inherited_coin = split.gettxout(f"{outpoint.hash:064x}", outpoint.n)
++        assert_equal(prior_coin["value"], inherited_coin["value"])
++        assert_equal(prior_coin["scriptPubKey"], inherited_coin["scriptPubKey"])
++        self.results["inherited_utxo"] = {"txid": f"{outpoint.hash:064x}", "vout": outpoint.n, "value_btc": str(inherited_coin["value"]), "script": inherited_coin["scriptPubKey"]["hex"]}
++        assert_equal(split.testmempoolaccept([old_hex])[0]["allowed"], True)
++        injected = CTransaction(old_tx)
++        injected.split_domain = int(self.domain, 16)
++        assert_equal(split.testmempoolaccept([injected.serialize().hex()])[0]["reject-reason"], "bad-labsplit-domain")
++        split.sendrawtransaction(old_hex)
++        self.record("historical_prefix_and_inherited_utxo")
++        self.record("preactivation_tagged_transaction_rejected")
++
++        anchor_raw = base.getblock(self.anchor, 0)
++        assert_equal(split.submitblock(anchor_raw), None)
++        assert_equal(wrong.submitblock(anchor_raw), None)
++        assert_equal(split.getblockcount(), HEIGHT - 1)
++        assert_equal(split.getrawmempool(), [])
++        assert_equal(split.testmempoolaccept([old_hex])[0]["reject-reason"], "bad-labsplit-domain")
++        injection_result = split.testmempoolaccept([injected.serialize().hex()])[0]
++        assert_equal(injection_result["allowed"], False)
++        assert "script" in injection_result["reject-reason"], injection_result
++        self.record("activation_clears_old_mempool")
++        self.record("postactivation_untagged_rejected")
++        self.record("bitcoin_signature_domain_injection_rejected")
++        assert_raises_rpc_error(-1, "getblocktemplate is unsupported", split.getblocktemplate, {"rules": ["segwit"]})
++        self.record("external_template_refused")
++
++        split.createwallet("split_raw")
++        wallet = split.get_wallet_rpc("split_raw")
++        destinations = [wallet.getnewaddress("", "bech32"), wallet.getnewaddress("", "bech32m")]
++        fork_tx = CTransaction(old_tx)
++        fork_tx.split_domain = int(self.domain, 16)
++        original_value = fork_tx.vout[0].nValue
++        fork_tx.vout = [CTxOut(10 * COIN, address_to_scriptpubkey(destinations[0])), CTxOut(original_value - 10 * COIN, address_to_scriptpubkey(destinations[1]))]
++        if self.naza_payload is not None:
++            fork_tx.vout.append(CTxOut(0, CScript([OP_RETURN, self.naza_payload])))
++        self.base_wallet.sign_tx(fork_tx, fixed_length=False)
++        fork_hex = fork_tx.serialize().hex()
++        assert_equal(split.testmempoolaccept([fork_hex])[0]["allowed"], True)
++        assert_raises_rpc_error(-22, "TX decode failed", base.decoderawtransaction, fork_hex)
++        self.record("original_bitcoin_parser_rejects_fork_envelope")
++        stripped = CTransaction(fork_tx)
++        stripped.split_domain = 0
++        strip_result = base.testmempoolaccept([stripped.serialize().hex()])[0]
++        assert_equal(strip_result["allowed"], False)
++        assert "script" in strip_result["reject-reason"], strip_result
++        self.record("fork_signature_stripping_rejected")
++        fork_txid = split.sendrawtransaction(fork_hex)
++        fork_hash = self.generatetodescriptor(split, 1, self.base_wallet.get_descriptor(), sync_fun=self.no_op)[0]
++        decoded_coinbase = split.getblock(fork_hash, 2)["tx"][0]
++        assert_equal(decoded_coinbase["split_domain"], self.domain)
++        assert_equal(split.getrawtransaction(fork_txid, True, fork_hash)["confirmations"], 1)
++        self.results["first_fork_block"] = fork_hash
++        self.results["inherited_coin_spend"] = fork_txid
++        self.record("native_fork_coinbase_and_inherited_spend")
++        if self.naza_payload is not None:
++            observed_tx = split.getrawtransaction(fork_txid, True, fork_hash)
++            expected_script = CScript([OP_RETURN, self.naza_payload]).hex()
++            assert_equal(sum(out["value"] == 0 and out["scriptPubKey"]["hex"] == expected_script for out in observed_tx["vout"]), 1)
++            assert_equal(observed_tx["in_active_chain"], True)
++            proof = split.gettxoutproof([fork_txid], fork_hash)
++            assert_equal(split.verifytxoutproof(proof), [fork_txid])
++            receipt = {"schema": "bitcoin-innovation-lab/naza-fork-anchor/v1", "chain_id": self.domain,
++                       "certificate_sha256": self.results["naza"]["certificate_sha256"],
++                       "txid": fork_txid, "blockhash": fork_hash, "height": HEIGHT,
++                       "script_pubkey": expected_script, "txoutproof": proof,
++                       "active_chain_verified": True, "physical_claim_verified": False}
++            receipt_path = Path(self.options.report).with_name(Path(self.options.report).stem + "-naza-receipt.json")
++            receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
++            self.results["naza"]["anchor_receipt"] = str(receipt_path)
++            self.record("naza_hybrid_certificate_commitment_and_merkle_proof")
++
++
++        self.log.info("Exercise raw wallet funding and signing for SegWit v0 and Taproot")
++        signed_txids = []
++        for index, mode in enumerate(["segwit_v0", "taproot_keypath"]):
++            amount = 9 if index == 0 else 30
++            raw = wallet.createrawtransaction([{"txid": fork_txid, "vout": index}], {wallet.getnewaddress(): amount})
++            unsigned = tx_from_hex(raw)
++            unsigned.split_domain = int(self.domain, 16)
++            funded = wallet.fundrawtransaction(unsigned.serialize().hex(), {"add_inputs": False, "fee_rate": 1})
++            assert_equal(split.decoderawtransaction(funded["hex"])["split_domain"], self.domain)
++            assert_raises_rpc_error(-1, "PSBT conversion is unsupported", split.converttopsbt, funded["hex"])
++            signed = wallet.signrawtransactionwithwallet(funded["hex"])
++            assert_equal(signed["complete"], True)
++            assert_equal(split.testmempoolaccept([signed["hex"]])[0]["allowed"], True)
++            signed_txids.append(split.sendrawtransaction(signed["hex"]))
++            self.record(f"native_raw_wallet_{mode}")
++        self.record("psbt_domain_conversion_refused")
++        last_hash = self.generatetodescriptor(split, 1, self.base_wallet.get_descriptor(), sync_fun=self.no_op)[0]
++        self.results["wallet_spends"] = signed_txids
++        self.results["final_block_before_reorg"] = last_hash
++
++        # The competing original branch is valid Bitcoin history but fails the pinned anchor.
++        base.invalidateblock(self.anchor)
++        alternate = self.generatetodescriptor(base, 2, "raw(51)", sync_fun=self.no_op)
++        assert alternate[0] != self.anchor
++        assert split.submitblock(base.getblock(alternate[0], 0)) in (None, "inconclusive")
++        assert_equal(split.getblockheader(alternate[0])["height"], HEIGHT - 1)
++        assert_equal(split.submitblock(base.getblock(alternate[1], 0)), "bad-labsplit-anchor")
++        self.results["rejected_competing_parent"] = alternate[0]
++        self.record("wrong_ancestor_branch_rejected")
++        try:
++            self.generatetodescriptor(wrong, 1, self.base_wallet.get_descriptor(), sync_fun=self.no_op)
++        except JSONRPCException as exc:
++            assert "bad-labsplit-anchor" in exc.error["message"], exc.error
++        else:
++            raise AssertionError("Wrong-anchor node mined an activation block")
++        self.record("wrong_anchor_configuration_cannot_activate")
++
++        split.invalidateblock(fork_hash)
++        assert_equal(split.getblockcount(), HEIGHT - 1)
++        split.invalidateblock(self.anchor)
++        # Alternate pre-activation block may be selected; its next block is pinned out.
++        if split.getblockcount() == HEIGHT - 1:
++            split.invalidateblock(alternate[0])
++        assert_equal(split.getblockcount(), HEIGHT - 2)
++        assert_equal(split.getrawmempool(), [])
++        assert_equal(split.testmempoolaccept([fork_hex])[0]["reject-reason"], "bad-labsplit-domain")
++        assert_equal(split.testmempoolaccept([old_hex])[0]["allowed"], True)
++        split.reconsiderblock(self.anchor)
++        split.reconsiderblock(fork_hash)
++        assert_equal(split.getbestblockhash(), last_hash)
++        self.record("reorg_across_activation_revalidates_mempool")
++
++        self.restart_node(1, extra_args=self.split_args + ["-reindex-chainstate"])
++        self.wait_until(lambda: self.nodes[1].getbestblockhash() == last_hash)
++        self.record("reindex_chainstate_preserves_valid_split")
++        self.stop_node(1)
++        changed = [arg if not arg.startswith("-labsplitchainid=") else "-labsplitchainid=" + "22" * 32 for arg in self.split_args]
++        self.nodes[1].assert_start_raises_init_error(extra_args=changed, expected_msg="Lab split context differs", match=ErrorMatch.PARTIAL_REGEX)
++        self.nodes[1].assert_start_raises_init_error(extra_args=self.common, expected_msg="Lab split context differs", match=ErrorMatch.PARTIAL_REGEX)
++        self.nodes[1].assert_start_raises_init_error(extra_args=self.common + [f"-labsplitheight={HEIGHT}"], expected_msg="requires height, anchor, and chain ID together", match=ErrorMatch.PARTIAL_REGEX)
++        self.start_node(1, extra_args=self.split_args)
++        self.record("startup_tuple_changes_and_partial_config_rejected")
++        if self.naza_payload is not None:
++            assert_equal(self.nodes[1].verifytxoutproof(proof), [fork_txid])
++            self.record("naza_anchor_verified_after_reorg_and_reindex")
++
++        self.results["success"] = True
++        self.results["final_height"] = self.nodes[1].getblockcount()
++        self.results["final_tip"] = self.nodes[1].getbestblockhash()
++        self.results["limitations"] = ["Private regtest only; no Bitcoin mainnet history imported", "No external pool/IPC or domain PSBT support", "No universal semantic replay guarantee for inherited signature-free scripts"]
++        self.record("all_assertions_passed")
++
++
++if __name__ == "__main__":
++    LabSplitTest(__file__).main()
+diff --git a/test/functional/test_framework/messages.py b/test/functional/test_framework/messages.py
+index 1a31895..08f50a4 100755
+--- a/test/functional/test_framework/messages.py
++++ b/test/functional/test_framework/messages.py
+@@ -615,17 +615,19 @@ class CTxWitness:
+ 
+ 
+ class CTransaction:
+-    __slots__ = ("nLockTime", "version", "vin", "vout", "wit")
++    __slots__ = ("nLockTime", "version", "vin", "vout", "wit", "split_domain")
+ 
+     def __init__(self, tx=None):
+         if tx is None:
+             self.version = 2
++            self.split_domain = 0
+             self.vin = []
+             self.vout = []
+             self.wit = CTxWitness()
+             self.nLockTime = 0
+         else:
+             self.version = tx.version
++            self.split_domain = tx.split_domain
+             self.vin = copy.deepcopy(tx.vin)
+             self.vout = copy.deepcopy(tx.vout)
+             self.nLockTime = tx.nLockTime
+@@ -644,24 +646,35 @@ class CTransaction:
+                 self.vout = deser_vector(f, CTxOut)
+         else:
+             self.vout = deser_vector(f, CTxOut)
+-        if flags != 0:
++        if flags & 1:
+             self.wit.vtxinwit = [CTxInWitness() for _ in range(len(self.vin))]
+             self.wit.deserialize(f)
++            if self.wit.is_null():
++                raise ValueError("Superfluous witness record")
+         else:
+             self.wit = CTxWitness()
++        self.split_domain = deser_uint256(f) if flags & 2 else 0
++        if flags & 2 and not self.split_domain:
++            raise ValueError("Null lab split domain")
++        if flags & ~3:
++            raise ValueError("Unknown transaction optional data")
+         self.nLockTime = int.from_bytes(f.read(4), "little")
+ 
+     def serialize_without_witness(self):
+         r = b""
+         r += self.version.to_bytes(4, "little")
++        if self.split_domain:
++            r += b"\x00\x02"
+         r += ser_vector(self.vin)
+         r += ser_vector(self.vout)
++        if self.split_domain:
++            r += ser_uint256(self.split_domain)
+         r += self.nLockTime.to_bytes(4, "little")
+         return r
+ 
+     # Only serialize with witness when explicitly called for
+     def serialize_with_witness(self):
+-        flags = 0
++        flags = 2 if self.split_domain else 0
+         if not self.wit.is_null():
+             flags |= 1
+         r = b""
+@@ -679,6 +692,8 @@ class CTransaction:
+                 for _ in range(len(self.wit.vtxinwit), len(self.vin)):
+                     self.wit.vtxinwit.append(CTxInWitness())
+             r += self.wit.serialize()
++        if self.split_domain:
++            r += ser_uint256(self.split_domain)
+         r += self.nLockTime.to_bytes(4, "little")
+         return r
+ 
+diff --git a/test/functional/test_framework/script.py b/test/functional/test_framework/script.py
+index fb16892..d5c6efa 100644
+--- a/test/functional/test_framework/script.py
++++ b/test/functional/test_framework/script.py
+@@ -641,6 +641,7 @@ def LegacySignatureMsg(script, txTo, inIdx, hashtype):
+     if inIdx >= len(txTo.vin):
+         return (None, "inIdx %d out of range (%d)" % (inIdx, len(txTo.vin)))
+     txtmp = CTransaction(txTo)
++    txtmp.split_domain = 0  # The upstream legacy preimage excludes the envelope.
+ 
+     for txin in txtmp.vin:
+         txin.scriptSig = b''
+@@ -678,7 +679,13 @@ def LegacySignatureMsg(script, txTo, inIdx, hashtype):
+ 
+     return (s, None)
+ 
+-def LegacySignatureHash(*args, **kwargs):
++def LabSplitSignatureHash(tx, version, base_hash):
++    if not tx.split_domain:
++        return base_hash
++    return TaggedHash("BitcoinInnovationLab/HistorySplit/Sig/v1", tx.split_domain.to_bytes(32, "little") + bytes([version]) + base_hash)
++
++
++def LegacySignatureHash(script, txTo, inIdx, hashtype):
+     """Consensus-correct SignatureHash
+ 
+     Returns (hash, err) to precisely match the consensus-critical behavior of
+@@ -686,11 +693,8 @@ def LegacySignatureHash(*args, **kwargs):
+     """
+ 
+     HASH_ONE = b'\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+-    msg, err = LegacySignatureMsg(*args, **kwargs)
+-    if msg is None:
+-        return (HASH_ONE, err)
+-    else:
+-        return (hash256(msg), err)
++    msg, err = LegacySignatureMsg(script, txTo, inIdx, hashtype)
++    return (LabSplitSignatureHash(txTo, 0, HASH_ONE if msg is None else hash256(msg)), err)
+ 
+ def sign_input_legacy(tx, input_index, input_scriptpubkey, privkey, sighash_type=SIGHASH_ALL):
+     """Add legacy ECDSA signature for a given transaction input. Note that the signature
+@@ -754,8 +758,8 @@ def SegwitV0SignatureMsg(script, txTo, inIdx, hashtype, amount):
+     ss += hashtype.to_bytes(4, "little")
+     return ss
+ 
+-def SegwitV0SignatureHash(*args, **kwargs):
+-    return hash256(SegwitV0SignatureMsg(*args, **kwargs))
++def SegwitV0SignatureHash(script, txTo, inIdx, hashtype, amount):
++    return LabSplitSignatureHash(txTo, 1, hash256(SegwitV0SignatureMsg(script, txTo, inIdx, hashtype, amount)))
+ 
+ class TestFrameworkScript(unittest.TestCase):
+     def test_bn2vch(self):
+@@ -857,8 +861,9 @@ def TaprootSignatureMsg(txTo, spent_utxos, hash_type, input_index=0, *, scriptpa
+     assert_equal(len(ss), 175 - (in_type == SIGHASH_ANYONECANPAY) * 49 - (out_type != SIGHASH_ALL and out_type != SIGHASH_SINGLE) * 32 + (annex is not None) * 32 + scriptpath * 37)
+     return ss
+ 
+-def TaprootSignatureHash(*args, **kwargs):
+-    return TaggedHash("TapSighash", TaprootSignatureMsg(*args, **kwargs))
++def TaprootSignatureHash(txTo, spent_utxos, hash_type, input_index=0, **kwargs):
++    base = TaggedHash("TapSighash", TaprootSignatureMsg(txTo, spent_utxos, hash_type, input_index, **kwargs))
++    return LabSplitSignatureHash(txTo, 3 if kwargs.get("scriptpath", False) else 2, base)
+ 
+ def taproot_tree_helper(scripts):
+     if len(scripts) == 0:

@@ -1,0 +1,7 @@
+2026-12-09T09:26:28.745123Z TestFramework (INFO): PRNG seed is: 300304251441668683
+2026-12-09T09:26:28.796051Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/phase2-regression-nodes
+2026-12-09T09:26:30.080662Z TestFramework (INFO): Check inherited history and pre-activation mempool eligibility
+2026-12-09T09:26:30.125850Z TestFramework (INFO): Exercise raw wallet funding and signing for SegWit v0 and Taproot
+2026-12-09T09:26:31.426384Z TestFramework (INFO): Stopping nodes
+2026-12-09T09:26:31.426554Z TestFramework (WARNING): Not cleaning up dir /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/psbt-native/phase2-regression-nodes
+2026-12-09T09:26:31.426583Z TestFramework (INFO): Tests successful

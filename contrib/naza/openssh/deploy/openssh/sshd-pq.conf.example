@@ -1,0 +1,13 @@
+# Roadscanner PQ transport template; stage and validate before reloading.
+# Use only names supported by the actual server. OpenSSH 9.9+ supports these
+# three names; older versions may support only the @openssh.com SNTRUP name.
+# This explicit list replaces defaults and does not allow classical-only KEX.
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+Ciphers aes256-gcm@openssh.com
+Compression no
+
+# Preserve existing authentication/MFA/user/forwarding restrictions. This file
+# changes only the transport policy and must be included in global context.
+# Review actual effective values with the actual sshd binary's -t and -T.
+# PQ signatures additionally require provisioned and independently enrolled
+# ssh-mldsa44-ed25519 host/user keys; see README.md before restricting them.

@@ -1,0 +1,10 @@
+Private LPSBT v2 intent inspection
+Chain: f205edcf54be20e86f6c303c9f061cd9cbd9fc04802910aa4658472d5c5522bd
+Activation height: 104
+Unsigned transaction: 61b28a562d27770c4fde86739043d10f71461dcd6989976a56cf16f491da5bea
+Locktime: 0; inputs: 1; outputs: 2
+Output 0: 9.00000000 BTC; p2wpkh; script 001484be735a278bc416e0c835399187ae0c521d3b9e
+Output 1: 0.99999672 BTC; p2wpkh; script 0014efb88232c1d05750bbf4d0df947a3dda2bd77900
+Fee: unavailable; not every input amount is bound to a supplied previous transaction
+Exact-container review subject: 77c1823c51eaa01b691bcdd4ef6c6608b00553ad132f74e5665c609b9f5430b1
+Signatures, current chain state, recipient identity, and spending authority are not established.

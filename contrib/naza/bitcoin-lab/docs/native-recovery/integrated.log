@@ -1,0 +1,98 @@
+2026-12-09T11:09:38.513318Z TestFramework (INFO): PRNG seed is: 1344353603645254621
+2026-12-09T11:09:38.564250Z TestFramework (INFO): Initializing test directory /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-tests/26613816f5f04533922ccefed07afa47/nodes
+2026-12-09T11:09:41.618625Z TestFramework (INFO): Stopping nodes
+2026-12-09T11:09:41.618950Z TestFramework (INFO): Cleaning up /workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-tests/26613816f5f04533922ccefed07afa47/nodes on exit
+2026-12-09T11:09:41.618984Z TestFramework (INFO): Tests successful
+{
+  "schema": "bitcoin-innovation-lab/recovery-controller-run/v1",
+  "tested": true,
+  "report": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated-report.json",
+  "report_sha256": "8fc507c6747fdc516cb5ad5bc5d85ae801626a8ff8376f1fbb6abb5d3ab93dd6",
+  "baseline_binary": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin/build/bin/bitcoind",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/3f81bcc178de/naza-history-split-lab/integration/feature_labsplit_recovery.py",
+    "--configfile=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/test/config.ini",
+    "--baseline-bitcoind=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin/build/bin/bitcoind",
+    "--project-root=/workspace/scratch/3f81bcc178de/naza-history-split-lab",
+    "--report=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-native/integrated-report.json",
+    "--tmpdir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-tests/26613816f5f04533922ccefed07afa47/nodes",
+    "--cachedir=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.state/recovery-tests/26613816f5f04533922ccefed07afa47/cache",
+    "--naza-python=/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/security-env/bin/python"
+  ],
+  "source_verification": {
+    "state": "recovery_helpers_verified",
+    "native_stage": "fee",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "source": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee",
+    "native_patch_added": false,
+    "helper_count": 12,
+    "lock_sha256": "498d7b9cc1541bcace41ae0bbdec6396b0c9c1acd02bc13b8b50118a57121103"
+  },
+  "binary_identities": [
+    {
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin/build/bin/bitcoind",
+      "bytes": 14866072,
+      "sha256": "0e966f036e25c0e626acf4d17e908bce2aaa0e1803aa45a1aab751ad36557e97"
+    },
+    {
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoind",
+      "bytes": 19121448,
+      "sha256": "cbaa298a20ac2ab223a85932da5671bbbbb2a0240ef545e3292037db738df33a"
+    },
+    {
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-cli",
+      "bytes": 1406000,
+      "sha256": "6a643883509bbac47823d66b6349ea834e2b641307c9ff76ef3a595afee38d70"
+    },
+    {
+      "path": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-util",
+      "bytes": 5913368,
+      "sha256": "0a8e00aeb3db7309ca810730975aed8cadeb6839aea598020cdb24c99dbb617c"
+    }
+  ],
+  "native_build_performed": false,
+  "binary_identities_unchanged": true,
+  "naza_integration_requested": true,
+  "fixed_binary_environment": {
+    "BITCOIN_BIN": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin",
+    "BITCOIND": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoind",
+    "BITCOIN_BENCH": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bench_bitcoin",
+    "BITCOINCLI": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-cli",
+    "BITCOINUTIL": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-util",
+    "BITCOINTX": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-tx",
+    "BITCOINCHAINSTATE": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-chainstate",
+    "BITCOINWALLET": "/workspace/scratch/3f81bcc178de/naza-history-split-lab/.work/bitcoin-fee/build/bin/bitcoin-wallet"
+  },
+  "checks": {
+    "policy_matches_native_descriptor": true,
+    "explicit_opt_in_funding": true,
+    "independent_owner_v0_review": true,
+    "owner_v0_before_delay": true,
+    "independent_owner_v2_review": true,
+    "owner_v2_before_delay": true,
+    "owner_witness_branch_selected": true,
+    "independent_recovery_v0_review": true,
+    "recovery_v0_one_signature_incomplete": true,
+    "recovery_v0_two_distinct_signers": true,
+    "independent_recovery_v2_review": true,
+    "recovery_v2_one_signature_incomplete": true,
+    "recovery_v2_two_distinct_signers": true,
+    "recovery_advisory_verified_unsigned_and_signed": true,
+    "recovery_witness_branch_selected": true,
+    "recovery_before_boundary_refused": true,
+    "recovery_at_boundary_allowed": true,
+    "owner_remains_eligible_after_recovery_maturity": true,
+    "recovery_wrong_version_refused": true,
+    "recovery_wrong_sequence_refused": true,
+    "recovery_wrong_domain_refused": true,
+    "native_recovery_spends_mined": true,
+    "reorg_evicts_immature_recovery": true,
+    "funding_reconfirmation_moves_maturity": true,
+    "reorg_before_new_boundary_refused": true,
+    "reorg_at_new_boundary_allowed": true,
+    "reindex_preserves_recovery_chain": true,
+    "recovery_advisory_separate_commitment_verified": true,
+    "all_checks_passed": true
+  }
+}

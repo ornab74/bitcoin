@@ -1,0 +1,77 @@
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -617,11 +617,12 @@
+         consensus.nMinimumChainWork = uint256{};
+         consensus.defaultAssumeValid = uint256{};
+ 
+-        pchMessageStart[0] = 0xfa;
+-        pchMessageStart[1] = 0xbf;
+-        pchMessageStart[2] = 0xb5;
+-        pchMessageStart[3] = 0xda;
+-        nDefaultPort = 18444;
++        // Private Innovation Lab transport identity; consensus remains regtest.
++        pchMessageStart[0] = 0xb7;
++        pchMessageStart[1] = 0xc3;
++        pchMessageStart[2] = 0x1d;
++        pchMessageStart[3] = 0xe4;
++        nDefaultPort = 28444;
+         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
+         m_assumed_blockchain_size = 0;
+         m_assumed_chain_state_size = 0;
+--- a/test/functional/test_framework/messages.py
++++ b/test/functional/test_framework/messages.py
+@@ -91,7 +91,7 @@
+ MAGIC_BYTES = {
+     "mainnet": b"\xf9\xbe\xb4\xd9",
+     "testnet4": b"\x1c\x16\x3f\x28",
+-    "regtest": b"\xfa\xbf\xb5\xda",
++    "regtest": b"\xb7\xc3\x1d\xe4",
+     "signet": b"\x0a\x03\xcf\x40",
+ }
+ 
+--- a/test/functional/feature_loadblock.py
++++ b/test/functional/feature_loadblock.py
+@@ -51,7 +51,7 @@
+             cfg.write(f"host={node_url.hostname}\n")
+             cfg.write(f"output_file={bootstrap_file}\n")
+             cfg.write("max_height=100\n")
+-            cfg.write("netmagic=fabfb5da\n")
++            cfg.write("netmagic=b7c31de4\n")
+             cfg.write(f"input={blocks_dir}\n")
+             cfg.write(f"genesis={genesis_block}\n")
+             cfg.write(f"hashlist={hash_list.name}\n")
+--- a/test/functional/data/util/getchainparams-regtest.json
++++ b/test/functional/data/util/getchainparams-regtest.json
+@@ -7,8 +7,8 @@
+     "limit": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+   },
+   "net": {
+-    "default_port": 18444,
+-    "magic": "fabfb5da",
++    "default_port": 28444,
++    "magic": "b7c31de4",
+     "dns_seeds": [
+       "dummySeed.invalid."
+     ]
+--- a/contrib/utxo-tools/utxo_to_sqlite.py
++++ b/contrib/utxo-tools/utxo_to_sqlite.py
+@@ -27,7 +27,7 @@
+     b"\x0a\x03\xcf\x40": "Signet",
+     b"\x0b\x11\x09\x07": "Testnet3",
+     b"\x1c\x16\x3f\x28": "Testnet4",
+-    b"\xfa\xbf\xb5\xda": "Regtest",
++    b"\xb7\xc3\x1d\xe4": "Regtest",
+ }
+ 
+ 
+--- a/contrib/linearize/example-linearize.cfg
++++ b/contrib/linearize/example-linearize.cfg
+@@ -32,7 +32,7 @@
+ #input=/home/example/.bitcoin/testnet3/blocks
+ 
+ # regtest
+-#netmagic=fabfb5da
++#netmagic=b7c31de4
+ #genesis=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206
+ #input=/home/example/.bitcoin/regtest/blocks
+ 

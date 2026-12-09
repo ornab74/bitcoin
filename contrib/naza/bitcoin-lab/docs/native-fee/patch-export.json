@@ -1,0 +1,33 @@
+{
+  "patch": "patches/0004-private-psbt-fee-replacement.patch",
+  "bytes": 42341,
+  "sha256": "49a677350d09055ec6c610d3422163514e09fc91c2922e62aead54470c96fa0e",
+  "previous_psbt_lock_sha256": "cfab262dae661973dac83a7d0b162eeebbb71891c3aeefcdf4353d1c4caef8d5",
+  "files": [
+    {
+      "path": "src/wallet/feebumper.cpp",
+      "sha256": "949b97e87d65cbad9fcc9a850d1d99b3798388c67793ce3d322d1cffa7afb50c"
+    },
+    {
+      "path": "src/wallet/rpc/spend.cpp",
+      "sha256": "3286134a8cb735656d9eccca609737fbf638c00280cdda28e7a0c4a40922e7f2"
+    },
+    {
+      "path": "src/wallet/test/feebumper_tests.cpp",
+      "sha256": "9e3f2e25ec3b020bcd2cb0efcad0e40b35a4f519d3a3d2b9205627d22c03c82f"
+    },
+    {
+      "path": "test/functional/feature_labsplit_fee.py",
+      "sha256": "5235908040365e6a0c744b107966ad6e055a110646c948c7d830728d083c07d1"
+    },
+    {
+      "path": "test/functional/feature_labsplit_psbt.py",
+      "sha256": "87609ad21e7c9f0fbd5b2554af8eaeaf51b4c882dd1182d7cac7aa5cbab566eb"
+    }
+  ],
+  "all_four_patches_replayed_in_isolated_index": true,
+  "verified_against_phase3": true,
+  "union_locked_paths": 36,
+  "original_three_patch_hashes_unchanged": true,
+  "test_only_correction": "Two local uint256 test literals use constexpr to satisfy the pinned consteval constructor under GCC14; production and functional-test bytes unchanged"
+}

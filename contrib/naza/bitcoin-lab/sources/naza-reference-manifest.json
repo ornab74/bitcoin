@@ -1,0 +1,51 @@
+{
+  "repository": "ornab74/naza",
+  "commit": "65914e1a5f950f8a6b43811bfd54c792ce8c4cd1",
+  "tree": "8eeb4159f714e50ecf56fc125fc9893634eee570",
+  "retrieval": "GitHub connector, pinned source files; no code executed",
+  "commit_signature": "GitHub reports unsigned",
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob": "99ecbab60689b1c458a4c866bf3a3d5bda0ee34c",
+      "sha256": "96ec1ed89aa4cf99a2f5b8998e6e0d822ef2f2a21e0de7aa8774ebfeec27ed15",
+      "bytes": 6736,
+      "url": "https://github.com/ornab74/naza/blob/65914e1a5f950f8a6b43811bfd54c792ce8c4cd1/README.md"
+    },
+    {
+      "path": "main.py",
+      "git_blob": "7f906ace983ae0ee63aa15cc8a587b3ee52f3b2e",
+      "sha256": "5099ad4e7bd497ef0b82dfbc9823bf9c9ac8bf409d5ca2fd6188187233705687",
+      "bytes": 43659,
+      "url": "https://github.com/ornab74/naza/blob/65914e1a5f950f8a6b43811bfd54c792ce8c4cd1/main.py"
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob": "1221eecb8670768d6dd6576916757784e1c568dd",
+      "sha256": "18cc0b476b77c9272f8f8ad19ba615bb86c09cf06b6e849e27bc60f3c6338820",
+      "bytes": 109,
+      "url": "https://github.com/ornab74/naza/blob/65914e1a5f950f8a6b43811bfd54c792ce8c4cd1/requirements.txt"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149,
+      "url": "https://github.com/ornab74/naza/blob/65914e1a5f950f8a6b43811bfd54c792ce8c4cd1/LICENSE"
+    },
+    {
+      "path": "bingo_simulator.py",
+      "git_blob": "f9bac5acad340c4f03c000e5b50caf773adfdfd8",
+      "sha256": "e0b7ae17ea3d15c4306759e2651ad1d152304cbb75e9e313caa95044461d9902",
+      "bytes": 5906,
+      "url": "https://github.com/ornab74/naza/blob/65914e1a5f950f8a6b43811bfd54c792ce8c4cd1/bingo_simulator.py"
+    },
+    {
+      "path": "BINGO_LAB.md",
+      "git_blob": "7c7483a784bc79365f49f388b29050325a2d2d13",
+      "sha256": "b39a76d7dc1b771a32d410432ff3b8890f504b463ee5b22d008933857f5c5a3b",
+      "bytes": 1725,
+      "url": "https://github.com/ornab74/naza/blob/65914e1a5f950f8a6b43811bfd54c792ce8c4cd1/BINGO_LAB.md"
+    }
+  ]
+}

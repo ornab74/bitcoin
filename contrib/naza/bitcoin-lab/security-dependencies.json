@@ -1,0 +1,32 @@
+{
+  "purpose": "Experimental advisory hybrid signatures; no consensus dependency",
+  "profile": "Ed25519 plus ML-DSA-65, both required",
+  "platform_scope": "CPython3.12 Linux x86_64; wheels verified against PyPI HTTPS metadata",
+  "wheels": [
+    {
+      "package": "cffi",
+      "version": "2.1.1",
+      "wheel": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+      "metadata_url": "https://pypi.org/pypi/cffi/2.1.1/json",
+      "size_bytes": 221822
+    },
+    {
+      "package": "cryptography",
+      "version": "51.0.1",
+      "wheel": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "metadata_url": "https://pypi.org/pypi/cryptography/51.0.1/json",
+      "size_bytes": 4922676
+    },
+    {
+      "package": "pycparser",
+      "version": "3.12",
+      "wheel": "pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "metadata_url": "https://pypi.org/pypi/pycparser/3.12/json",
+      "size_bytes": 62600
+    }
+  ],
+  "pqcrypto_used": false
+}
