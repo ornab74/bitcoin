@@ -1,0 +1,3 @@
+# Roadscanner PQ OpenSSH (review copy)
+
+Start with [the original build and connection guide](docs/post-quantum-ssh.md). The complete source patch, upstream pin and validation record are under [deploy/openssh](deploy/openssh/). The original layout is retained so helper and test paths continue to work. Review only: no host configuration or service is automatically installed. Source: ornab74/roadscanner at b7c7513394694a4df44e156e6710dd36fc1ae01e (draft PR #14). Original license preserved. Existing OpenSSH cryptographic primitives are unchanged. The companion booklet design is implemented separately under ../palette-pq.

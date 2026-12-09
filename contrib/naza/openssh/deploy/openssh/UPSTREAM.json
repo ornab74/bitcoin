@@ -1,0 +1,31 @@
+{
+  "project": "Roadscanner PQ OpenSSH",
+  "downstream_version": "0.1.0-dev",
+  "upstream_repository": "https://github.com/openssh/openssh-portable.git",
+  "upstream_release": "10.6p2",
+  "downstream_banner": "OpenSSH_10.6p2-qrs0.1",
+  "upstream_tag": "V_10_6_P2",
+  "upstream_tag_object": "e9c0339ed598bd96aa814be2c776b6c3c2357ab4",
+  "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+  "source_review_date": "2026-12-08",
+  "upstream_tag_verification": "GitHub API reported verified=true, reason=valid; no claim of independent out-of-band signer enrollment",
+  "cryptographic_primitive_changes": false,
+  "changes": [
+    "Narrow compiled KEX and cipher defaults",
+    "Add explicit direct-connection policy helper and checks",
+    "Document controlled deployment and an unimplemented booklet design"
+  ],
+  "deployment_status": "not_deployed",
+  "downstream_commit": "1d1dfb6078aaf2baa85023cf91a7bc663ff63855",
+  "patch_sha256": "11eb10bb9f7bd40286c4df98b1b8135c49a7f585f1f6a4a69230a36b966f04ec",
+  "patch_file": "roadscanner-openssh-pq.patch",
+  "validation": {
+    "full_build": "passed",
+    "upstream_kex_unit_tests_passed": 332,
+    "helper_tests_passed": 19,
+    "loopback_cases_passed": 4,
+    "production_deployment": "not_performed",
+    "patch_reproduces_exact_downstream_tree": true
+  },
+  "downstream_tree": "64e2b1357ff55b90406f25c981bac408aa0edd47"
+}
